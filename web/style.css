@@ -41,12 +41,9 @@ body.landing{display:grid;place-items:center;min-height:100%}
 .landing .card{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;
   margin:14px 0;padding:14px 18px;border:2px solid #3b2314;border-radius:16px;background:#fff8ef;color:inherit;text-decoration:none}
 .landing .card:hover{background:#f6e4cf}.landing .card img{grid-row:span 2;width:56px}.landing .card span{color:#7a5a40;font-size:14px}
-/* aggregated low-zoom views */
-#pies{position:absolute;left:0;top:0;pointer-events:none}
+/* county view at low zoom */
+#aggbox[hidden]{display:none}
 #aggbox{position:absolute;left:12px;bottom:28px;max-width:320px;background:rgba(255,250,243,.94);border:2px solid #3b2314;border-radius:12px;padding:8px 10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#aggbox .modes{display:flex;gap:4px;margin-bottom:4px}
-#aggbox button{font:inherit;font-size:12px;border:1.5px solid #3b2314;border-radius:12px;background:#fff;padding:2px 9px;cursor:pointer}
-#aggbox button.on{background:#3b2314;color:#fff}
 #aggbox small{display:block;color:#5a4636;margin:2px 0 4px}
 #aggbox .lg{display:inline-flex;align-items:center;gap:4px;margin:2px 8px 0 0;white-space:nowrap}
 #aggbox .lg i{width:11px;height:11px;border-radius:2px;display:inline-block}
