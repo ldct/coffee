@@ -1,3 +1,10 @@
 .venv/
 .rangecache/
 __pycache__/
+web/coffee-us/coffee.pmtiles
+data/rg_us/
+data/us.duckdb
+data/coffee-us.ndjson
+data/fetch_us.log
+data/boundary/
+data/nsi/

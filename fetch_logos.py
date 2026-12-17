@@ -9,6 +9,8 @@ def get(url): return urllib.request.urlopen(urllib.request.Request(url, headers=
 def api(base, **q): return json.loads(get(base + "?" + urllib.parse.urlencode({**q, "format": "json"})))
 chains_path, geo_path = sys.argv[1:3]
 chains = json.load(open(chains_path))
+for c in chains:                       # resume: reuse logos already downloaded
+    if not c.get("logo") and os.path.exists(f"web/logos/{c['id']}.png"): c["logo"] = f"/logos/{c['id']}.png"
 todo = [c for c in chains if not c.get("logo") and not c.get("nologo")]
 def save(c, data, src):
     im = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=data, output_width=256))) if b"<svg" in data[:1000] else Image.open(io.BytesIO(data))
@@ -26,7 +28,9 @@ for c in todo:
 todo = [c for c in todo if not c.get("logo")]
 # 1+2: Wikidata / Wikipedia
 qs = [c["wikidata"] for c in todo if c.get("wikidata")]
-ents = api("https://www.wikidata.org/w/api.php", action="wbgetentities", ids="|".join(qs), props="claims|sitelinks", sitefilter="enwiki")["entities"] if qs else {}
+ents = {}
+for i in range(0, len(qs), 50):   # API limit: 50 ids per call
+    ents.update(api("https://www.wikidata.org/w/api.php", action="wbgetentities", ids="|".join(qs[i:i+50]), props="claims|sitelinks", sitefilter="enwiki")["entities"])
 for c in todo:
     e = ents.get(c.get("wikidata"), {})
     logo = e.get("claims", {}).get("P154", [{}])[0].get("mainsnak", {}).get("datavalue", {}).get("value")
@@ -40,9 +44,9 @@ for c in todo:
     time.sleep(0.3)
 # 3: chain website icon
 sites = collections.defaultdict(collections.Counter)
-for f in json.load(open(geo_path))["features"]:
+for f in (json.load(open(geo_path))["features"] if geo_path.endswith(".geojson") else map(json.loads, open(geo_path))):
     p = f["properties"]
-    if p.get("chain") and p.get("website"): sites[p["chain"]][re.match(r"(https?://[^/]+)", p["website"]).group(1) + "/"] += 1
+    if p.get("chain") and re.match(r"https?://[^/]+", p.get("website") or ""): sites[p["chain"]][re.match(r"(https?://[^/]+)", p["website"]).group(1) + "/"] += 1
 for c in todo:
     if c.get("logo"): continue
     site = c.get("site") or (sites[c["id"]].most_common(1)[0][0] if sites[c["id"]] else None)

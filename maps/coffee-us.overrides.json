@@ -1,0 +1,216 @@
+{
+ "colors": {
+  "Q37158": [
+   "starbucks",
+   "#00704a"
+  ],
+  "Q847743": [
+   "dunkin",
+   "#e11383"
+  ],
+  "Q5317253": [
+   "dutchbros",
+   "#2a6ebb"
+  ],
+  "Q175106": [
+   "timhortons",
+   "#c8102e"
+  ],
+  "Q5039494": [
+   "caribou",
+   "#5b3a29"
+  ],
+  "Q117280308": [
+   "scooters",
+   "#d2232a"
+  ],
+  "Q1094101": [
+   "peets",
+   "#4e2a1e"
+  ],
+  "Q4906876": [
+   "biggby",
+   "#f7941d"
+  ],
+  "Q131838275": [
+   "7brew",
+   "#8b0a14"
+  ],
+  "Q1141384": [
+   "coffeebean",
+   "#5c2d91"
+  ],
+  "Q7740821": [
+   "humanbean",
+   "#b5651d"
+  ],
+  "Q64225934": [
+   "blackrock",
+   "#333333"
+  ],
+  "Q18156812": [
+   "philz",
+   "#0f9d8a"
+  ],
+  "Q4928917": [
+   "bluebottle",
+   "#00a3e0"
+  ],
+  "Q96475501": [
+   "aromajoes",
+   "#d71920"
+  ],
+  "Q26221514": [
+   "joejuice",
+   "#e2007a"
+  ],
+  "Q7119454": [
+   "pjs",
+   "#7a1f2b"
+  ],
+  "Q23461663": [
+   "lacolombe",
+   "#4a4a4a"
+  ],
+  "Q675808": [
+   "caffenero",
+   "#1d3f72"
+  ],
+  "Q5893524": [
+   "honeydew",
+   "#f2a900"
+  ]
+ },
+ "exclude_re": "smoothie|juice|cookie|crumbl|insomnia|mango mango|clean eatz|panera|einstein|hteao|7 leaves|hui lau shan|broken egg|toastique|south block|acai|creamery|ice cream|frozen yogurt|gelato|tropical smoothie",
+ "generic_tokens": [
+  "the",
+  "cafe",
+  "café",
+  "caffe",
+  "coffee",
+  "shop",
+  "house",
+  "coffeehouse",
+  "espresso",
+  "bar",
+  "java",
+  "grounds",
+  "common",
+  "uncommon",
+  "daily",
+  "grind",
+  "corner",
+  "main",
+  "street",
+  "brew",
+  "brews",
+  "brewed",
+  "awakenings",
+  "deja",
+  "bean",
+  "beans",
+  "cup",
+  "cafeteria",
+  "bistro",
+  "and",
+  "co",
+  "company",
+  "station",
+  "stop",
+  "spot",
+  "lounge",
+  "courtyard",
+  "sunrise",
+  "donuts",
+  "donut",
+  "bakery",
+  "club",
+  "express",
+  "junction",
+  "crossing",
+  "grill",
+  "deli",
+  "kitchen",
+  "market",
+  "tea",
+  "time",
+  "garden",
+  "lobby",
+  "village",
+  "town",
+  "city",
+  "hub",
+  "place",
+  "perk",
+  "roasters",
+  "roastery",
+  "rush",
+  "morning",
+  "good",
+  "new",
+  "little",
+  "grand",
+  "central",
+  "union",
+  "park",
+  "square",
+  "lake",
+  "river",
+  "hill",
+  "mountain",
+  "bay",
+  "on",
+  "of",
+  "at",
+  "in",
+  "by",
+  "a",
+  "de",
+  "la",
+  "el",
+  "mojo",
+  "cafecito",
+  "press",
+  "moka",
+  "java's",
+  "joe",
+  "joe's",
+  "bagel",
+  "bagels",
+  "mocha",
+  "cups",
+  "french",
+  "southern",
+  "kona",
+  "native",
+  "rise",
+  "lighthouse",
+  "summit",
+  "harvest",
+  "roasting",
+  "roasters",
+  "coffeehouse",
+  "doughnuts",
+  "oasis",
+  "sunshine",
+  "crossroads",
+  "friends",
+  "friend"
+ ],
+ "aliases": {
+  "seven brew": "Q131838275",
+  "7 brew coffee": "Q131838275",
+  "scooters": "Q117280308",
+  "scooters coffee drive thru": "Q117280308",
+  "dutch bros": "Q5317253",
+  "dunkin donuts": "Q847743",
+  "dunkin": "Q847743",
+  "peets": "Q1094101",
+  "the coffee bean": "Q1141384",
+  "coffee bean and tea leaf": "Q1141384",
+  "pjs coffee": "Q7119454",
+  "black rock": "Q64225934",
+  "caribou": "Q5039494",
+  "biggby": "Q4906876"
+ }
+}

@@ -1,7 +1,9 @@
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CFG = window.MAP;
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
-const TOP_K = 8;            // chains shown individually in the bar; the rest become "Other chains"
+const TOP_K = 8;
+const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, points.bin + names.json for the live tally + list
+const LIST_MAX = 400;            // chains shown individually in the bar; the rest become "Other chains"
 let chains = {}, data, map = null, selected = null;   // selected = chain id filter (or null)
 
 const chainOf = f => chains[f.properties.chain] || INDIE;
@@ -38,6 +40,7 @@ const mapReady = map ? new Promise(r => map.on('load', r)) : Promise.reject();
 // Round badge for a chain, drawn on a canvas: logo (or initials) inside a ring in the chain colour.
 async function makeBadge(c) {
   if (c.logo && c.aspect > 1.8) return makePill(c);
+  if (!c.logo) return textBadge(c);
   const S = 96, cv = document.createElement('canvas'); cv.width = cv.height = S;
   const g = cv.getContext('2d'), r = S / 2;
   g.beginPath(); g.arc(r, r, r - 3, 0, 2 * Math.PI); g.fillStyle = c.logo ? '#fff' : c.color; g.fill();
@@ -51,6 +54,17 @@ async function makeBadge(c) {
     g.font = `800 ${t.length > 1 ? 34 : 42}px system-ui, sans-serif`; g.fillText(t, r, r + 2);
   }
   g.beginPath(); g.arc(r, r, r - 4.5, 0, 2 * Math.PI); g.lineWidth = 7; g.strokeStyle = c.logo ? c.color : '#fff'; g.stroke();
+  g.beginPath(); g.arc(r, r, r - 1, 0, 2 * Math.PI); g.lineWidth = 2; g.strokeStyle = '#3b2314'; g.stroke();
+  return g.getImageData(0, 0, S, S);
+}
+
+function textBadge(c) {   // synchronous, so it can be made on demand in 'styleimagemissing'
+  const S = 96, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d'), r = S / 2, t = initials(c.name);
+  g.beginPath(); g.arc(r, r, r - 3, 0, 2 * Math.PI); g.fillStyle = c.color; g.fill();
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `800 ${t.length > 1 ? 34 : 42}px system-ui, sans-serif`; g.fillText(t, r, r + 2);
+  g.beginPath(); g.arc(r, r, r - 4.5, 0, 2 * Math.PI); g.lineWidth = 7; g.strokeStyle = '#fff'; g.stroke();
   g.beginPath(); g.arc(r, r, r - 1, 0, 2 * Math.PI); g.lineWidth = 2; g.strokeStyle = '#3b2314'; g.stroke();
   return g.getImageData(0, 0, S, S);
 }
@@ -71,13 +85,19 @@ async function makePill(c) {
 
 async function initMap() {
   const cup = new Image(64, 64); cup.src = CFG.icon; await cup.decode(); map.addImage('generic', cup);
-  for (const c of Object.values(chains)) map.addImage('chain-' + c.id, await makeBadge(c), {pixelRatio: 2});
-  map.addSource('boba', {type: 'geojson', data});
+  await Promise.all(Object.values(chains).filter(c => c.logo).map(async c => map.addImage('chain-' + c.id, await makeBadge(c), {pixelRatio: 2})));
+  map.on('styleimagemissing', e => { const c = chains[e.id.replace(/^chain-/, '')]; if (c && !map.hasImage(e.id)) map.addImage(e.id, textBadge(c), {pixelRatio: 2}); });
+  const SL = TILES ? {'source-layer': CFG.layer} : {};
+  if (TILES) {
+    const proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', proto.tile);
+    map.addSource('boba', {type: 'vector', url: 'pmtiles://' + new URL(CFG.tiles, location.href).href, attribution: ''});
+  } else map.addSource('boba', {type: 'geojson', data});
   const colorExpr = ['match', ['get', 'chain'], ...Object.values(chains).flatMap(c => [c.id, c.color]), INDIE.color];
-  map.addLayer({id: 'boba-dot', type: 'circle', source: 'boba', maxzoom: 12.5, paint: {
-    'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3.5, 12.5, 7],
-    'circle-color': colorExpr, 'circle-stroke-color': '#3b2314', 'circle-stroke-width': 1.2}});
-  map.addLayer({id: 'boba-icon', type: 'symbol', source: 'boba', minzoom: 12.5, layout: {
+  map.addLayer({id: 'boba-dot', type: 'circle', source: 'boba', ...SL, maxzoom: 12.5, paint: {
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 1.6, 6, 2.2, 9, 3.5, 12.5, 7],
+    'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0, 7, 0.6, 10, 1.2],
+    'circle-color': colorExpr, 'circle-stroke-color': '#3b2314'}});
+  map.addLayer({id: 'boba-icon', type: 'symbol', source: 'boba', ...SL, minzoom: 12.5, layout: {
     'icon-image': ['case', ['has', 'chain'], ['concat', 'chain-', ['get', 'chain']], 'generic'],
     'icon-size': ['interpolate', ['linear'], ['zoom'], 12.5, ['case', ['has', 'chain'], .55, .3], 17, ['case', ['has', 'chain'], 1, .55]],
     'icon-allow-overlap': true,
@@ -98,13 +118,16 @@ async function initMap() {
 const q = document.getElementById('q');
 const matchesText = f => { const s = q.value.trim().toLowerCase(); return !s || [f.properties.name, f.properties.brand, chainOf(f).name].some(v => v && v.toLowerCase().includes(s)); };
 const matchesChain = f => !selected || chainOf(f).id === selected || (selected === 'otherchains' && f._other);
+let VB = null;   // view bounds, refreshed once per update()
 function inView(f) {
-  if (!map) return true;
-  const b = map.getBounds(), [x, y] = f.geometry.coordinates;
-  return b.contains([x, y]);
+  if (!VB) return true;
+  const [x, y] = f.geometry.coordinates;
+  return y >= VB.s && y <= VB.n && (VB.w <= VB.e ? x >= VB.w && x <= VB.e : x >= VB.w || x <= VB.e);
 }
 
 function update() {
+  if (map) { const b = map.getBounds(); VB = {w: ((b.getWest() + 540) % 360) - 180, e: ((b.getEast() + 540) % 360) - 180, s: b.getSouth(), n: b.getNorth()};
+             if (b.getEast() - b.getWest() >= 360) VB = null; }
   const visible = data.features.filter(f => inView(f) && matchesText(f));
   // tally by chain
   const counts = new Map();
@@ -136,7 +159,7 @@ function update() {
 const bar = document.getElementById('bar'), chips = document.getElementById('chips');
 const segEls = new Map();
 function renderBar(segs, total) {
-  document.getElementById('share-n').textContent = total ? `In view: ${total} ${CFG.noun}${total > 1 ? 's' : ''}` : `No ${CFG.noun}s in view — pan around!`;
+  document.getElementById('share-n').textContent = total ? `In view: ${total.toLocaleString()} ${CFG.noun}${total > 1 ? 's' : ''}` : `No ${CFG.noun}s in view — pan around!`;
   document.getElementById('share-clear').hidden = !selected;
   const order = segs.map(s => s.c.id);
   // reuse elements by chain id so flex-grow transitions animate as you pan
@@ -165,22 +188,41 @@ function renderBar(segs, total) {
 
 const list = document.getElementById('list');
 function renderList(feats) {
+  if (feats.length > LIST_MAX) {
+    document.getElementById('listhead').textContent = `${feats.length.toLocaleString()} in view${selected ? ' (filtered)' : ''} · zoom in or filter to list them`;
+    list.replaceChildren(); return;
+  }
   document.getElementById('listhead').textContent = `${feats.length} in view${selected ? ' (filtered)' : ''} · click to zoom`;
   feats = [...feats].sort((a, b) => (!label(a)) - (!label(b)) || label(a).localeCompare(label(b)));
   list.replaceChildren(...feats.map(f => {
     const li = document.createElement('li'), c = chainOf(f);
     li.innerHTML = `${badgeHTML(c)}<span>${esc(label(f) || '(unnamed)')}<small>${esc(c !== INDIE ? c.name : (f.properties.cuisine || ''))}</small></span>`;
     li.onclick = () => { if (!map) return; map.flyTo({center: f.geometry.coordinates, zoom: 16});
-      new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(f)).addTo(map); };
+      if (!TILES) { new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(f)).addTo(map); return; }
+      // tile mode: full properties live in the vector tiles; pick them up once the map has arrived
+      map.once('idle', () => {
+        const hit = map.querySourceFeatures('boba', {sourceLayer: CFG.layer}).find(t => t.properties.osm === f.properties.osm);
+        new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(hit || f)).addTo(map);
+      });
+    };
     return li;
   }));
 }
 q.addEventListener('input', update);
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };
 
-Promise.all([fetch('data.geojson').then(r => r.json()), fetch('chains.json').then(r => r.json())]).then(([d, cs]) => {
-  data = d; cs.forEach(c => chains[c.id] = c);
-  document.getElementById('count').textContent = data.features.length;
+async function loadPoints(cs) {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u16 chain*n] (chain 0 = independent, i = cs[i-1])
+  const [buf, names] = await Promise.all([fetch('points.bin').then(r => r.arrayBuffer()), fetch('names.json').then(r => r.json())]);
+  const n = new DataView(buf).getUint32(0, true), lon = new Float32Array(buf, 4, n), lat = new Float32Array(buf, 4 + 4 * n, n);
+  const ci = new Uint16Array(buf, 4 + 8 * n, n), T = {n: 'node', w: 'way', r: 'relation'};
+  const features = new Array(n);
+  for (let i = 0; i < n; i++) features[i] = {properties: {name: names[i][0] || undefined, osm: T[names[i][1][0]] + '/' + names[i][1].slice(1),
+    chain: ci[i] ? cs[ci[i] - 1].id : undefined}, geometry: {coordinates: [lon[i], lat[i]]}};
+  return {features};
+}
+Promise.all([TILES ? null : fetch('data.geojson').then(r => r.json()), fetch('chains.json').then(r => r.json())]).then(async ([d, cs]) => {
+  data = TILES ? await loadPoints(cs) : d; cs.forEach(c => chains[c.id] = c);
+  document.getElementById('count').textContent = data.features.length.toLocaleString();
   update();
   mapReady.then(initMap, () => {});
 });

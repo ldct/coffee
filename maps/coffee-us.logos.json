@@ -1,0 +1,668 @@
+[
+ {
+  "id": "dutchbros",
+  "name": "Dutch Bros. Coffee",
+  "wikidata": "Q5317253",
+  "color": "#2a6ebb",
+  "count": 841,
+  "logo": "/logos/dutchbros.png"
+ },
+ {
+  "id": "scooters",
+  "name": "Scooter's Coffee",
+  "wikidata": "Q117280308",
+  "color": "#d2232a",
+  "count": 418,
+  "logo": "/logos/scooters.png"
+ },
+ {
+  "id": "caribou",
+  "name": "Caribou Coffee",
+  "wikidata": "Q5039494",
+  "color": "#5b3a29",
+  "count": 346,
+  "logo": "/logos/caribou.png",
+  "logo_src": "site:https://locations.cariboucoffee.com/assets/static/favicon-B91hiRgU.ico"
+ },
+ {
+  "id": "7brew",
+  "name": "7 Brew",
+  "wikidata": "Q131838275",
+  "color": "#8b0a14",
+  "count": 318
+ },
+ {
+  "id": "biggby",
+  "name": "Biggby Coffee",
+  "wikidata": "Q4906876",
+  "color": "#f7941d",
+  "count": 231,
+  "logo": "/logos/biggby.png"
+ },
+ {
+  "id": "coffeebean",
+  "name": "The Coffee Bean & Tea Leaf",
+  "wikidata": "Q1141384",
+  "color": "#5c2d91",
+  "count": 157,
+  "logo": "/logos/coffeebean.png"
+ },
+ {
+  "id": "blackrock",
+  "name": "Black Rock Coffee",
+  "wikidata": "Q64225934",
+  "color": "#333333",
+  "count": 137,
+  "logo": "/logos/blackrock.png",
+  "logo_src": "site:https://cdn.prod.website-files.com/688100e2544612eb562dc98d/68a3a244d810fd952a182791_BR_webclip.png"
+ },
+ {
+  "id": "humanbean",
+  "name": "The Human Bean",
+  "wikidata": "Q7740821",
+  "color": "#b5651d",
+  "count": 125,
+  "logo": "/logos/humanbean.png"
+ },
+ {
+  "id": "cornerbakery",
+  "name": "Corner Bakery",
+  "wikidata": "Q5171598",
+  "color": "#6b8e23",
+  "count": 91,
+  "logo": "/logos/cornerbakery.png"
+ },
+ {
+  "id": "85cbakerycafe",
+  "name": "85°C Bakery Cafe",
+  "wikidata": "Q4644852",
+  "color": "#e6194b",
+  "count": 73,
+  "logo": "/logos/85cbakerycafe.png"
+ },
+ {
+  "id": "philz",
+  "name": "Philz Coffee",
+  "wikidata": "Q18156812",
+  "color": "#0f9d8a",
+  "count": 71,
+  "logo": "/logos/philz.png"
+ },
+ {
+  "id": "beansandbrewscoffeehouse",
+  "name": "Beans & Brews Coffee House",
+  "wikidata": "Q111049239",
+  "color": "#3cb44b",
+  "count": 60,
+  "logo": "/logos/beansandbrewscoffeehouse.png",
+  "logo_src": "site:https://www.beansandbrews.com/wp/wp-content/uploads/2020/08/cropped-favicon-2-192x192.png"
+ },
+ {
+  "id": "bluebottle",
+  "name": "Blue Bottle Coffee",
+  "color": "#00a3e0",
+  "count": 60,
+  "site": "https://bluebottlecoffee.com/"
+ },
+ {
+  "id": "pjs",
+  "name": "PJ's Coffee of New Orleans",
+  "wikidata": "Q7119454",
+  "color": "#7a1f2b",
+  "count": 60,
+  "logo": "/logos/pjs.png"
+ },
+ {
+  "id": "lziggiscoffee",
+  "name": "Ziggi's Coffee",
+  "color": "#800000",
+  "local": true,
+  "count": 54,
+  "logo": "/logos/lziggiscoffee.png",
+  "logo_src": "site:https://ziggiscoffee.com/wp-content/uploads/cropped-ziggys-icon-no-bg-192x192.png"
+ },
+ {
+  "id": "honeydew",
+  "name": "Honey Dew Donuts",
+  "wikidata": "Q5893524",
+  "color": "#f2a900",
+  "count": 48,
+  "logo": "/logos/honeydew.png"
+ },
+ {
+  "id": "lepainquotidien",
+  "name": "Le Pain Quotidien",
+  "wikidata": "Q2046903",
+  "color": "#c56a3a",
+  "count": 43,
+  "logo": "/logos/lepainquotidien.png"
+ },
+ {
+  "id": "bluestonelane",
+  "name": "Bluestone Lane",
+  "wikidata": "Q130381059",
+  "color": "#3cb44b",
+  "count": 39,
+  "logo": "/logos/bluestonelane.png"
+ },
+ {
+  "id": "foxtailcoffee",
+  "name": "Foxtail Coffee",
+  "wikidata": "Q142407876",
+  "color": "#808000",
+  "count": 38,
+  "logo": "/logos/foxtailcoffee.png",
+  "logo_src": "site:https://static.wixstatic.com/media/078c7d_42b87bb951644c17836c7393ddcc387a%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/078c7d_42b87bb951644c17836c7393ddcc387a%7Emv2.png"
+ },
+ {
+  "id": "lsummermooncoffee",
+  "name": "Summer Moon Coffee",
+  "color": "#e6194b",
+  "local": true,
+  "count": 36,
+  "logo": "/logos/lsummermooncoffee.png",
+  "logo_src": "site:https://locations.summermooncoffee.com/cdn/shop/files/SummerMoon-Favicon.png"
+ },
+ {
+  "id": "parisbaguette",
+  "name": "Paris Baguette",
+  "wikidata": "Q62605260",
+  "color": "#42d4f4",
+  "count": 34,
+  "logo": "/logos/parisbaguette.png",
+  "logo_src": "site:https://parisbaguette.com/wp-content/uploads/2024/04/cropped-paris-baguette-favicon-192x192.png"
+ },
+ {
+  "id": "tattebakeryandcafe",
+  "name": "Tatte Bakery & Cafe",
+  "wikidata": "Q116671479",
+  "color": "#f032e6",
+  "count": 33,
+  "logo": "/logos/tattebakeryandcafe.png",
+  "logo_src": "site:https://tattebakery.com/_nuxt/icons/icon_512x512.39c7a3.png"
+ },
+ {
+  "id": "caffenero",
+  "name": "Caffè Nero",
+  "wikidata": "Q675808",
+  "color": "#1d3f72",
+  "count": 33,
+  "logo": "/logos/caffenero.png"
+ },
+ {
+  "id": "capitalone",
+  "name": "Capital One",
+  "wikidata": "Q1034654",
+  "color": "#fabed4",
+  "count": 32,
+  "logo": "/logos/capitalone.png"
+ },
+ {
+  "id": "ellianoscoffee",
+  "name": "Ellianos Coffee",
+  "wikidata": "Q131838287",
+  "color": "#9a6324",
+  "count": 32,
+  "logo": "/logos/ellianoscoffee.png"
+ },
+ {
+  "id": "lbigfootjava",
+  "name": "BigFoot Java",
+  "color": "#911eb4",
+  "local": true,
+  "count": 31,
+  "logo": "/logos/lbigfootjava.png",
+  "logo_src": "site:https://bigfootjava.com/wp-content/uploads/2017/09/cropped-favicon-192x192.png"
+ },
+ {
+  "id": "dunnbrotherscoffee",
+  "name": "Dunn Brothers Coffee",
+  "wikidata": "Q5315537",
+  "color": "#a9a9a9",
+  "count": 30,
+  "logo": "/logos/dunnbrotherscoffee.png"
+ },
+ {
+  "id": "lacolombe",
+  "name": "La Colombe Coffee Roasters",
+  "wikidata": "Q23461663",
+  "color": "#4a4a4a",
+  "count": 28,
+  "logo": "/logos/lacolombe.png",
+  "logo_src": "site:https://www.lacolombe.com/cdn/shop/files/dove-logo_256x256.jpg?v=1762348373"
+ },
+ {
+  "id": "blackriflecoffeecompany",
+  "name": "Black Rifle Coffee Company",
+  "wikidata": "Q64005031",
+  "color": "#911eb4",
+  "count": 28,
+  "logo": "/logos/blackriflecoffeecompany.png"
+ },
+ {
+  "id": "barnesandnoble",
+  "name": "Barnes & Noble",
+  "wikidata": "Q795454",
+  "color": "#9a6324",
+  "count": 27,
+  "logo": "/logos/barnesandnoble.png"
+ },
+ {
+  "id": "lmaman",
+  "name": "Maman",
+  "color": "#2f4f4f",
+  "local": true,
+  "count": 26,
+  "logo": "/logos/lmaman.png",
+  "logo_src": "site:https://mamannyc.com/favicon.ico"
+ },
+ {
+  "id": "betterbuzzcoffee",
+  "name": "Better Buzz Coffee",
+  "wikidata": "Q113138187",
+  "color": "#fabed4",
+  "count": 26,
+  "logo": "/logos/betterbuzzcoffee.png",
+  "logo_src": "site:https://betterbuzzcoffee.com/cdn/shop/t/51/assets/favicon.png?v=174636148489267105551734613805"
+ },
+ {
+  "id": "nespresso",
+  "name": "Nespresso",
+  "wikidata": "Q301301",
+  "color": "#2f4f4f",
+  "count": 26,
+  "logo": "/logos/nespresso.png"
+ },
+ {
+  "id": "lgravitycoffee",
+  "name": "Gravity Coffee",
+  "color": "#3cb44b",
+  "local": true,
+  "count": 25
+ },
+ {
+  "id": "gregoryscoffee",
+  "name": "Gregorys Coffee",
+  "wikidata": "Q28229714",
+  "color": "#2f4f4f",
+  "count": 25,
+  "logo": "/logos/gregoryscoffee.png"
+ },
+ {
+  "id": "lwakeupcall",
+  "name": "Wake Up Call",
+  "color": "#bfef45",
+  "local": true,
+  "count": 24,
+  "logo": "/logos/lwakeupcall.png",
+  "logo_src": "site:https://wuc.red/cdn/shop/files/favicon-0001_256x256.png?v=1613156218"
+ },
+ {
+  "id": "lsweetwaterscoffeeandtea",
+  "name": "Sweetwaters Coffee & Tea",
+  "color": "#aaffc3",
+  "local": true,
+  "count": 23,
+  "logo": "/logos/lsweetwaterscoffeeandtea.png",
+  "logo_src": "site:https://www.sweetwaterscafe.com/android-icon-192x192.png"
+ },
+ {
+  "id": "aromaespressobar",
+  "name": "Aroma Espresso Bar",
+  "wikidata": "Q2909872",
+  "color": "#e6194b",
+  "count": 23,
+  "logo": "/logos/aromaespressobar.png"
+ },
+ {
+  "id": "lwoodscoffee",
+  "name": "Woods Coffee",
+  "color": "#e6beff",
+  "local": true,
+  "count": 22,
+  "logo": "/logos/lwoodscoffee.png",
+  "logo_src": "site:https://woodscoffee.com/cdn/shop/files/woods-coffee-locator-icon_256x256.png?v=1644434741"
+ },
+ {
+  "id": "blankstreetcoffee",
+  "name": "Blank Street Coffee",
+  "wikidata": "Q114792509",
+  "color": "#3cb44b",
+  "count": 22,
+  "logo": "/logos/blankstreetcoffee.png"
+ },
+ {
+  "id": "lcolectivocoffee",
+  "name": "Colectivo Coffee",
+  "color": "#9a6324",
+  "local": true,
+  "count": 21,
+  "logo": "/logos/lcolectivocoffee.png",
+  "logo_src": "site:https://colectivo.com/cdn/shop/files/favicon_e552a4c4-84ce-4316-91fe-2c94ee728bc9.png?crop=center&height=256&v=1706127146&width=256"
+ },
+ {
+  "id": "compasscoffee",
+  "name": "Compass Coffee",
+  "wikidata": "Q55608242",
+  "color": "#a9a9a9",
+  "count": 21,
+  "logo": "/logos/compasscoffee.png"
+ },
+ {
+  "id": "nordstrom",
+  "name": "Nordstrom",
+  "wikidata": "Q174310",
+  "color": "#800000",
+  "count": 20,
+  "logo": "/logos/nordstrom.png"
+ },
+ {
+  "id": "gloriajeans",
+  "name": "Gloria Jean's",
+  "wikidata": "Q2666365",
+  "color": "#ffd8b1",
+  "count": 19,
+  "logo": "/logos/gloriajeans.png"
+ },
+ {
+  "id": "touslesjours",
+  "name": "Tous les Jours",
+  "wikidata": "Q3535609",
+  "color": "#2f4f4f",
+  "count": 19,
+  "logo": "/logos/touslesjours.png"
+ },
+ {
+  "id": "lbrooklynbagelandcoffeeco",
+  "name": "Brooklyn Bagel & Coffee Company",
+  "color": "#9a6324",
+  "local": true,
+  "count": 18,
+  "logo": "/logos/lbrooklynbagelandcoffeeco.png",
+  "logo_src": "site:https://bkbagel.com/wp-content/uploads/fbrfg/apple-touch-icon.png"
+ },
+ {
+  "id": "ldazbogcoffee",
+  "name": "Dazbog Coffee",
+  "color": "#808000",
+  "local": true,
+  "count": 18
+ },
+ {
+  "id": "lgracecoffeecompany",
+  "name": "Grace Coffee Company",
+  "color": "#a9a9a9",
+  "local": true,
+  "count": 18,
+  "logo": "/logos/lgracecoffeecompany.png",
+  "logo_src": "site:https://images.squarespace-cdn.com/content/v1/5e1010818aa5803c29ae9c9a/1584649227757-WAL0W4LTG0209QR483KB/favicon.ico?format=100w"
+ },
+ {
+  "id": "ccscoffeehouse",
+  "name": "CC's Coffee House",
+  "wikidata": "Q130241302",
+  "color": "#469990",
+  "count": 18,
+  "logo": "/logos/ccscoffeehouse.png",
+  "logo_src": "site:https://www.ccscoffee.com/apple-touch-icon.png"
+ },
+ {
+  "id": "lflorencecoffee",
+  "name": "Florence Coffee",
+  "color": "#4363d8",
+  "local": true,
+  "count": 17,
+  "logo": "/logos/lflorencecoffee.png",
+  "logo_src": "site:https://florencecoffeeco.com/cdn/shop/files/F-logo.png?v=1788305899&width=256"
+ },
+ {
+  "id": "lgourmetlatte",
+  "name": "Gourmet Latte",
+  "color": "#aaffc3",
+  "local": true,
+  "count": 17,
+  "logo": "/logos/lgourmetlatte.png",
+  "logo_src": "site:https://gourmetlatte.com/cdn/shop/files/Gourmet_Latte_Circle_Logo.png?crop=center&height=256&v=1687817793&width=256"
+ },
+ {
+  "id": "stansdonutsandcoffee",
+  "name": "Stan's Donuts & Coffee",
+  "wikidata": "Q120985884",
+  "color": "#4363d8",
+  "count": 17,
+  "logo": "/logos/stansdonutsandcoffee.png",
+  "logo_src": "site:https://media-cdn.getbento.com/accounts/b9a42d46517eb361df8be76e90ffe63f/media/images/16283cropped-Donut-32x32.png"
+ },
+ {
+  "id": "barista",
+  "name": "Barista",
+  "wikidata": "Q644735",
+  "color": "#800000",
+  "count": 17,
+  "logo": "/logos/barista.png"
+ },
+ {
+  "id": "lmercuryscoffeeco",
+  "name": "Mercurys Coffee Co.",
+  "color": "#000075",
+  "local": true,
+  "count": 16,
+  "logo": "/logos/lmercuryscoffeeco.png",
+  "logo_src": "site:https://mercurys.com/cdn/shop/t/40/assets/mc-favicon.png?v=151138289485356171671796754571"
+ },
+ {
+  "id": "lportcityjava",
+  "name": "Port City Java",
+  "color": "#bfef45",
+  "local": true,
+  "count": 16,
+  "logo": "/logos/lportcityjava.png",
+  "logo_src": "site:https://img1.wsimg.com/isteam/ip/16e0499f-6f86-4fa3-a2b4-bd7893312b8a/logo_rectangle.jpg/:/rs=w:180,h:180,m"
+ },
+ {
+  "id": "lcaffeladro",
+  "name": "Caffe Ladro",
+  "color": "#6b8e23",
+  "local": true,
+  "count": 15
+ },
+ {
+  "id": "lcoppermountaincoffee",
+  "name": "Copper Mountain Coffee",
+  "color": "#000075",
+  "local": true,
+  "count": 15,
+  "logo": "/logos/lcoppermountaincoffee.png",
+  "logo_src": "site:https://shop.coppermountaincoffee.com/cdn/shop/files/CMCFavicon.png?crop=center&height=256&v=1733182885&width=256"
+ },
+ {
+  "id": "lcutterspointcoffee",
+  "name": "Cutters Point Coffee",
+  "color": "#911eb4",
+  "local": true,
+  "count": 14,
+  "logo": "/logos/lcutterspointcoffee.png",
+  "logo_src": "site:https://cdn.prod.website-files.com/66bd080c1477cac13cf97fea/66df49644c6dcc530f35845e_CP-Icon-01.png"
+ },
+ {
+  "id": "lmarylouscoffee",
+  "name": "Marylou's Coffee",
+  "color": "#42d4f4",
+  "local": true,
+  "count": 14,
+  "logo": "/logos/lmarylouscoffee.png",
+  "logo_src": "site:https://marylous.com/wp-content/uploads/2020/05/cropped-72854378_3788275731197804_3625983327413993472_n-192x192.png"
+ },
+ {
+  "id": "lnudyscafe",
+  "name": "Nudy's Cafe",
+  "color": "#f58231",
+  "local": true,
+  "count": 14,
+  "logo": "/logos/lnudyscafe.png",
+  "logo_src": "site:https://www.nudyscafes.com/wp-content/uploads/2018/10/favicon-300x299.png"
+ },
+ {
+  "id": "lalfredcoffee",
+  "name": "Alfred Coffee",
+  "color": "#2f4f4f",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lalfredcoffee.png",
+  "logo_src": "site:https://locations.alfred.la/assets/static/favicon-CBCEth5s.png"
+ },
+ {
+  "id": "lcafeelite",
+  "name": "Cafe Elite",
+  "color": "#42d4f4",
+  "local": true,
+  "count": 13
+ },
+ {
+  "id": "lforfivecoffeeroasters",
+  "name": "For Five Coffee Roasters",
+  "color": "#c56a3a",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lforfivecoffeeroasters.png",
+  "logo_src": "site:https://media-cdn.getbento.com/accounts/56d1b1f3fe2e6281508b3a34bdd312e4/media/images/638favicon.png"
+ },
+ {
+  "id": "lkahwacoffee",
+  "name": "Kahwa Coffee",
+  "color": "#bfef45",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lkahwacoffee.png",
+  "logo_src": "site:https://cdn.shopify.com/s/files/1/0252/3709/4445/files/Kahwa_Favicon.png?v=1653504257&width=180"
+ },
+ {
+  "id": "lklatchcoffee",
+  "name": "Klatch Coffee",
+  "color": "#e6194b",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lklatchcoffee.png",
+  "logo_src": "site:https://www.klatchcoffee.com/cdn/shop/files/Favicon.svg?crop=center&height=256&v=1714433891&width=256"
+ },
+ {
+  "id": "lladybugbikiniespresso",
+  "name": "LadyBug Bikini Espresso",
+  "color": "#42d4f4",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lladybugbikiniespresso.png",
+  "logo_src": "site:https://img1.wsimg.com/isteam/ip/d124ad81-ff2f-4f7c-8656-83cf5d52e39d/logo/88364523-4521-4e4e-ac06-af03a57ba034.png/:/rs=w:180,h:180,m"
+ },
+ {
+  "id": "lqahwahhouse",
+  "name": "Qahwah House",
+  "color": "#2f4f4f",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lqahwahhouse.png",
+  "logo_src": "site:https://qahwahhouse.com/images/logo_img.png"
+ },
+ {
+  "id": "lsaxbys",
+  "name": "Saxbys",
+  "color": "#a9a9a9",
+  "local": true,
+  "count": 13,
+  "logo": "/logos/lsaxbys.png",
+  "logo_src": "site:https://media-cdn.getbento.com/aS7dlBIxSxKcfLexuNdd_favicon.png"
+ },
+ {
+  "id": "mattoespresso",
+  "name": "Matto Espresso",
+  "wikidata": "Q122209496",
+  "color": "#ffd8b1",
+  "count": 13,
+  "logo": "/logos/mattoespresso.png",
+  "logo_src": "site:https://www.matto.com/507-1/favicon.ico"
+ },
+ {
+  "id": "kitanda",
+  "name": "Kitanda",
+  "wikidata": "Q124249667",
+  "color": "#42d4f4",
+  "count": 13,
+  "logo": "/logos/kitanda.png",
+  "logo_src": "site:https://images.squarespace-cdn.com/content/v1/64f248f1ef3dbc0f877a2671/c864b2de-217a-4db6-947a-002456c742d8/favicon.ico?format=100w"
+ },
+ {
+  "id": "caffevita",
+  "name": "Caffé Vita",
+  "wikidata": "Q5017199",
+  "color": "#ffd8b1",
+  "count": 13,
+  "logo": "/logos/caffevita.png",
+  "logo_src": "site:https://www.caffevita.com/cdn/shop/files/Favicon.svg?crop=center&height=256&v=1745512033&width=256"
+ },
+ {
+  "id": "lbirchcoffee",
+  "name": "Birch Coffee",
+  "color": "#aaffc3",
+  "local": true,
+  "count": 12,
+  "logo": "/logos/lbirchcoffee.png",
+  "logo_src": "site:https://www.birchcoffee.com/cdn/shop/files/favicon120_256x256.png?v=1613688455"
+ },
+ {
+  "id": "lhungryghost",
+  "name": "Hungry Ghost",
+  "color": "#4363d8",
+  "local": true,
+  "count": 12,
+  "logo": "/logos/lhungryghost.png",
+  "logo_src": "site:https://media-cdn.getbento.com/R32Q37V2QMqOYDyXmYVe_favi.png"
+ },
+ {
+  "id": "ljitterzespresso",
+  "name": "Jitterz Espresso",
+  "color": "#800000",
+  "local": true,
+  "count": 12
+ },
+ {
+  "id": "llamarsdonutsandcoffee",
+  "name": "LaMar's Donuts and Coffee",
+  "color": "#dcbeff",
+  "local": true,
+  "count": 12
+ },
+ {
+  "id": "lmeritcoffee",
+  "name": "Merit Coffee",
+  "color": "#2f4f4f",
+  "local": true,
+  "count": 12,
+  "logo": "/logos/lmeritcoffee.png",
+  "logo_src": "site:https://meritcoffee.com/cdn/shop/files/FAVICON_Merit_22_640566b3-0390-4f17-83e7-ee7822e5aa49.png?crop=center&height=256&v=1666041594&width=256"
+ },
+ {
+  "id": "lsidecardoughnutsandcoffe",
+  "name": "Sidecar Doughnuts & Coffee",
+  "color": "#469990",
+  "local": true,
+  "count": 12,
+  "logo": "/logos/lsidecardoughnutsandcoffe.png",
+  "logo_src": "site:https://sidecardoughnuts.com/wp-content/themes/sidecar-doughnuts/dist/images/favicons/apple-touch-icon_f2fefabe.png"
+ },
+ {
+  "id": "ltoppotdoughnuts",
+  "name": "Top Pot Doughnuts",
+  "color": "#9a6324",
+  "local": true,
+  "count": 12
+ },
+ {
+  "id": "lwhidbeycoffee",
+  "name": "Whidbey Coffee",
+  "color": "#800000",
+  "local": true,
+  "count": 12,
+  "logo": "/logos/lwhidbeycoffee.png",
+  "logo_src": "site:https://www.whidbeycoffee.com/cdn/shop/files/favicon48x48.jpg?crop=center&height=256&v=1782595114&width=256"
+ }
+]

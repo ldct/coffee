@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoffeeNear.me — United States</title><link rel="icon" href="/coffee.svg">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@4.3.0/dist/pmtiles.js"></script>
+<link rel="stylesheet" href="/style.css"><style>:root{--theme:#6f4e37}</style>
+</head><body><div id="page">
+<header><a href="/" class="home"><img src="/coffee.svg" alt=""><h1>CoffeeNear.me</h1></a><span class="sub">United States · <span id="count"></span> coffee shops from OpenStreetMap</span></header>
+<div id="wrap">
+  <aside>
+    <input id="q" placeholder="Filter (e.g. Dutch Bros)…" autocomplete="off">
+    <div class="legend" id="listhead"></div>
+    <ul id="list"></ul>
+  </aside>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <section id="share" aria-live="polite">
+      <div class="share-title"><span id="share-n"></span><button id="share-clear" hidden>show all ✕</button></div>
+      <div id="bar"></div>
+      <div id="chips"></div>
+    </section>
+  </div>
+</div></div>
+<script>window.MAP = {"site": "CoffeeNear.me", "icon": "/coffee.svg", "noun": "coffee shop", "where": "United States", "center": [-96, 38.5], "zoom": 3.6, "placeholder": "Filter (e.g. Dutch Bros)…", "theme": "#6f4e37", "tiles": "coffee.pmtiles", "layer": "coffee"};</script>
+<script src="/app.js"></script>
+</body></html>

@@ -22,7 +22,8 @@ class HTTPRangeFile(io.RawIOBase):
         data = urllib.request.urlopen(req).read()
         assert len(data) == n, (len(data), n)
         self.bytes_fetched += n; self.requests += 1
-        open(key, "wb").write(data)
+        if n >= 4_000_000 or not os.environ.get("NO_RANGE_CACHE"):  # footer always cached
+            open(key, "wb").write(data)
         return data
     def read(self, n=-1):
         if n is None or n < 0: n = self.size - self.pos
