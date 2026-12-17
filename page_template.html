@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SITE}} — {{WHERE}}</title><link rel="icon" href="{{ICON}}">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<link rel="stylesheet" href="/style.css"><style>:root{--theme:{{THEME}}}</style>
+</head><body><div id="page">
+<header><a href="/" class="home"><img src="{{ICON}}" alt=""><h1>{{SITE}}</h1></a><span class="sub">{{WHERE}} · <span id="count"></span> {{NOUN}}s from OpenStreetMap</span></header>
+<div id="wrap">
+  <aside>
+    <input id="q" placeholder="{{PLACEHOLDER}}" autocomplete="off">
+    <div class="legend" id="listhead"></div>
+    <ul id="list"></ul>
+  </aside>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <section id="share" aria-live="polite">
+      <div class="share-title"><span id="share-n"></span><button id="share-clear" hidden>show all ✕</button></div>
+      <div id="bar"></div>
+      <div id="chips"></div>
+    </section>
+  </div>
+</div></div>
+<script>window.MAP = {{CONFIG}};</script>
+<script src="/app.js"></script>
+</body></html>

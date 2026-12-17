@@ -1,16 +1,20 @@
-"""Tag each feature with a canonical chain id (brand or name regex match) and write web/chains.json."""
-import json, re, collections
-chains = json.load(open("chains.json"))
-for c in chains:
-    if c["id"] == "itea": c.pop("logo", None)
-json.dump(chains, open("chains.json", "w"), ensure_ascii=False, indent=1)
-d = json.load(open("web/boba.geojson")); n = collections.Counter()
+"""Tag features with a canonical chain id (regex on brand or name).
+Usage: assign_chains.py maps/X.chains.json web/X/data.geojson  -> also writes web/X/chains.json"""
+import json, re, sys, collections, os
+from PIL import Image
+chains_path, geo_path = sys.argv[1:3]
+chains = json.load(open(chains_path))
+d = json.load(open(geo_path)); n = collections.Counter()
 for f in d["features"]:
     p = f["properties"]; fields = [p.get("brand") or "", p.get("name") or ""]
     p.pop("chain", None)
     for c in chains:
         if any(re.search(c["re"], s, re.I) for s in fields): p["chain"] = c["id"]; break
     n[p.get("chain", "(other)")] += 1
-json.dump(d, open("web/boba.geojson", "w"), ensure_ascii=False)
-json.dump([{k: c[k] for k in ("id", "name", "color", "logo") if k in c} for c in chains], open("web/chains.json", "w"), ensure_ascii=False, indent=1)
+json.dump(d, open(geo_path, "w"), ensure_ascii=False)
+for c in chains:
+    if c.get("logo"):
+        w, h = Image.open("web" + c["logo"]).size; c["aspect"] = round(w / h, 2)
+json.dump([{k: c[k] for k in ("id", "name", "color", "logo", "aspect") if k in c} for c in chains],
+          open(os.path.join(os.path.dirname(geo_path), "chains.json"), "w"), ensure_ascii=False, indent=1)
 print(n.most_common())

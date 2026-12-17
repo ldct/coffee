@@ -5,7 +5,7 @@
   "re": "gong ?cha|貢茶|공차",
   "color": "#8b1d2c",
   "wikidata": "Q5581670",
-  "logo": "logos/gongcha.png"
+  "logo": "/logos/gongcha.png"
  },
  {
   "id": "koi",
@@ -14,7 +14,7 @@
   "color": "#f2a900",
   "search": "KOI Thé",
   "wikidata": "Q56393853",
-  "logo": "logos/koi.png"
+  "logo": "/logos/koi.png"
  },
  {
   "id": "liho",
@@ -36,7 +36,7 @@
   "re": "chagee|bawangchaji|霸王茶姬",
   "color": "#1f3b2d",
   "wikidata": "Q125052867",
-  "logo": "logos/chagee.png"
+  "logo": "/logos/chagee.png"
  },
  {
   "id": "chicha",
@@ -44,7 +44,7 @@
   "re": "chicha|吃茶三千",
   "color": "#b08d57",
   "wikidata": "Q133042869",
-  "logo": "logos/chicha.png"
+  "logo": "/logos/chicha.png"
  },
  {
   "id": "itea",
@@ -60,7 +60,7 @@
   "color": "#3d2b56",
   "search": "R&B Tea",
   "wikidata": "Q124094218",
-  "logo": "logos/rnb.png"
+  "logo": "/logos/rnb.png"
  },
  {
   "id": "sharetea",
@@ -82,7 +82,7 @@
   "re": "playmade",
   "color": "#ff7a00",
   "search": "PlayMade bubble tea",
-  "logo": "logos/playmade.png"
+  "logo": "/logos/playmade.png"
  },
  {
   "id": "yifang",
@@ -90,7 +90,7 @@
   "re": "yi ?fang|一芳",
   "color": "#5a7d2a",
   "wikidata": "Q66196395",
-  "logo": "logos/yifang.png"
+  "logo": "/logos/yifang.png"
  },
  {
   "id": "tigersugar",
@@ -98,7 +98,7 @@
   "re": "tiger sugar|老虎堂",
   "color": "#2b2b2b",
   "wikidata": "Q76099070",
-  "logo": "logos/tigersugar.png"
+  "logo": "/logos/tigersugar.png"
  },
  {
   "id": "heytea",
@@ -106,7 +106,7 @@
   "re": "hey ?tea|喜茶",
   "color": "#444444",
   "wikidata": "Q60875376",
-  "logo": "logos/heytea.png"
+  "logo": "/logos/heytea.png"
  },
  {
   "id": "heylongcha",
@@ -121,7 +121,7 @@
   "color": "#2e7d32",
   "search": "Milksha",
   "wikidata": "Q67934215",
-  "logo": "logos/milksha.png"
+  "logo": "/logos/milksha.png"
  },
  {
   "id": "partea",
@@ -141,7 +141,7 @@
   "re": "kung fu tea",
   "color": "#d32f2f",
   "wikidata": "Q66023886",
-  "logo": "logos/kungfutea.png"
+  "logo": "/logos/kungfutea.png"
  },
  {
   "id": "thealley",

@@ -3,13 +3,15 @@
   "id": "gongcha",
   "name": "Gong Cha",
   "color": "#8b1d2c",
-  "logo": "logos/gongcha.png"
+  "logo": "/logos/gongcha.png",
+  "aspect": 0.75
  },
  {
   "id": "koi",
   "name": "KOI Thé",
   "color": "#f2a900",
-  "logo": "logos/koi.png"
+  "logo": "/logos/koi.png",
+  "aspect": 1.0
  },
  {
   "id": "liho",
@@ -25,13 +27,15 @@
   "id": "chagee",
   "name": "Chagee",
   "color": "#1f3b2d",
-  "logo": "logos/chagee.png"
+  "logo": "/logos/chagee.png",
+  "aspect": 1.0
  },
  {
   "id": "chicha",
   "name": "Chicha San Chen",
   "color": "#b08d57",
-  "logo": "logos/chicha.png"
+  "logo": "/logos/chicha.png",
+  "aspect": 1.0
  },
  {
   "id": "itea",
@@ -42,7 +46,8 @@
   "id": "rnb",
   "name": "R&B Tea",
   "color": "#3d2b56",
-  "logo": "logos/rnb.png"
+  "logo": "/logos/rnb.png",
+  "aspect": 1.0
  },
  {
   "id": "sharetea",
@@ -58,25 +63,29 @@
   "id": "playmade",
   "name": "PlayMade",
   "color": "#ff7a00",
-  "logo": "logos/playmade.png"
+  "logo": "/logos/playmade.png",
+  "aspect": 1.0
  },
  {
   "id": "yifang",
   "name": "Yi Fang",
   "color": "#5a7d2a",
-  "logo": "logos/yifang.png"
+  "logo": "/logos/yifang.png",
+  "aspect": 0.58
  },
  {
   "id": "tigersugar",
   "name": "Tiger Sugar",
   "color": "#2b2b2b",
-  "logo": "logos/tigersugar.png"
+  "logo": "/logos/tigersugar.png",
+  "aspect": 1.0
  },
  {
   "id": "heytea",
   "name": "Heytea",
   "color": "#444444",
-  "logo": "logos/heytea.png"
+  "logo": "/logos/heytea.png",
+  "aspect": 2.98
  },
  {
   "id": "heylongcha",
@@ -87,7 +96,8 @@
   "id": "milksha",
   "name": "Milksha",
   "color": "#2e7d32",
-  "logo": "logos/milksha.png"
+  "logo": "/logos/milksha.png",
+  "aspect": 1.0
  },
  {
   "id": "partea",
@@ -103,7 +113,8 @@
   "id": "kungfutea",
   "name": "Kung Fu Tea",
   "color": "#d32f2f",
-  "logo": "logos/kungfutea.png"
+  "logo": "/logos/kungfutea.png",
+  "aspect": 1.0
  },
  {
   "id": "thealley",

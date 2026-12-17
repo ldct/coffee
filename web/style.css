@@ -1,11 +1,11 @@
 html,body{margin:0;height:100%;font-family:ui-rounded,"Nunito",system-ui,sans-serif;background:#fbefe1;color:#3b2314}
 #page{display:flex;flex-direction:column;height:100%}
-header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#c99a6b;color:#fff;border-bottom:3px solid #3b2314}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--theme,#c99a6b);color:#fff;border-bottom:3px solid #3b2314}
 header img{width:34px}header h1{margin:0;font-size:22px}header .sub{margin-left:auto;font-size:14px;opacity:.95}
 #wrap{flex:1;display:flex;min-height:0}
 #mapwrap{flex:1;position:relative}#map{position:absolute;inset:0}
 aside{width:290px;overflow:auto;background:#fff8ef;border-right:2px solid #e3cdb3;font-size:14px}
-aside input{box-sizing:border-box;width:calc(100% - 20px);margin:10px;padding:8px 10px;border:2px solid #c99a6b;border-radius:20px;font:inherit}
+aside input{box-sizing:border-box;width:calc(100% - 20px);margin:10px;padding:8px 10px;border:2px solid var(--theme,#c99a6b);border-radius:20px;font:inherit}
 aside .legend{padding:0 12px 8px;font-size:12px;color:#7a5a40}
 aside ul{list-style:none;margin:0;padding:0}
 aside li{display:flex;gap:8px;align-items:center;padding:6px 12px;border-top:1px solid #f0e0cc;cursor:pointer}
@@ -32,3 +32,12 @@ aside li:hover{background:#f6e4cf}aside li small{display:block;color:#8a6a50}
 .maplibregl-popup-content{font-family:inherit;border-radius:12px}
 .pop h3{margin:0 0 4px;display:flex;gap:6px;align-items:center}.pop div{font-size:12px;color:#6a4a30;margin-top:2px}
 @media(max-width:700px){aside{display:none}header .sub{display:none}#share{width:calc(100% - 60px)}}
+
+header a.home{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.badge.wide{width:44px;border-radius:13px;background-size:84%}
+.seg img.wide{width:auto;max-width:64px;height:20px;border-radius:5px;padding:2px 4px}
+body.landing{display:grid;place-items:center;min-height:100%}
+.landing main{max-width:520px;padding:2em;text-align:center}.landing h1{font-size:40px;margin:0}
+.landing .card{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;
+  margin:14px 0;padding:14px 18px;border:2px solid #3b2314;border-radius:16px;background:#fff8ef;color:inherit;text-decoration:none}
+.landing .card:hover{background:#f6e4cf}.landing .card img{grid-row:span 2;width:56px}.landing .card span{color:#7a5a40;font-size:14px}

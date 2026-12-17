@@ -28,5 +28,5 @@ for rg in rgs:
                  "amenity": r["amenity"], "shop": r["shop"], "opening_hours": r["opening_hours"], "website": r["website"]}
         props = {k: v for k, v in props.items() if v is not None and v == v}
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]}, "properties": props})
-json.dump({"type": "FeatureCollection", "features": feats}, open("web/boba.geojson", "w"), ensure_ascii=False)
+json.dump({"type": "FeatureCollection", "features": feats}, open("web/boba-singapore/data.geojson", "w"), ensure_ascii=False)
 print(f"{len(feats)} features; fetched {f.bytes_fetched/1e6:.1f} MB in {f.requests} requests")

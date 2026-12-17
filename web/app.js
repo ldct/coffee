@@ -1,4 +1,5 @@
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CFG = window.MAP;
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
 const TOP_K = 8;            // chains shown individually in the bar; the rest become "Other chains"
 let chains = {}, data, map = null, selected = null;   // selected = chain id filter (or null)
@@ -7,12 +8,12 @@ const chainOf = f => chains[f.properties.chain] || INDIE;
 const initials = name => name.replace(/[^A-Za-z0-9& ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
 const label = f => f.properties.name || f.properties.brand || '';
 function badgeHTML(c) {
-  if (c.logo) return `<span class="badge" style="--c:${c.color};background-image:url(${c.logo})"></span>`;
-  if (c === INDIE) return `<span class="badge" style="--c:${c.color};background-image:url(boba.svg)"></span>`;
+  if (c.logo) return `<span class="badge${c.aspect > 1.8 ? ' wide' : ''}" style="--c:${c.color};background-image:url(${c.logo})"></span>`;
+  if (c === INDIE) return `<span class="badge" style="--c:${c.color};background-image:url(${CFG.icon})"></span>`;
   return `<span class="badge txt" style="--c:${c.color}">${esc(initials(c.name))}</span>`;
 }
 function popup(f) {
-  const p = f.properties, c = chainOf(f), title = p.name || p.brand || 'Boba (unnamed)';
+  const p = f.properties, c = chainOf(f), title = p.name || p.brand || '(unnamed)';
   return `<div class="pop"><h3>${badgeHTML(c)} ${esc(title)}</h3>
   ${c !== INDIE ? `<div>Chain: ${esc(c.name)}</div>` : ''}${p.cuisine ? `<div>Cuisine: ${esc(p.cuisine)}</div>` : ''}
   ${p.opening_hours ? `<div>Hours: ${esc(p.opening_hours)}</div>` : ''}
@@ -23,19 +24,20 @@ function popup(f) {
 // ---------- map ----------
 try {
   map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/positron',
-    center: [103.82, 1.355], zoom: 11, hash: true, attributionControl: false});
+    center: CFG.center, zoom: CFG.zoom, hash: true, attributionControl: false});
   map.on('error', e => console.error('map error', e.error && e.error.message));
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
   map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccuracy: true}}), 'top-right');
-  map.addControl(new maplibregl.AttributionControl({customAttribution: 'Boba data: <a href="https://layercake.openstreetmap.us/">Layercake</a> / © OpenStreetMap contributors · logos © their owners'}));
+  map.addControl(new maplibregl.AttributionControl({customAttribution: 'Data: <a href="https://layercake.openstreetmap.us/">Layercake</a> / © OpenStreetMap contributors · logos © their owners'}));
 } catch (e) {
-  document.getElementById('map').innerHTML = '<p style="padding:6em 2em">🧋 This browser can’t draw the map (WebGL unavailable). The list still works.</p>';
+  document.getElementById('map').innerHTML = '<p style="padding:6em 2em">This browser can’t draw the map (WebGL unavailable). The list still works.</p>';
   map = null;
 }
 const mapReady = map ? new Promise(r => map.on('load', r)) : Promise.reject();
 
 // Round badge for a chain, drawn on a canvas: logo (or initials) inside a ring in the chain colour.
 async function makeBadge(c) {
+  if (c.logo && c.aspect > 1.8) return makePill(c);
   const S = 96, cv = document.createElement('canvas'); cv.width = cv.height = S;
   const g = cv.getContext('2d'), r = S / 2;
   g.beginPath(); g.arc(r, r, r - 3, 0, 2 * Math.PI); g.fillStyle = c.logo ? '#fff' : c.color; g.fill();
@@ -53,8 +55,22 @@ async function makeBadge(c) {
   return g.getImageData(0, 0, S, S);
 }
 
+// Wide wordmark logos (Dunkin', Tim Hortons…) get a rounded pill instead of a circle.
+async function makePill(c) {
+  const H = 64, W = Math.round(Math.min(220, H * 0.62 * c.aspect + 30)), cv = document.createElement('canvas');
+  cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const pill = inset => { g.beginPath(); g.roundRect(inset, inset, W - 2 * inset, H - 2 * inset, H / 2 - inset); };
+  pill(2); g.fillStyle = '#fff'; g.fill();
+  const img = new Image(); img.src = c.logo; await img.decode();
+  const k = Math.min((W - 30) / img.width, H * 0.55 / img.height);
+  g.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k);
+  pill(4.5); g.lineWidth = 6; g.strokeStyle = c.color; g.stroke();
+  pill(1); g.lineWidth = 2; g.strokeStyle = '#3b2314'; g.stroke();
+  return g.getImageData(0, 0, W, H);
+}
+
 async function initMap() {
-  const cup = new Image(64, 64); cup.src = 'boba.svg'; await cup.decode(); map.addImage('boba', cup);
+  const cup = new Image(64, 64); cup.src = CFG.icon; await cup.decode(); map.addImage('generic', cup);
   for (const c of Object.values(chains)) map.addImage('chain-' + c.id, await makeBadge(c), {pixelRatio: 2});
   map.addSource('boba', {type: 'geojson', data});
   const colorExpr = ['match', ['get', 'chain'], ...Object.values(chains).flatMap(c => [c.id, c.color]), INDIE.color];
@@ -62,7 +78,7 @@ async function initMap() {
     'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3.5, 12.5, 7],
     'circle-color': colorExpr, 'circle-stroke-color': '#3b2314', 'circle-stroke-width': 1.2}});
   map.addLayer({id: 'boba-icon', type: 'symbol', source: 'boba', minzoom: 12.5, layout: {
-    'icon-image': ['case', ['has', 'chain'], ['concat', 'chain-', ['get', 'chain']], 'boba'],
+    'icon-image': ['case', ['has', 'chain'], ['concat', 'chain-', ['get', 'chain']], 'generic'],
     'icon-size': ['interpolate', ['linear'], ['zoom'], 12.5, ['case', ['has', 'chain'], .55, .3], 17, ['case', ['has', 'chain'], 1, .55]],
     'icon-allow-overlap': true,
     'text-field': ['step', ['zoom'], '', 15, ['coalesce', ['get', 'name'], ['get', 'brand']]],
@@ -98,7 +114,7 @@ function update() {
   const restSet = new Set(rest.map(([c]) => c.id));
   data.features.forEach(f => f._other = restSet.has(f.properties.chain));
   const segs = top.map(([c, n]) => ({c, n}));
-  if (rest.length) segs.push({c: {id: 'otherchains', name: `${rest.length} other chains`, color: '#8d6e63'}, n: rest.reduce((s, [, n]) => s + n, 0)});
+  if (rest.length) segs.push({c: {id: 'otherchains', name: `${rest.length} other chain${rest.length > 1 ? "s" : ""}`, color: '#8d6e63'}, n: rest.reduce((s, [, n]) => s + n, 0)});
   if (counts.get(INDIE)) segs.push({c: INDIE, n: counts.get(INDIE)});
   renderBar(segs, visible.length);
   renderList(visible.filter(matchesChain));
@@ -120,7 +136,7 @@ function update() {
 const bar = document.getElementById('bar'), chips = document.getElementById('chips');
 const segEls = new Map();
 function renderBar(segs, total) {
-  document.getElementById('share-n').textContent = total ? `In view: ${total} boba shop${total > 1 ? 's' : ''}` : 'No boba in view — pan around!';
+  document.getElementById('share-n').textContent = total ? `In view: ${total} ${CFG.noun}${total > 1 ? 's' : ''}` : `No ${CFG.noun}s in view — pan around!`;
   document.getElementById('share-clear').hidden = !selected;
   const order = segs.map(s => s.c.id);
   // reuse elements by chain id so flex-grow transitions animate as you pan
@@ -133,9 +149,9 @@ function renderBar(segs, total) {
       segEls.set(c.id, el);
     }
     const pct = 100 * n / total, w = bar.clientWidth * n / total;
-    const logo = c.logo ? `<img src="${c.logo}" alt="">` : c === INDIE ? `<img src="boba.svg" alt="">` : '';
-    const showLogo = logo && w > 30, txt = `${Math.round(pct)}%`;
-    el.innerHTML = (showLogo ? logo : '') + (w > (showLogo ? 64 : 34) ? txt : '');
+    const wide = c.aspect > 1.8, logo = c.logo ? `<img src="${c.logo}" alt=""${wide ? ' class="wide"' : ''}>` : c === INDIE ? `<img src="${CFG.icon}" alt="">` : '';
+    const showLogo = logo && w > (wide ? 70 : 30), txt = `${Math.round(pct)}%`;
+    el.innerHTML = (showLogo ? logo : '') + (w > (showLogo ? (wide ? 110 : 64) : 34) ? txt : '');
     el.title = `${c.name}: ${n} (${pct.toFixed(1)}%)`;
     el.style.flexGrow = n;
     el.classList.toggle('dim', !!selected && selected !== c.id);
@@ -153,7 +169,7 @@ function renderList(feats) {
   feats = [...feats].sort((a, b) => (!label(a)) - (!label(b)) || label(a).localeCompare(label(b)));
   list.replaceChildren(...feats.map(f => {
     const li = document.createElement('li'), c = chainOf(f);
-    li.innerHTML = `${badgeHTML(c)}<span>${esc(label(f) || 'Boba (unnamed)')}<small>${esc(c !== INDIE ? c.name : (f.properties.cuisine || ''))}</small></span>`;
+    li.innerHTML = `${badgeHTML(c)}<span>${esc(label(f) || '(unnamed)')}<small>${esc(c !== INDIE ? c.name : (f.properties.cuisine || ''))}</small></span>`;
     li.onclick = () => { if (!map) return; map.flyTo({center: f.geometry.coordinates, zoom: 16});
       new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(f)).addTo(map); };
     return li;
@@ -162,7 +178,7 @@ function renderList(feats) {
 q.addEventListener('input', update);
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };
 
-Promise.all([fetch('boba.geojson').then(r => r.json()), fetch('chains.json').then(r => r.json())]).then(([d, cs]) => {
+Promise.all([fetch('data.geojson').then(r => r.json()), fetch('chains.json').then(r => r.json())]).then(([d, cs]) => {
   data = d; cs.forEach(c => chains[c.id] = c);
   document.getElementById('count').textContent = data.features.length;
   update();

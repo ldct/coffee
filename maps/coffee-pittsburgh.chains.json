@@ -1,0 +1,209 @@
+[
+ {
+  "id": "starbucks",
+  "name": "Starbucks",
+  "re": "starbucks",
+  "color": "#00704a",
+  "wikidata": "Q37158",
+  "logo_file": "enwiki:Starbucks_Corporation_Logo_2011.svg",
+  "logo": "/logos/starbucks.png",
+  "logo_src": "enwiki:Starbucks_Corporation_Logo_2011.svg"
+ },
+ {
+  "id": "dunkin",
+  "name": "Dunkin'",
+  "re": "dunkin'?( donuts)?$|^dunkin",
+  "color": "#ff671f",
+  "wikidata": "Q847743",
+  "logo_file": "commons:Dunkin' logo.svg",
+  "logo": "/logos/dunkin.png",
+  "logo_src": "commons:Dunkin' logo.svg"
+ },
+ {
+  "id": "timhortons",
+  "name": "Tim Hortons",
+  "re": "tim hortons",
+  "color": "#c8102e",
+  "wikidata": "Q175106",
+  "logo": "/logos/timhortons.png",
+  "logo_src": "commons:Tim Hortons Logo.svg"
+ },
+ {
+  "id": "peets",
+  "name": "Peet's Coffee",
+  "re": "peet'?s",
+  "color": "#4e2a1e",
+  "wikidata": "Q1094101",
+  "logo": "/logos/peets.png",
+  "logo_src": "commons:Peet's Coffee logo.svg"
+ },
+ {
+  "id": "7brew",
+  "name": "7 Brew",
+  "re": "^7 ?brew",
+  "color": "#b5121b",
+  "wikidata": "Q114814452",
+  "site": "https://7brew.com/"
+ },
+ {
+  "id": "aromajoes",
+  "name": "Aroma Joe's",
+  "re": "aroma joe",
+  "color": "#d71920",
+  "site": "https://aromajoes.com/",
+  "logo": "/logos/aromajoes.png",
+  "logo_src": "site:https://aromajoes.com/wp-content/uploads/2021/03/cropped-aj-favicon-192x192.png"
+ },
+ {
+  "id": "joejuice",
+  "name": "Joe & The Juice",
+  "re": "joe & the juice",
+  "color": "#e2007a",
+  "wikidata": "Q27947964",
+  "site": "https://www.joejuice.com/",
+  "logo": "/logos/joejuice.png",
+  "logo_src": "site:https://www.joejuice.com/images/icons/apple-touch-icon.png"
+ },
+ {
+  "id": "commonplace",
+  "name": "Commonplace Coffee",
+  "re": "commonplace",
+  "color": "#2b2b2b",
+  "site": "https://commonplacecoffee.com/",
+  "logo": "/logos/commonplace.png",
+  "logo_src": "site:https://commonplacecoffee.com/cdn/shop/files/CPC-Monogram1.png?crop=center&height=256&v=1712456305&width=256"
+ },
+ {
+  "id": "defer",
+  "name": "De Fer Coffee & Tea",
+  "re": "de fer",
+  "color": "#9c6b4e",
+  "site": "https://www.defer.coffee/",
+  "logo": "/logos/defer.png",
+  "logo_src": "site:https://images.squarespace-cdn.com/content/v1/605b9257affe47617d6a4e81/c6c4ee5a-726b-4a48-94d5-50a5e402f45d/favicon.ico?format=100w"
+ },
+ {
+  "id": "yinz",
+  "name": "Yinz Coffee",
+  "re": "yinz coffee",
+  "color": "#ffb81c",
+  "site": "https://www.yinzcoffee.com/",
+  "logo": "/logos/yinz.png",
+  "logo_src": "site:https://images.squarespace-cdn.com/content/v1/5f8ed84ffeb9f05f9f283acf/1611767590776-UO23Z3KKJKAMAVIW5KM9/favicon.ico"
+ },
+ {
+  "id": "redhawk",
+  "name": "Redhawk Coffee",
+  "re": "redhawk",
+  "color": "#b03a2e",
+  "site": "https://redhawkcoffee.com/",
+  "logo_src": "site:https://redhawkcoffee.com/cdn/shop/files/Redhawk-thebird-transparent_256x256.png?v=1642629084",
+  "logo": "/logos/redhawk.png"
+ },
+ {
+  "id": "crazymocha",
+  "name": "Crazy Mocha",
+  "re": "crazy mocha",
+  "color": "#6b2d5c",
+  "site": "https://www.crazymocha.com/"
+ },
+ {
+  "id": "laprima",
+  "name": "La Prima Espresso",
+  "re": "la prima",
+  "color": "#2b4f81",
+  "site": "https://www.laprima.com/",
+  "logo": "/logos/laprima.png",
+  "logo_src": "site:https://laprima.com/cdn/shop/files/La-Prima_Favicon.png?crop=center&height=256&v=1776275049&width=256"
+ },
+ {
+  "id": "coffeetree",
+  "name": "Coffee Tree Roasters",
+  "re": "coffee tree roasters",
+  "color": "#4b7f3a",
+  "site": "https://www.coffeetree.com/",
+  "logo": "/logos/coffeetree.png",
+  "logo_src": "site:https://images.squarespace-cdn.com/content/v1/5bf1e93b50a54f7ad91384ea/1584653312873-VIT5WZQQ5JLVJLR07PM1/favicon.ico?format=100w"
+ },
+ {
+  "id": "convive",
+  "name": "Convive Coffee",
+  "re": "convive",
+  "color": "#6a8d73",
+  "site": "https://www.convivecoffee.com/",
+  "logo": "/logos/convive.png",
+  "logo_src": "site:https://convivecoffee.com/cdn/shop/files/convive-favicon-512.png?crop=center&height=180&v=1792374219&width=180"
+ },
+ {
+  "id": "anchoranvil",
+  "name": "Anchor & Anvil",
+  "re": "anchor & anvil",
+  "color": "#2f4f4f",
+  "site": "https://www.anchorandanvilcoffee.com/"
+ },
+ {
+  "id": "mediterra",
+  "name": "Mediterra Cafe",
+  "re": "mediterra caf",
+  "color": "#c58b3f",
+  "logo": "/logos/mediterra.png",
+  "logo_src": "site:https://static.wixstatic.com/media/280822_25414485e0484a06bdc1420e20bd750c%7Emv2.jpg/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/280822_25414485e0484a06bdc1420e20bd750c%7Emv2.jpg"
+ },
+ {
+  "id": "rockincat",
+  "name": "Rockin' Cat",
+  "re": "rockin'? cat",
+  "color": "#7b3f99",
+  "logo": "/logos/rockincat.png",
+  "logo_src": "site:https://images.squarespace-cdn.com/content/v1/5f599beedd4f8e75e852e08c/1599709055008-3JZOP6K5QDV3IDMAKRUE/favicon.ico?format=100w"
+ },
+ {
+  "id": "coffeevillage",
+  "name": "The Coffee Village",
+  "re": "coffee village",
+  "color": "#8d6e63",
+  "logo": "/logos/coffeevillage.png",
+  "logo_src": "site:https://coffeevillages.com/cdn/shop/files/coffee-village-favicon.png?crop=center&height=256&v=1702491373&width=256"
+ },
+ {
+  "id": "muddycup",
+  "name": "Muddy Cup",
+  "re": "muddy cup",
+  "color": "#5d4037"
+ },
+ {
+  "id": "delanies",
+  "name": "Delanie's Coffee",
+  "re": "delanie",
+  "color": "#d4a373"
+ },
+ {
+  "id": "colombino",
+  "name": "Colombino Coffee",
+  "re": "colombino",
+  "color": "#a0522d",
+  "logo": "/logos/colombino.png",
+  "logo_src": "site:https://www.colombino.com/cdn/shop/files/colombino-100_colombian-coffee-bear-logo-1.png?crop=center&height=256&v=1784341137&width=256"
+ },
+ {
+  "id": "cafe61",
+  "name": "Cafe 61",
+  "re": "^61[bc] caf",
+  "color": "#3b6ea5"
+ },
+ {
+  "id": "curbside",
+  "name": "Curbside",
+  "re": "^curbside",
+  "color": "#e07a5f",
+  "nologo": true
+ },
+ {
+  "id": "softspot",
+  "name": "The Soft Spot",
+  "re": "soft spot",
+  "color": "#f4a261",
+  "logo": "/logos/softspot.png",
+  "logo_src": "site:https://www.thesoftspotpgh.com/uploads/b/b01fd1c0-291c-11f1-a24f-45bf7a4116a9/icon_180x180_ios_MzI1Mj.png?width=180"
+ }
+]
