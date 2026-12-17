@@ -1,4 +1,4 @@
-# …Near.me prototypes — chain-share maps from OpenStreetMap
+# Chain Maps — chain-share maps from OpenStreetMap
 
 Data: [Layercake](https://layercake.openstreetmap.us/) `pois.parquet` (4.4 GiB GeoParquet), read with HTTP range requests
 — no Overpass, no full download. Every fetched byte range is cached in `.rangecache/`, so reruns cost no traffic.
