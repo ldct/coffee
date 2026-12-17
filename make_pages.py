@@ -7,7 +7,7 @@ MAPS = {
                         "center": [-79.97, 40.44], "zoom": 11.5, "placeholder": "Filter (e.g. Commonplace)…", "theme": "#6f4e37"},
   "coffee-us": {"site": "CoffeeNear.me", "icon": "/coffee.svg", "noun": "coffee shop", "where": "United States",
                 "center": [-96, 38.5], "zoom": 3.6, "placeholder": "Filter (e.g. Dutch Bros)…", "theme": "#6f4e37",
-                "tiles": "coffee.pmtiles", "layer": "coffee"},
+                "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson"},
 }
 T = open("page_template.html").read()
 for slug, m in MAPS.items():

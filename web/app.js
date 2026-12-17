@@ -112,6 +112,7 @@ async function initMap() {
   let raf = 0;
   map.on('move', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); });
   update();
+  if (TILES) { await AGG.init(); AGG.ready = true; }
 }
 
 // ---------- filters + live share bar + list ----------
@@ -137,9 +138,11 @@ function update() {
   const restSet = new Set(rest.map(([c]) => c.id));
   data.features.forEach(f => f._other = restSet.has(f.properties.chain));
   const segs = top.map(([c, n]) => ({c, n}));
-  if (rest.length) segs.push({c: {id: 'otherchains', name: `${rest.length} other chain${rest.length > 1 ? "s" : ""}`, color: '#8d6e63'}, n: rest.reduce((s, [, n]) => s + n, 0)});
+  if (rest.length) segs.push({c: {id: 'otherchains', name: `${rest.length} other chain${rest.length > 1 ? "s" : ""}`, color: '#9a948e'}, n: rest.reduce((s, [, n]) => s + n, 0)});
   if (counts.get(INDIE)) segs.push({c: INDIE, n: counts.get(INDIE)});
+  window.BAR_TOP = top.map(([c]) => c.id);
   renderBar(segs, visible.length);
+  if (typeof AGG !== 'undefined' && AGG.ready) AGG.refreshSoon();
   renderList(visible.filter(matchesChain));
   if (map && map.getLayer('boba-dot')) {
     const ids = selected === 'otherchains' ? [...restSet] : selected === 'indie' ? null : selected ? [selected] : null;
