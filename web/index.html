@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BobaNear.me — Singapore demo</title><link rel="icon" href="boba.svg">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<style>
+html,body{margin:0;height:100%;font-family:ui-rounded,"Nunito",system-ui,sans-serif;background:#fbefe1;color:#3b2314}
+#page{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#c99a6b;color:#fff;border-bottom:3px solid #3b2314}
+header img{width:34px}header h1{margin:0;font-size:22px}header .sub{margin-left:auto;font-size:14px;opacity:.95}
+#wrap{flex:1;display:flex;min-height:0}#map{flex:1}
+aside{width:290px;overflow:auto;background:#fff8ef;border-right:2px solid #e3cdb3;font-size:14px}
+aside input{box-sizing:border-box;width:calc(100% - 20px);margin:10px;padding:8px 10px;border:2px solid #c99a6b;border-radius:20px;font:inherit}
+aside .legend{padding:0 12px 8px;font-size:12px;color:#7a5a40}
+aside ul{list-style:none;margin:0;padding:0}aside li{padding:7px 12px;border-top:1px solid #f0e0cc;cursor:pointer}
+aside li:hover{background:#f6e4cf}aside li small{display:block;color:#8a6a50}
+.maplibregl-popup-content{font-family:inherit;border-radius:12px}.pop h3{margin:0 0 4px}.pop div{font-size:12px;color:#6a4a30;margin-top:2px}
+@media(max-width:700px){aside{display:none}header .sub{display:none}}
+</style></head><body><div id="page">
+<header><img src="boba.svg" alt=""><h1>BobaNear.me</h1><span class="sub">Singapore demo · <span id="count"></span> boba spots from OpenStreetMap</span></header>
+<div id="wrap"><aside><input id="q" placeholder="Filter (e.g. Gong Cha)…" autocomplete="off">
+<div class="legend">🧋 tagged boba (cuisine / drinks) &nbsp; ⚪ known boba chain only</div><ul id="list"></ul></aside><div id="map"></div></div></div>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function popup(f){
+  const p=f.properties, title=p.name||p.brand||'Boba (unnamed)';
+  const web=p.website?`<div><a href="${esc(p.website)}" target="_blank" rel="noopener">website</a></div>`:'';
+  return `<div class="pop"><h3>🧋 ${esc(title)}</h3>${p.brand&&p.brand!==p.name?`<div>Brand: ${esc(p.brand)}</div>`:''}
+  ${p.cuisine?`<div>Cuisine: ${esc(p.cuisine)}</div>`:''}${p.opening_hours?`<div>Hours: ${esc(p.opening_hours)}</div>`:''}${web}
+  <div><a href="https://www.openstreetmap.org/${esc(p.osm)}" target="_blank" rel="noopener">view / edit on OSM</a></div></div>`;
+}
+let map;
+const dataP = fetch('boba.geojson').then(r => r.json());
+try { map = new maplibregl.Map({container:'map', style:'https://tiles.openfreemap.org/styles/positron',
+  center:[103.82,1.355], zoom:11, hash:true, attributionControl:false});
+} catch (e) {
+  document.getElementById('map').innerHTML = '<p style="padding:2em">🧋 This browser can’t draw the map (WebGL unavailable). The list still works.</p>';
+  map = null;
+}
+if (map) {
+map.on('error', e => console.error('map error', e.error && e.error.message));
+var mapReady = new Promise(r => map.on('load', r));
+map.addControl(new maplibregl.NavigationControl(), 'top-right');
+map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}}), 'top-right');
+map.addControl(new maplibregl.AttributionControl({customAttribution:'Boba data: <a href="https://layercake.openstreetmap.us/">Layercake</a> / © OpenStreetMap contributors'}));
+}
+const fly = f => { if (!map) return; map.flyTo({center:f.geometry.coordinates,zoom:16}); new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(f)).addTo(map); };
+const setFilter = flt => { if (map && map.getLayer('boba-dot')) { map.setFilter('boba-dot',flt); map.setFilter('boba-icon',flt); } };
+dataP.then(data => {
+  document.getElementById('count').textContent = data.features.length;
+  initList(data);
+  if (map) mapReady.then(() => initMap(data));
+});
+async function initMap(data) {
+  const img = new Image(64,64); img.src='boba.svg'; await img.decode(); map.addImage('boba', img);
+  map.addSource('boba', {type:'geojson', data});
+  map.addLayer({id:'boba-dot', type:'circle', source:'boba', maxzoom:13, paint:{
+    'circle-radius':['interpolate',['linear'],['zoom'],9,3,13,6],
+    'circle-color':['case',['get','tagged'],'#c99a6b','#fff'],'circle-stroke-color':'#3b2314','circle-stroke-width':1.5}});
+  map.addLayer({id:'boba-icon', type:'symbol', source:'boba', minzoom:13, layout:{
+    'icon-image':'boba','icon-size':['interpolate',['linear'],['zoom'],13,.35,17,.6],'icon-allow-overlap':true,
+    'text-field':['coalesce',['get','name'],['get','brand']],'text-size':12,'text-offset':[0,1.6],'text-anchor':'top','text-optional':true,
+    'text-font':['Noto Sans Regular']}, paint:{'text-color':'#3b2314','text-halo-color':'#fff','text-halo-width':1.5}});
+  for (const l of ['boba-dot','boba-icon']) {
+    map.on('click', l, e => new maplibregl.Popup().setLngLat(e.features[0].geometry.coordinates).setHTML(popup(e.features[0])).addTo(map));
+    map.on('mouseenter', l, () => map.getCanvas().style.cursor='pointer');
+    map.on('mouseleave', l, () => map.getCanvas().style.cursor='');
+  }
+  render();
+}
+let render = () => {};
+function initList(data) {
+  const list=document.getElementById('list'), q=document.getElementById('q');
+  const label=f=>f.properties.name||f.properties.brand||'';
+  const feats=[...data.features].sort((a,b)=>(!label(a))-(!label(b))||label(a).localeCompare(label(b)));
+  render = function(){
+    const s=q.value.trim().toLowerCase();
+    const hit=f=>!s||[f.properties.name,f.properties.brand].some(v=>v&&v.toLowerCase().includes(s));
+    const filter=s?['any',...['name','brand'].map(k=>['in',s,['downcase',['coalesce',['get',k],'']]])]:null;
+    setFilter(filter);
+    list.replaceChildren(...feats.filter(hit).map(f=>{const li=document.createElement('li');
+      li.innerHTML=`${esc(f.properties.name||f.properties.brand||'Boba (unnamed)')}<small>${esc(f.properties.brand||f.properties.cuisine||'')}</small>`;
+      li.onclick=()=>fly(f);return li;}));
+  }
+  q.addEventListener('input',()=>render()); render();
+}
+</script></body></html>
