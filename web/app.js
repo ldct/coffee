@@ -5,6 +5,11 @@ const TOP_K = 8;
 const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, points.bin + names.json for the live tally + list
 const LIST_MAX = 400;            // chains shown individually in the bar; the rest become "Other chains"
 let chains = {}, data, map = null, selected = null;   // selected = chain id filter (or null)
+// Combined map: several countries in one view. Each country's dots switch on at its own zoom (below that, its regions are shown).
+const CCS = CFG.countries || null;
+const DOTS = CCS ? CCS.map(c => ({id: 'boba-dot-' + c.cc, base: ['==', ['get', 'cc'], c.cc], minzoom: c.aggMaxZoom || 5}))
+                 : [{id: 'boba-dot', base: null}];
+const SHOP_LAYERS = [...DOTS, {id: 'boba-icon', base: null}];
 
 const chainOf = f => chains[f.properties.chain] || INDIE;
 const initials = name => name.replace(/[^A-Za-z0-9& ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()
@@ -94,7 +99,7 @@ async function initMap() {
     map.addSource('boba', {type: 'vector', url: 'pmtiles://' + new URL(CFG.tiles, location.href).href, attribution: ''});
   } else map.addSource('boba', {type: 'geojson', data});
   const colorExpr = ['match', ['get', 'chain'], ...Object.values(chains).flatMap(c => [c.id, c.color]), INDIE.color];
-  map.addLayer({id: 'boba-dot', type: 'circle', source: 'boba', ...SL, maxzoom: 12.5, paint: {
+  for (const d of DOTS) map.addLayer({id: d.id, type: 'circle', source: 'boba', ...SL, maxzoom: 12.5, ...(d.base ? {filter: d.base} : {}), paint: {
     'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 1.6, 6, 2.2, 9, 3.5, 12.5, 7],
     'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0, 7, 0.6, 10, 1.2],
     'circle-color': colorExpr, 'circle-stroke-color': '#3b2314'}});
@@ -105,7 +110,7 @@ async function initMap() {
     'text-field': ['step', ['zoom'], '', 15, ['coalesce', ['get', 'name'], ['get', 'brand']]],
     'text-size': 12, 'text-offset': [0, 1.9], 'text-anchor': 'top', 'text-optional': true, 'text-font': ['Noto Sans Regular']},
     paint: {'text-color': '#3b2314', 'text-halo-color': '#fff', 'text-halo-width': 1.5}});
-  for (const l of ['boba-dot', 'boba-icon']) {
+  for (const {id: l} of SHOP_LAYERS) {
     map.on('click', l, e => new maplibregl.Popup().setLngLat(e.features[0].geometry.coordinates).setHTML(popup(e.features[0])).addTo(map));
     map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
     map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
@@ -131,6 +136,14 @@ function update() {
   if (map) { const b = map.getBounds(); VB = {w: ((b.getWest() + 540) % 360) - 180, e: ((b.getEast() + 540) % 360) - 180, s: b.getSouth(), n: b.getNorth()};
              if (b.getEast() - b.getWest() >= 360) VB = null; }
   const visible = data.features.filter(f => inView(f) && matchesText(f));
+  if (CCS) {   // which countries are in view (all shops, ignoring the text filter), for the header, the bar title and the region view
+    const n = new Map(); for (const f of data.features) if (inView(f)) n.set(f.cc, (n.get(f.cc) || 0) + 1);
+    window.CC_IN_VIEW = CCS.filter(c => n.has(c.cc));
+    const byCC = new Map(); for (const f of visible) byCC.set(f.cc, (byCC.get(f.cc) || 0) + 1);
+    window.CC_BREAKDOWN = byCC.size > 1 ? CCS.filter(c => byCC.has(c.cc)).map(c => `${c.short} ${byCC.get(c.cc).toLocaleString()}`).join(' · ') : '';
+    document.getElementById('where').textContent = CC_IN_VIEW.length === 1 ? CC_IN_VIEW[0].name : CFG.where;
+    document.querySelectorAll('#jump button').forEach(b => b.classList.toggle('on', CC_IN_VIEW.length === 1 && CC_IN_VIEW[0].cc === b.dataset.cc));
+  }
   // tally by chain
   const counts = new Map();
   for (const f of visible) { const c = chainOf(f); counts.set(c, (counts.get(c) || 0) + 1); }
@@ -145,7 +158,7 @@ function update() {
   renderBar(segs, visible.length);
   if (typeof AGG !== 'undefined' && AGG.ready) AGG.refreshSoon();
   renderList(visible.filter(matchesChain));
-  if (map && map.getLayer('boba-dot')) {
+  if (map && map.getLayer('boba-icon')) {
     const ids = selected === 'otherchains' ? [...restSet] : selected === 'indie' ? null : selected ? [selected] : null;
     let flt = null;
     if (selected === 'indie') flt = ['!', ['has', 'chain']];
@@ -156,14 +169,16 @@ function update() {
         ['in', ['get', 'chain'], ['literal', Object.values(chains).filter(c => c.name.toLowerCase().includes(s)).map(c => c.id)]]];
       flt = flt ? ['all', flt, txt] : txt;
     }
-    map.setFilter('boba-dot', flt); map.setFilter('boba-icon', flt);
+    for (const L of SHOP_LAYERS) map.setFilter(L.id, L.base && flt ? ['all', L.base, flt] : L.base || flt);
   }
 }
 
 const bar = document.getElementById('bar'), chips = document.getElementById('chips');
 const segEls = new Map();
 function renderBar(segs, total) {
-  document.getElementById('share-n').textContent = total ? `In view: ${total.toLocaleString()} ${CFG.noun}${total > 1 ? 's' : ''}` : `No ${CFG.noun}s in view — pan around!`;
+  document.getElementById('share-n').textContent = total ? `In view: ${total.toLocaleString()} ${CFG.noun}${total > 1 ? 's' : ''}` +
+    (window.CC_BREAKDOWN ? ` (${CC_BREAKDOWN})` : '') : `No ${CFG.noun}s in view — pan around!`;
+  document.getElementById('share-n').title = window.CC_BREAKDOWN ? 'Each country’s data counts coffee shops a little differently (e.g. France leaves out bars and bar-tabacs), so shares across countries are only roughly comparable.' : '';
   document.getElementById('share-clear').hidden = !selected;
   const order = segs.map(s => s.c.id);
   // reuse elements by chain id so flex-grow transitions animate as you pan
@@ -213,6 +228,11 @@ function renderList(feats) {
   }));
 }
 q.addEventListener('input', update);
+if (CCS) {   // jump buttons: one per country
+  const nav = document.getElementById('jump');
+  nav.innerHTML = CCS.map(c => `<button data-cc="${c.cc}">${esc(c.short)}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b => b.onclick = () => { const c = CCS.find(c => c.cc === b.dataset.cc); if (map) map.flyTo({center: c.center, zoom: c.zoom}); });
+}
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };
 
 async function loadPoints(cs) {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u16 chain*n] (chain 0 = independent, i = cs[i-1])
@@ -222,6 +242,7 @@ async function loadPoints(cs) {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u
   const features = new Array(n);
   for (let i = 0; i < n; i++) features[i] = {properties: {name: names[i][0] || undefined, osm: T[names[i][1][0]] + '/' + names[i][1].slice(1),
     chain: ci[i] ? cs[ci[i] - 1].id : undefined}, geometry: {coordinates: [lon[i], lat[i]]}};
+  if (CCS) for (const c of CCS) for (let i = c.start; i < c.end; i++) features[i].cc = c.cc;
   return {features};
 }
 Promise.all([TILES ? null : fetch('data.geojson').then(r => r.json()), fetch('chains.json').then(r => r.json())]).then(async ([d, cs]) => {
