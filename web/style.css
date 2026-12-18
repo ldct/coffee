@@ -49,3 +49,4 @@ body.landing{display:grid;place-items:center;min-height:100%}
 #aggbox .lg i{width:11px;height:11px;border-radius:2px;display:inline-block}
 #aggbox .ramp{height:10px;border-radius:5px;border:1px solid #3b2314}
 #aggbox .ends{display:flex;justify-content:space-between}
+.landing .credits{margin-top:2em;font-size:12px;color:#7a5a40;line-height:1.5}.landing .credits a{color:inherit}

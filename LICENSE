@@ -22,3 +22,10 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org>
+
+---
+
+This license applies to the source code only. It does not apply to data derived
+from OpenStreetMap (© OpenStreetMap contributors, licensed under the Open Database
+License), or to the logos in web/logos/, which are trademarks of their respective
+owners. See README.md.

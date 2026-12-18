@@ -1,26 +1,62 @@
-# Chain Maps — chain-share maps from OpenStreetMap
+# Coffee chain maps
 
-Data: [Layercake](https://layercake.openstreetmap.us/) `pois.parquet` (4.4 GiB GeoParquet), read with HTTP range requests
-— no Overpass, no full download. Every fetched byte range is cached in `.rangecache/`, so reruns cost no traffic.
+Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the US map colours counties by their most common chain.
 
-Maps (served as static files from `web/` by `boba.service`, busybox httpd on :8000):
-- `/boba-singapore/`   — 222 boba shops
-- `/coffee-pittsburgh/` — 311 coffee places (Allegheny County bbox)
+There are three maps: coffee in the US, coffee in Pittsburgh, and boba in Singapore.
 
-## Pipeline
-- `data/pois_meta.parquet` — DuckDB `parquet_metadata()` of the file footer (per-row-group bbox stats + chunk sizes). The file is
-  spatially sorted into 514 row groups, so a region = a few row groups. Use it to estimate traffic before fetching.
-- Boba (worldwide candidate search): `pass1.py` (cuisine/drinks/brand only, ~15 MB) → `duckdb < select.sql` → `pass2.py` (Singapore coords, ~8 MB)
-- Any region, all POIs: `extract_region.py NAME W S E N` → `data/region_NAME.parquet` (Pittsburgh: 2 row groups, 4.8 MB)
-- `build_coffee_pittsburgh.py` — coffee selection rules (local only) → `web/coffee-pittsburgh/data.geojson`
-- `maps/<map>.chains.json` — chains: name regex, colour, Wikidata id, optional `site` / `logo_file` / `nologo`
-- `assign_chains.py maps/X.chains.json web/X/data.geojson` — tags features with `chain`, writes `web/X/chains.json` (+ logo aspect)
-- `fetch_logos.py maps/X.chains.json web/X/data.geojson` — one-time logo download into `web/logos/`:
-  explicit `logo_file` → Wikidata P154 (Commons) → enwiki page image (only if filename says "logo") → icon from the chain's website.
-  `contact_sheet.py` renders them for eyeballing. Logos are trademarks of their owners (prototype use).
-- `make_pages.py` + `page_template.html` — per-map `index.html`; shared `web/app.js` + `web/style.css`.
-- `tools_screenshot.py` — headless screenshot with SwiftShader WebGL (the VM's default browser has no WebGL).
+## Data
 
-## Frontend (`web/app.js`)
-On every map move it tallies chains among in-view features → 100% stacked bar (top 8 chains, "N other chains", independents);
-click a segment/chip to filter map + list. Chains render as logo badges (circle, or pill for wide wordmarks) from z12.5, colour dots below.
+The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest. It's spatially sorted into 514 row groups, so a region only needs a few of them. The scripts read just those row groups (and only the columns they need) with HTTP range requests rather than downloading the whole file or querying Overpass. The US is 96 row groups, about 213 MB.
+
+`data/pois_meta.parquet` holds the file's footer metadata (bounding box and byte size of each row group), which is enough to work out what a region will cost before fetching anything.
+
+## Building the US map
+
+Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe.
+
+```sh
+# 1. fetch every row group touching the contiguous US, Alaska and Hawaii -> data/rg_us/
+python extract_rowgroups.py us "-125,24.4,-66.9,49.4" "-170,51,-129.9,71.5" "-160.3,18.9,-154.8,22.3"
+
+# 2. clip to the US border -> data/us.duckdb
+#    needs data/boundary/cb_2023_us_nation_5m.shp and cb_2023_us_county_20m.shp from
+#    https://www2.census.gov/geo/tiger/GENZ2023/shp/
+#    and the Name Suggestion Index brand lists in data/nsi/ (amenity_cafe.json, shop_coffee.json,
+#    amenity_fast_food.json from https://github.com/osmlab/name-suggestion-index/tree/main/data/brands)
+python build_us_db.py
+
+# 3. pick out coffee shops, work out chains -> web/coffee-us/{chains.json,points.bin,names.json}, data/coffee-us.ndjson
+python build_coffee_us.py
+python build_counties.py
+
+# 4. vector tiles
+tippecanoe -o web/coffee-us/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
+  --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-us.ndjson
+
+# 5. serve web/ with anything that supports range requests
+busybox httpd -f -p 8000 -h web
+```
+
+Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index, by the hand-written rules in `maps/coffee-pittsburgh.chains.json`, and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). Manual fixes go in `maps/coffee-us.overrides.json`. The name clustering is approximate and gets some cases wrong.
+
+`fetch_logos.py` downloads logos into `web/logos/` once, from Wikidata/Wikimedia Commons, Wikipedia, or the chain's own site. `contact_sheet.py` puts them on one image so bad ones are easy to spot.
+
+The Pittsburgh and Singapore maps are small enough to use plain GeoJSON: `extract_region.py` / `pass2.py` fetch the area, `build_coffee_pittsburgh.py` and `assign_chains.py` produce `web/<map>/data.geojson` and `chains.json`.
+
+`make_pages.py` writes each map's `index.html` from `page_template.html`. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (county view).
+
+## Credits
+
+- Inspired by [breadnear.me](https://breadnear.me/).
+- Shop data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL, via [Layercake](https://layercake.openstreetmap.us/).
+- Chain names and Wikidata IDs from the [Name Suggestion Index](https://github.com/osmlab/name-suggestion-index) (BSD-3-Clause) and [Wikidata](https://www.wikidata.org/).
+- County and national boundaries from the US Census Bureau's cartographic boundary files.
+- Basemap from [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/).
+- Built with [MapLibre GL JS](https://maplibre.org/), [PMTiles](https://github.com/protomaps/PMTiles), [tippecanoe](https://github.com/felt/tippecanoe) and [DuckDB](https://duckdb.org/).
+
+## License
+
+The code is released into the public domain under the Unlicense (see `LICENSE`). That does not cover:
+
+- **Data derived from OpenStreetMap**: the files in `data/` and `web/*/` such as `points.bin`, `names.json`, `chains.json`, `data.geojson` and any `.pmtiles` you build. These are © OpenStreetMap contributors and licensed under the [Open Database License](https://opendatacommons.org/licenses/odbl/).
+- **Logos** in `web/logos/`: trademarks of their respective owners, included for identification only.
