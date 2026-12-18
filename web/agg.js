@@ -6,6 +6,7 @@ const AGG = (() => {
   const UNIT = CFG.regionNoun || 'county';
   const NATIONAL = 100;                 // chains with >= this many places get their own colour as "leader"
   const OTHER = {id: 'otherchains', name: 'Other chain', color: '#9a948e'};
+  const SOLO = {id: 'indieonly', name: 'Only independents', color: CFG.indieRegionColor || '#a48bbf'};   // distinct from the beige basemap
   let cidx, county, counties, lastKey = '', topSet = new Set();
   const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
@@ -21,8 +22,8 @@ const AGG = (() => {
       return {color: k ? mix('#f6efe6', col, Math.min(1, 0.25 + k / n * 1.5)) : '#efe9e1', op: Math.min(0.9, 0.45 + Math.log10(n) * 0.2)};
     }
     let L = null, bn = 0; for (const [c, k] of cnt) if (c !== INDIE && k > bn) { L = c; bn = k; }
-    const c = !L ? INDIE : L.count >= NATIONAL ? L : OTHER;
-    return {color: c.color, op: Math.min(0.88, 0.3 + Math.log10(n) * 0.28), leader: L && c};
+    const c = !L ? SOLO : L.count >= NATIONAL ? L : OTHER;
+    return {color: c.color, op: Math.min(0.88, 0.3 + Math.log10(n) * 0.28), leader: c};
   }
 
   function paintCounties() {
@@ -44,8 +45,8 @@ const AGG = (() => {
     if (selected) {
       const c = selected === 'indie' ? INDIE : selected === 'otherchains' ? OTHER : chains[selected];
       box.innerHTML = `<small>Share of <b>${esc(c.name)}</b> in each ${UNIT}</small><div class="ramp" style="background:linear-gradient(90deg,#efe9e1,${mix('#f6efe6', c.color, .25)},${c.color})"></div><small class="ends"><span>0%</span><span>50%+</span></small>`;
-    } else box.innerHTML = `<small>Colour = most common chain in each ${UNIT} (independents ignored) · fainter = fewer shops · zoom in for shops</small>` +
-      [...leaders].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c]) => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.name)}</span>`).join('');
+    } else box.innerHTML = `<small>Colour = most common chain in each ${UNIT} (independents ignored; purple = no chain at all) · fainter = fewer shops · zoom in for shops</small>` +
+      [...[...leaders].filter(([c]) => c !== SOLO).sort((a, b) => b[1] - a[1]).slice(0, 10), ...[...leaders].filter(([c]) => c === SOLO)].map(([c]) => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.name)}</span>`).join('');
   }
 
   function refresh() {
