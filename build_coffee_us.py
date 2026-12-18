@@ -4,7 +4,7 @@ import json, re, unicodedata, hashlib, collections, os, struct
 import duckdb, numpy as np
 OUT = "web/coffee-us"; os.makedirs(OUT, exist_ok=True)
 ov = json.load(open("maps/coffee-us.overrides.json"))
-curated = json.load(open("maps/coffee-pittsburgh.chains.json"))   # hand-made regex chains (Pittsburgh locals etc.)
+curated = json.load(open("maps/coffee-curated.chains.json"))   # hand-made regex chains (mostly Pittsburgh locals)
 GENERIC = set(ov["generic_tokens"])
 
 def norm(s):

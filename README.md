@@ -2,7 +2,7 @@
 
 Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the US map colours counties by their most common chain.
 
-There are three maps: coffee in the US, coffee in Pittsburgh, and boba in Singapore.
+There are two maps: coffee in the US, and boba in Singapore.
 
 ## Data
 
@@ -37,11 +37,11 @@ tippecanoe -o web/coffee-us/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
 busybox httpd -f -p 8000 -h web
 ```
 
-Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index, by the hand-written rules in `maps/coffee-pittsburgh.chains.json`, and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). Manual fixes go in `maps/coffee-us.overrides.json`. The name clustering is approximate and gets some cases wrong.
+Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index, by the hand-written rules in `maps/coffee-curated.chains.json` (mostly Pittsburgh independents), and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). Manual fixes go in `maps/coffee-us.overrides.json`. The name clustering is approximate and gets some cases wrong.
 
 `fetch_logos.py` downloads logos into `web/logos/` once, from Wikidata/Wikimedia Commons, Wikipedia, or the chain's own site. `contact_sheet.py` puts them on one image so bad ones are easy to spot.
 
-The Pittsburgh and Singapore maps are small enough to use plain GeoJSON: `extract_region.py` / `pass2.py` fetch the area, `build_coffee_pittsburgh.py` and `assign_chains.py` produce `web/<map>/data.geojson` and `chains.json`.
+The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.sql` find boba shops worldwide using only a few columns, `pass2.py` fetches the Singapore ones, and `assign_chains.py` produces `web/boba-singapore/data.geojson` and `chains.json`.
 
 `make_pages.py` writes each map's `index.html` from `page_template.html`. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (county view).
 
