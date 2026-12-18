@@ -1,0 +1,158 @@
+[
+ {
+  "id": "hollys",
+  "name": "Holly's Cafe",
+  "re": "holly[’']?s|ホリーズ",
+  "color": "#b22234"
+ },
+ {
+  "id": "colorado",
+  "name": "Café Colorado",
+  "re": "コロラド|colorado",
+  "color": "#d98c1f"
+ },
+ {
+  "id": "sakai",
+  "name": "Sakai Coffee",
+  "re": "さかい珈琲|sakai coffee",
+  "color": "#6b8e23"
+ },
+ {
+  "id": "kurashiki",
+  "name": "Kurashiki Coffee",
+  "re": "倉式珈琲|kurashiki coffee",
+  "color": "#7a5230"
+ },
+ {
+  "id": "takakuracho",
+  "name": "Takakuracho Coffee",
+  "re": "高倉町珈琲|takakura",
+  "color": "#a0522d"
+ },
+ {
+  "id": "tsubakiya",
+  "name": "Tsubakiya Coffee",
+  "re": "椿屋珈琲|椿屋カフェ|tsubakiya",
+  "color": "#8b0000"
+ },
+ {
+  "id": "yanaka",
+  "name": "Yanaka Coffee",
+  "re": "やなか珈琲|yanaka coffee",
+  "color": "#996633"
+ },
+ {
+  "id": "ranpu",
+  "name": "Coffee-ya Ranpu",
+  "re": "珈琲屋らんぷ|^らんぷ$|ranpu",
+  "color": "#c0782a"
+ },
+ {
+  "id": "siruby",
+  "name": "Siruby Coffee",
+  "re": "支留比亜|siruby",
+  "color": "#4b0082"
+ },
+ {
+  "id": "marufuku",
+  "name": "Marufuku Coffee",
+  "re": "丸福珈琲|marufuku",
+  "color": "#1f3a5f"
+ },
+ {
+  "id": "sunaba",
+  "name": "Sunaba Coffee",
+  "re": "すなば珈琲|sunaba",
+  "color": "#c2a14d"
+ },
+ {
+  "id": "yutori",
+  "name": "Yutori Coffee",
+  "re": "ユトリ珈琲|yutori",
+  "color": "#556b2f"
+ },
+ {
+  "id": "konas",
+  "name": "Kona's Coffee",
+  "re": "コナズ珈琲|kona'?s coffee",
+  "color": "#008080"
+ },
+ {
+  "id": "sarutahiko",
+  "name": "Sarutahiko Coffee",
+  "re": "猿田彦珈琲|sarutahiko",
+  "color": "#222222"
+ },
+ {
+  "id": "miyakoshiya",
+  "name": "Miyakoshiya Coffee",
+  "re": "宮越屋珈琲|miyakoshiya",
+  "color": "#5c4033"
+ },
+ {
+  "id": "okagean",
+  "name": "Okagean",
+  "re": "おかげ庵|okagean",
+  "color": "#9c2a2a"
+ },
+ {
+  "id": "hirocoffee",
+  "name": "Hiro Coffee",
+  "re": "ヒロコーヒー|hiro coffee",
+  "color": "#e07b39"
+ },
+ {
+  "id": "nishimura",
+  "name": "Nishimura Coffee",
+  "re": "にしむら珈琲|nishimura coffee",
+  "color": "#3b5323"
+ },
+ {
+  "id": "harbs",
+  "name": "HARBS",
+  "re": "^harbs|ハーブス",
+  "color": "#9b7653"
+ },
+ {
+  "id": "karafuneya",
+  "name": "Karafuneya Coffee",
+  "re": "からふね屋|karafuneya",
+  "color": "#2f4f4f"
+ },
+ {
+  "id": "motomachi",
+  "name": "Motomachi Coffee",
+  "re": "元町珈琲|motomachi coffee",
+  "color": "#704214"
+ },
+ {
+  "id": "ogawa",
+  "name": "Ogawa Coffee",
+  "re": "小川珈琲|ogawa coffee",
+  "color": "#0b6623"
+ },
+ {
+  "id": "chatnoir",
+  "name": "Chat Noir",
+  "re": "シャノアール|chat ?noir",
+  "color": "#111111"
+ },
+ {
+  "id": "shirucafe",
+  "name": "Shiru Café",
+  "re": "知るカフェ|shiru ?caf",
+  "color": "#ff6f00"
+ },
+ {
+  "id": "sazacoffee",
+  "name": "Saza Coffee",
+  "re": "サザコーヒー|saza coffee",
+  "color": "#7b3f00"
+ },
+ {
+  "id": "nescafestand",
+  "name": "Nescafé Stand",
+  "re": "ネスカフェ ?スタンド|nescaf[eé] stand",
+  "color": "#e41b17"
+ }
+]

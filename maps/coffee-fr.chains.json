@@ -1,0 +1,348 @@
+[
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 254,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "columbus",
+"name": "Columbus Café & Co",
+"wikidata": "Q2984582",
+"color": "#e2001a",
+"count": 195,
+"logo": "/logos/columbus.png"
+},
+{
+"id": "frenchcoffeeshop",
+"name": "French Coffee Shop",
+"wikidata": "Q139820904",
+"color": "#fabed4",
+"count": 55,
+"logo": "/logos/frenchcoffeeshop.png"
+},
+{
+"id": "coffea",
+"name": "Coffea",
+"color": "#6b3e26",
+"count": 19
+},
+{
+"id": "etienne",
+"name": "Etienne Coffee & Shop",
+"color": "#7b1e3a",
+"count": 15,
+"logo": "/logos/etienne.png"
+},
+{
+"id": "cotticoffee",
+"name": "Cotti Coffee 库迪咖啡",
+"wikidata": "Q123370986",
+"color": "#3cb44b",
+"count": 14
+},
+{
+"id": "lfrnoir",
+"name": "Noir",
+"color": "#bfef45",
+"local": true,
+"count": 13,
+"logo": "/logos/lfrnoir.png"
+},
+{
+"id": "lfrterresdecafe",
+"name": "Terres de Café",
+"color": "#808000",
+"local": true,
+"count": 13,
+"logo": "/logos/lfrterresdecafe.png"
+},
+{
+"id": "cafejoyeux",
+"name": "Café Joyeux",
+"wikidata": "Q97392256",
+"color": "#f5b700",
+"count": 13,
+"logo": "/logos/cafejoyeux.png"
+},
+{
+"id": "segafredo",
+"name": "Segafredo",
+"wikidata": "Q21282762",
+"color": "#c8102e",
+"count": 11,
+"logo": "/logos/segafredo.png"
+},
+{
+"id": "lfrgoodnews",
+"name": "GoodNews",
+"color": "#bfef45",
+"local": true,
+"count": 8
+},
+{
+"id": "lfrcomptoirsrichard",
+"name": "Comptoirs Richard",
+"color": "#e6beff",
+"local": true,
+"count": 7,
+"logo": "/logos/lfrcomptoirsrichard.png"
+},
+{
+"id": "lfrlescomptoirsthecafe",
+"name": "Les Comptoirs Thé Café",
+"color": "#4363d8",
+"local": true,
+"count": 7,
+"logo": "/logos/lfrlescomptoirsthecafe.png"
+},
+{
+"id": "lfrloutsatorrefacteur",
+"name": "Loutsa Torréfacteur",
+"color": "#bfef45",
+"local": true,
+"count": 7,
+"logo": "/logos/lfrloutsatorrefacteur.png"
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 7,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "lfrlaroutedesaromes",
+"name": "La Route des Arômes",
+"color": "#4363d8",
+"local": true,
+"count": 6,
+"logo": "/logos/lfrlaroutedesaromes.png"
+},
+{
+"id": "lfrlatte",
+"name": "Latte",
+"color": "#3cb44b",
+"local": true,
+"count": 6
+},
+{
+"id": "lfrnottinghillcoffee",
+"name": "Notting Hill coffee",
+"color": "#808000",
+"local": true,
+"count": 6
+},
+{
+"id": "misscookies",
+"name": "Miss Cookies Coffee",
+"wikidata": "Q139505114",
+"color": "#e4007c",
+"count": 6,
+"logo": "/logos/misscookies.png"
+},
+{
+"id": "copenhagencoffeelab",
+"name": "Copenhagen Coffee Lab",
+"wikidata": "Q140147306",
+"color": "#4a6fa5",
+"count": 6,
+"logo": "/logos/copenhagencoffeelab.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#f58231",
+"count": 6,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "lfrplainecafe",
+"name": "Plaine Café",
+"color": "#f58231",
+"local": true,
+"count": 5
+},
+{
+"id": "lfrcoffeebreak",
+"name": "Coffee Break",
+"color": "#6b8e23",
+"local": true,
+"count": 4
+},
+{
+"id": "lfrgraindecafe",
+"name": "Grain de Café",
+"color": "#aaffc3",
+"local": true,
+"count": 4
+},
+{
+"id": "lfrlarbreacafe",
+"name": "L'Arbre à Café",
+"color": "#469990",
+"local": true,
+"count": 4,
+"logo": "/logos/lfrlarbreacafe.png"
+},
+{
+"id": "lfrmalongocafe",
+"name": "Malongo Café",
+"color": "#800000",
+"local": true,
+"count": 4,
+"logo": "/logos/lfrmalongocafe.png"
+},
+{
+"id": "lfrannecaron",
+"name": "Anne Caron",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrblondie",
+"name": "Blondie",
+"color": "#4363d8",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrblondie.png"
+},
+{
+"id": "lfrbrazicaf",
+"name": "Brazicaf",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrcafedoseparis",
+"name": "Café Dose Paris",
+"color": "#469990",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrcafedoseparis.png"
+},
+{
+"id": "lfrcafeshenri",
+"name": "Cafés Henri",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrcafespfaff",
+"name": "Cafés Pfaff",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrextractioncoffee",
+"name": "Extraction coffee",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrlafabrique",
+"name": "La Fabrique",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrlescafesdelamajor",
+"name": "Les Cafés de la Major",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrlescafesdelamajor.png"
+},
+{
+"id": "lfrmokkacoffeehouse",
+"name": "Mokka Coffee House",
+"color": "#dcbeff",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrmokkacoffeehouse.png"
+},
+{
+"id": "lfrnoailles",
+"name": "Noailles",
+"color": "#9a6324",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrshouka",
+"name": "Shouka",
+"color": "#2f4f4f",
+"local": true,
+"count": 3
+},
+{
+"id": "lfrtanat",
+"name": "Tanat",
+"color": "#6b8e23",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrtanat.png"
+},
+{
+"id": "lfrterroircafe",
+"name": "Terroir Café",
+"color": "#ffd8b1",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrterroircafe.png"
+},
+{
+"id": "lfrtorrefactionnoailles",
+"name": "Torréfaction Noailles",
+"color": "#fabed4",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrtorrefactionnoailles.png"
+},
+{
+"id": "lfrwhitecoffee",
+"name": "White Coffee",
+"color": "#3cb44b",
+"local": true,
+"count": 3,
+"logo": "/logos/lfrwhitecoffee.png"
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#f032e6",
+"count": 3
+},
+{
+"id": "feuillette",
+"name": "Feuillette",
+"wikidata": "Q136205449",
+"color": "#dcbeff",
+"count": 3
+},
+{
+"id": "coffeetime",
+"name": "Coffee Time",
+"wikidata": "Q5140932",
+"color": "#c56a3a",
+"count": 3
+},
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#4363d8",
+"count": 3
+}
+]

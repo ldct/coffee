@@ -1,0 +1,114 @@
+"""Per-country settings for the coffee maps. Everything else is derived from the country code CC:
+  data/rg_CC/ (row groups), data/CC.duckdb, maps/coffee-CC.overrides.json, maps/coffee-CC.chains.json,
+  data/coffee-CC.ndjson, web/coffee-CC/.
+
+select: SQL over table `pois` returning type, id, name, brand, qid, amenity, shop, cuisine, opening_hours, website, lon, lat
+        (and optionally `strict`, see below). `?` is bound to the overrides' exclude_re.
+strict: if the query returns a boolean `strict` column, a place is kept only if it is strict itself, or it belongs to a
+        chain (wikidata / NSI / curated) at least half of whose places are strict. Lets France drop bars tagged as cafés
+        while keeping untagged branches of real coffee chains.
+"""
+
+# The US selection is unchanged from the original build_coffee_us.py.
+US_SELECT = """
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM r
+WHERE ((amenity = 'cafe' AND NOT (list_contains(cz,'bubble_tea') AND NOT list_contains(cz,'coffee_shop'))
+                         AND NOT regexp_matches(txt, 'bubble|boba|matcha|tea house|tea room|cat rescue'))
+    OR shop LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND (list_contains(cz,'coffee_shop')
+        OR regexp_matches(txt, 'coffee|espresso|dunkin|starbucks|tim hortons|caribou|dutch bros|biggby|scooter''s|peet''s|7 brew|ziggi|human bean|black rock'))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant')
+  AND NOT regexp_matches(txt, ?)
+"""
+
+# Japan: amenity=cafe is used for coffee shops and kissaten, so take all of it (minus bubble tea, manga/net cafés etc.
+# via exclude_re).
+JP_SELECT = """
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM r
+WHERE ((amenity = 'cafe' AND NOT (list_has_any(cz, ['bubble_tea','ice_cream']) AND NOT list_contains(cz,'coffee_shop')))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND list_contains(cz,'coffee_shop')))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant')
+  AND NOT regexp_matches(txt, ?)
+"""
+
+# France: most amenity=cafe are bars / bistros / bar-tabacs. A place is `strict` (a coffee shop) if its name says coffee,
+# it is a coffee shop/roaster (shop=coffee), or it is tagged cuisine=coffee_shop with no sign of being a bar or restaurant.
+FR_BAR = r"""(regexp_matches(txt, '\b(bar|tabac|brasserie|bistr?ot?|pmu|pub|balto|civette|taverne|estaminet|buvette|guinguette|bodega|cave|vins?|bi[eè]res?|beer|lounge|club|snack|restaurant|resto)\b')
+   OR regexp_matches(txt, '(^|\| )(le |la |l.|les )?(grand )?caf[eé] (des?|du|de la|de l.) ')
+   OR coalesce(shop,'') IN ('tobacco','newsagent')
+   OR list_has_any(cz, ['french','regional','pizza','burger','kebab','crepe','friture','italian','seafood'])
+   OR coalesce(map_extract(drinks,'beer')[1],'') IN ('yes','served') OR coalesce(map_extract(drinks,'wine')[1],'') IN ('yes','served')
+   OR regexp_matches(coalesce(opening_hours,''), '-(2[3-4]|0[0-4]):'))"""
+FR_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat,
+  (regexp_matches(txt, 'coffee|coffea|espresso|expresso|torr[eé]fa|br[uû]lerie|barista|latte|kaff?ee|roaster')
+   OR coalesce(shop,'') LIKE '%coffee%'
+   OR (list_contains(cz,'coffee_shop') AND NOT {FR_BAR})) AS strict
+FROM r
+WHERE ((amenity = 'cafe' AND NOT (list_has_any(cz, ['bubble_tea','tea','ice_cream']) AND NOT list_contains(cz,'coffee_shop')))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND list_contains(cz,'coffee_shop')))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','tobacco')
+  AND NOT regexp_matches(txt, ?)
+"""
+
+COUNTRIES = {
+    "us": dict(
+        name="United States",
+        boxes=["-125,24.4,-66.9,49.4", "-170,51,-129.9,71.5", "-160.3,18.9,-154.8,22.3"],
+        outline="data/boundary/cb_2023_us_nation_5m.shp",       # https://www2.census.gov/geo/tiger/GENZ2023/shp/
+        regions=dict(file="data/boundary/cb_2023_us_county_20m.shp", label="{NAMELSAD}, {STUSPS}", simplify=0.01),
+        nsi_include=("001", "us", "021", "019"),
+        curated="maps/coffee-curated.chains.json",
+        select=US_SELECT,
+    ),
+    "jp": dict(
+        name="Japan",
+        boxes=["128.5,30.9,146,45.6", "122.9,24,131.4,30.9", "141,24,142.4,27.8"],
+        outline="data/boundary/geoBoundaries-JPN-ADM0.geojson",  # https://www.geoboundaries.org/ (gbOpen JPN ADM0/ADM2)
+        # municipalities; prefecture name from Natural Earth admin-1 (ne_10m_admin_1_states_provinces)
+        regions=dict(file="data/boundary/geoBoundaries-JPN-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.003,
+                     parent=("data/boundary/ne_10m_admin_1_states_provinces.shp", "adm0_a3", "JPN", "name")),
+        nsi_include=("001", "jp", "142", "030"),
+        nsi_extra_names=("name:en", "brand:en", "name:ja", "brand:ja"),
+        prefer_en=True,              # chain display names from NSI brand:en / name:en
+        unicode_names=True,          # keep kana/kanji when normalising names
+        curated="maps/coffee-jp.curated.json",
+        select=JP_SELECT,
+    ),
+    "fr": dict(
+        name="France",
+        boxes=["-5.3,41.3,9.7,51.2"],
+        outline="regions",           # union of the départements (metropolitan France incl. Corsica)
+        regions=dict(file="data/boundary/geoBoundaries-FRA-ADM2.geojson", label="{shapeName}", simplify=0.005,
+                     presimplify=0.0005),    # the IGN file is 124 MB; ~50 m is plenty
+        nsi_include=("001", "fr", "150", "155"),
+        curated="maps/coffee-fr.curated.json",
+        select=FR_SELECT,
+    ),
+}
+
+
+def load_regions(cc):
+    """[(shapely geometry, label)] for the country's aggregation regions, in file order."""
+    import json, shapefile, shapely
+    from shapely.geometry import shape
+    R = COUNTRIES[cc]["regions"]
+    if R["file"].endswith(".shp"):
+        r = shapefile.Reader(R["file"])
+        items = [(shape(s.__geo_interface__), rec.as_dict()) for s, rec in zip(r.shapes(), r.records())]
+    else:
+        tol = R.get("presimplify", 0)
+        items = [(shape(f["geometry"]).simplify(tol) if tol else shape(f["geometry"]), f["properties"]) for f in json.load(open(R["file"]))["features"]]
+    if R.get("parent"):              # add {parent}: name of the larger unit containing each region
+        path, key, val, field = R["parent"]
+        r = shapefile.Reader(path)
+        par = [(shape(s.__geo_interface__), rec[field]) for s, rec in zip(r.shapes(), r.records()) if rec[key] == val]
+        tree = shapely.STRtree([g for g, _ in par])
+        for g, p in items:
+            p["parent"] = par[int(tree.query_nearest(g.representative_point())[0])][1]
+    return [(g, R["label"].format(**p)) for g, p in items]

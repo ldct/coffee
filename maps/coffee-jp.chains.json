@@ -1,0 +1,701 @@
+[
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 1473,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "doutor",
+"name": "Doutor",
+"wikidata": "Q11322732",
+"color": "#f2b600",
+"count": 835,
+"logo": "/logos/doutor.png"
+},
+{
+"id": "komeda",
+"name": "Komeda's Coffee",
+"wikidata": "Q11302679",
+"color": "#c8102e",
+"count": 743,
+"logo": "/logos/komeda.png"
+},
+{
+"id": "tullys",
+"name": "Tully's Coffee",
+"wikidata": "Q3541983",
+"color": "#2b2d73",
+"count": 548,
+"logo": "/logos/tullys.png"
+},
+{
+"id": "saintmarc",
+"name": "St. Marc Café",
+"wikidata": "Q11305988",
+"color": "#8b4513",
+"count": 222,
+"logo": "/logos/saintmarc.png"
+},
+{
+"id": "veloce",
+"name": "Caffè Veloce",
+"wikidata": "Q11294597",
+"color": "#0072ce",
+"count": 163,
+"logo": "/logos/veloce.png"
+},
+{
+"id": "hoshino",
+"name": "Hoshino Coffee",
+"wikidata": "Q88396880",
+"color": "#9a6324",
+"count": 158
+},
+{
+"id": "kohikan",
+"name": "Kohikan",
+"wikidata": "Q11573290",
+"color": "#5b2c1a",
+"count": 143
+},
+{
+"id": "cafedecrie",
+"name": "Café de Crié",
+"wikidata": "Q131692144",
+"color": "#e6007e",
+"count": 117
+},
+{
+"id": "pronto",
+"name": "Pronto",
+"wikidata": "Q11336224",
+"color": "#e35205",
+"count": 109,
+"logo": "/logos/pronto.png"
+},
+{
+"id": "excelsior",
+"name": "Excelsior Caffé",
+"wikidata": "Q11289828",
+"color": "#2e8b57",
+"count": 97,
+"logo": "/logos/excelsior.png"
+},
+{
+"id": "renoir",
+"name": "Renoir",
+"wikidata": "Q11649991",
+"color": "#6d214f",
+"count": 73,
+"logo": "/logos/renoir.png"
+},
+{
+"id": "ueshima",
+"name": "Ueshima Coffee House",
+"wikidata": "Q96152143",
+"color": "#3a2a1a",
+"count": 70,
+"logo": "/logos/ueshima.png"
+},
+{
+"id": "hollys",
+"name": "Holly's Cafe",
+"color": "#b22234",
+"count": 58,
+"logo": "/logos/hollys.png"
+},
+{
+"id": "musashinomori",
+"name": "Musashino Mori Coffee",
+"wikidata": "Q116758676",
+"color": "#3cb44b",
+"count": 42
+},
+{
+"id": "becks",
+"name": "Beck's Coffee Shop",
+"wikidata": "Q11191008",
+"color": "#d4001a",
+"count": 37
+},
+{
+"id": "colorado",
+"name": "Café Colorado",
+"color": "#d98c1f",
+"count": 35
+},
+{
+"id": "ranpu",
+"name": "Coffee-ya Ranpu",
+"color": "#c0782a",
+"count": 27
+},
+{
+"id": "takakuracho",
+"name": "Takakuracho Coffee",
+"color": "#a0522d",
+"count": 23,
+"logo": "/logos/takakuracho.png"
+},
+{
+"id": "seattlesbestcoffee",
+"name": "Seattle's Best Coffee",
+"wikidata": "Q766329",
+"color": "#bfef45",
+"count": 23,
+"logo": "/logos/seattlesbestcoffee.png"
+},
+{
+"id": "kurashiki",
+"name": "Kurashiki Coffee",
+"color": "#7a5230",
+"count": 21,
+"logo": "/logos/kurashiki.png"
+},
+{
+"id": "sakai",
+"name": "Sakai Coffee",
+"color": "#6b8e23",
+"count": 21,
+"logo": "/logos/sakai.png"
+},
+{
+"id": "konas",
+"name": "Kona's Coffee",
+"color": "#008080",
+"count": 19,
+"logo": "/logos/konas.png"
+},
+{
+"id": "bluebottle",
+"name": "Blue Bottle Coffee",
+"wikidata": "Q4928917",
+"color": "#00a3e0",
+"count": 19
+},
+{
+"id": "tsubakiya",
+"name": "Tsubakiya Coffee",
+"color": "#8b0000",
+"count": 17,
+"logo": "/logos/tsubakiya.png"
+},
+{
+"id": "ljpkeyscafe",
+"name": "KEY'S CAFE",
+"color": "#2f4f4f",
+"local": true,
+"count": 17,
+"logo": "/logos/ljpkeyscafe.png"
+},
+{
+"id": "segafredo",
+"name": "Segafredo",
+"wikidata": "Q21282762",
+"color": "#e6194b",
+"count": 15,
+"logo": "/logos/segafredo.png"
+},
+{
+"id": "yanaka",
+"name": "Yanaka Coffee",
+"color": "#996633",
+"count": 14,
+"logo": "/logos/yanaka.png"
+},
+{
+"id": "miyakoshiya",
+"name": "Miyakoshiya Coffee",
+"color": "#5c4033",
+"count": 13,
+"logo": "/logos/miyakoshiya.png"
+},
+{
+"id": "motomachi",
+"name": "Motomachi Coffee",
+"color": "#704214",
+"count": 13
+},
+{
+"id": "siruby",
+"name": "Siruby Coffee",
+"color": "#4b0082",
+"count": 13
+},
+{
+"id": "ljp9047cf01",
+"name": "星野珈琲店",
+"color": "#4363d8",
+"local": true,
+"count": 13
+},
+{
+"id": "sunaba",
+"name": "Sunaba Coffee",
+"color": "#c2a14d",
+"count": 11
+},
+{
+"id": "yutori",
+"name": "Yutori Coffee",
+"color": "#556b2f",
+"count": 11
+},
+{
+"id": "harbs",
+"name": "HARBS",
+"color": "#9b7653",
+"count": 10,
+"logo": "/logos/harbs.png"
+},
+{
+"id": "sarutahiko",
+"name": "Sarutahiko Coffee",
+"color": "#222222",
+"count": 10
+},
+{
+"id": "streamercoffeecompany",
+"name": "Streamer Coffee Company",
+"wikidata": "Q110397553",
+"color": "#000075",
+"count": 10
+},
+{
+"id": "marufuku",
+"name": "Marufuku Coffee",
+"color": "#1f3a5f",
+"count": 9
+},
+{
+"id": "nishimura",
+"name": "Nishimura Coffee",
+"color": "#3b5323",
+"count": 9
+},
+{
+"id": "okagean",
+"name": "Okagean",
+"color": "#9c2a2a",
+"count": 9
+},
+{
+"id": "shirucafe",
+"name": "Shiru Café",
+"color": "#ff6f00",
+"count": 9
+},
+{
+"id": "hirocoffee",
+"name": "Hiro Coffee",
+"color": "#e07b39",
+"count": 8,
+"logo": "/logos/hirocoffee.png"
+},
+{
+"id": "ogawa",
+"name": "Ogawa Coffee",
+"color": "#0b6623",
+"count": 8,
+"logo": "/logos/ogawa.png"
+},
+{
+"id": "ljp20852e17",
+"name": "桜珈琲",
+"color": "#a9a9a9",
+"local": true,
+"count": 8,
+"logo": "/logos/ljp20852e17.png"
+},
+{
+"id": "ljpd5ec03dc",
+"name": "ビリオン珈琲",
+"color": "#e6194b",
+"local": true,
+"count": 7
+},
+{
+"id": "misterdonut",
+"name": "Mister Donut",
+"wikidata": "Q1065819",
+"color": "#dcbeff",
+"count": 7,
+"logo": "/logos/misterdonut.png"
+},
+{
+"id": "q7928249",
+"name": "ヴィ・ド・フランス",
+"wikidata": "Q7928249",
+"color": "#bfef45",
+"count": 7
+},
+{
+"id": "karafuneya",
+"name": "Karafuneya Coffee",
+"color": "#2f4f4f",
+"count": 6,
+"logo": "/logos/karafuneya.png"
+},
+{
+"id": "ljpc8d9d1e9",
+"name": "サッポロ珈琲館",
+"color": "#808000",
+"local": true,
+"count": 6,
+"logo": "/logos/ljpc8d9d1e9.png"
+},
+{
+"id": "ljpc660ea41",
+"name": "コーヒーロースト",
+"color": "#c56a3a",
+"local": true,
+"count": 6
+},
+{
+"id": "ljpabfe3084",
+"name": "珈琲問屋",
+"color": "#3cb44b",
+"local": true,
+"count": 6
+},
+{
+"id": "ljpb20d32a5",
+"name": "港屋珈琲",
+"color": "#911eb4",
+"local": true,
+"count": 6,
+"logo": "/logos/ljpb20d32a5.png"
+},
+{
+"id": "ljpd66911f1",
+"name": "豆工房 コーヒーロースト",
+"color": "#aaffc3",
+"local": true,
+"count": 6
+},
+{
+"id": "q141678246",
+"name": "マザームーンカフェ",
+"wikidata": "Q141678246",
+"color": "#4363d8",
+"count": 6,
+"logo": "/logos/q141678246.png"
+},
+{
+"id": "ljpcafelexcel",
+"name": "CAFE LEXCEL",
+"color": "#4363d8",
+"local": true,
+"count": 5
+},
+{
+"id": "ljpmorivacoffee",
+"name": "Moriva Coffee",
+"color": "#3cb44b",
+"local": true,
+"count": 5
+},
+{
+"id": "ljproyalgardencafe",
+"name": "Royal Garden Cafe",
+"color": "#911eb4",
+"local": true,
+"count": 5
+},
+{
+"id": "ljpbb67d36e",
+"name": "ジロー珈琲",
+"color": "#f58231",
+"local": true,
+"count": 5
+},
+{
+"id": "ljpebce8ae8",
+"name": "ナガハマコーヒー",
+"color": "#f58231",
+"local": true,
+"count": 5
+},
+{
+"id": "ljp1060db4d",
+"name": "ハートコーヒー",
+"color": "#800000",
+"local": true,
+"count": 5
+},
+{
+"id": "ljp051eaa45",
+"name": "三本珈琲店",
+"color": "#808000",
+"local": true,
+"count": 5
+},
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#4363d8",
+"count": 5
+},
+{
+"id": "godiva",
+"name": "Godiva",
+"wikidata": "Q931084",
+"color": "#e6beff",
+"count": 5,
+"logo": "/logos/godiva.png"
+},
+{
+"id": "chatnoir",
+"name": "Chat Noir",
+"color": "#111111",
+"count": 4
+},
+{
+"id": "nescafestand",
+"name": "Nescafé Stand",
+"color": "#e41b17",
+"count": 4
+},
+{
+"id": "sazacoffee",
+"name": "Saza Coffee",
+"color": "#7b3f00",
+"count": 4
+},
+{
+"id": "ljpbrooklynroastingcompany",
+"name": "Brooklyn Roasting Company",
+"color": "#800000",
+"local": true,
+"count": 4,
+"logo": "/logos/ljpbrooklynroastingcompany.png"
+},
+{
+"id": "ljpdankencoffee",
+"name": "danken COFFEE",
+"color": "#4363d8",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpluanacafe",
+"name": "luana cafe",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpnittocoffee",
+"name": "NITTO COFFEE",
+"color": "#dcbeff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljposlocoffee",
+"name": "Oslo Coffee",
+"color": "#c56a3a",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpwiredcafe",
+"name": "Wired Cafe",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp6e114e60",
+"name": "よつば珈琲",
+"color": "#fabed4",
+"local": true,
+"count": 4,
+"logo": "/logos/ljp6e114e60.png"
+},
+{
+"id": "ljp673c17c4",
+"name": "コーヒーハウス コスモ",
+"color": "#42d4f4",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpba6cd3e9",
+"name": "カフェ シュシュ",
+"color": "#469990",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpbb041df0",
+"name": "ソレイユカフェ",
+"color": "#4363d8",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp0f786a03",
+"name": "珈琲工房ナナ",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpa6350b01",
+"name": "ハニー珈琲",
+"color": "#f58231",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp9b3b8419",
+"name": "ホノルルコーヒー",
+"color": "#e6beff",
+"local": true,
+"count": 4,
+"logo": "/logos/ljp9b3b8419.png"
+},
+{
+"id": "ljp75f8e76c",
+"name": "ミヤマ珈琲",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp98db5747",
+"name": "カフェ ヨシノ",
+"color": "#f58231",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpb3d272c7",
+"name": "カフェラミル",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp98f18cb1",
+"name": "カフェ三番館",
+"color": "#dcbeff",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp57e28b6e",
+"name": "上高地あずさ珈琲",
+"color": "#9a6324",
+"local": true,
+"count": 4,
+"logo": "/logos/ljp57e28b6e.png"
+},
+{
+"id": "ljp0ee61637",
+"name": "丸山珈琲",
+"color": "#ffd8b1",
+"local": true,
+"count": 4
+},
+{
+"id": "ljp86f5a259",
+"name": "宮田屋珈琲",
+"color": "#bfef45",
+"local": true,
+"count": 4,
+"logo": "/logos/ljp86f5a259.png"
+},
+{
+"id": "ljp424fba53",
+"name": "岡山珈琲館",
+"color": "#a9a9a9",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpc624f3bb",
+"name": "常盤珈琲焙煎所",
+"color": "#4363d8",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpcb3e41ad",
+"name": "服部珈琲工房",
+"color": "#800000",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpfe7a3bdc",
+"name": "珈琲茶館 集",
+"color": "#a9a9a9",
+"local": true,
+"count": 4
+},
+{
+"id": "ljpae95877f",
+"name": "青海珈琲",
+"color": "#f032e6",
+"local": true,
+"count": 4
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#f032e6",
+"count": 4
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#f58231",
+"count": 4,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "q38076",
+"name": "マクドナルド",
+"wikidata": "Q38076",
+"color": "#e6194b",
+"count": 4
+},
+{
+"id": "q11649983",
+"name": "銀座コージーコーナー",
+"wikidata": "Q11649983",
+"color": "#aaffc3",
+"count": 3
+},
+{
+"id": "delifrance",
+"name": "Délifrance",
+"wikidata": "Q5320229",
+"color": "#f032e6",
+"count": 3,
+"logo": "/logos/delifrance.png"
+},
+{
+"id": "coco",
+"name": "CoCo",
+"wikidata": "Q65084369",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "q858452",
+"name": "不二家",
+"wikidata": "Q858452",
+"color": "#3cb44b",
+"count": 3,
+"logo": "/logos/q858452.png"
+}
+]

@@ -7,7 +7,8 @@ const LIST_MAX = 400;            // chains shown individually in the bar; the re
 let chains = {}, data, map = null, selected = null;   // selected = chain id filter (or null)
 
 const chainOf = f => chains[f.properties.chain] || INDIE;
-const initials = name => name.replace(/[^A-Za-z0-9& ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+const initials = name => name.replace(/[^A-Za-z0-9& ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()
+  || [...name.replace(/[\s\p{P}]/gu, '')].slice(0, 2).join('') || '?';   // non-Latin names (さかい珈琲 -> さか)
 const label = f => f.properties.name || f.properties.brand || '';
 function badgeHTML(c) {
   if (c.logo) return `<span class="badge${c.aspect > 1.8 ? ' wide' : ''}" style="--c:${c.color};background-image:url(${c.logo})"></span>`;

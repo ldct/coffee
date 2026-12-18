@@ -6,6 +6,14 @@ MAPS = {
   "coffee-us": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": "United States",
                 "center": [-96, 38.5], "zoom": 3.6, "placeholder": "Filter (e.g. Dutch Bros)…", "theme": "#6f4e37",
                 "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson"},
+  "coffee-jp": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "café", "where": "Japan",
+                "center": [137.0, 37.0], "zoom": 4.7, "placeholder": "Filter (e.g. Komeda, ドトール)…", "theme": "#6f4e37",
+                "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson",
+                "aggMaxZoom": 7, "regionNoun": "municipality"},
+  "coffee-fr": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": "France",
+                "center": [2.5, 46.6], "zoom": 5.2, "placeholder": "Filter (e.g. Columbus Café)…", "theme": "#6f4e37",
+                "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson",
+                "aggMaxZoom": 6.5, "regionNoun": "département"},
 }
 T = open("page_template.html").read()
 for slug, m in MAPS.items():

@@ -1,49 +1,62 @@
 # Coffee chain maps
 
-Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the US map colours counties by their most common chain.
+Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the big maps colour each region (US county, Japanese municipality, French département) by its most common chain.
 
-There are two maps: coffee in the US, and boba in Singapore.
+There are four maps: coffee in the US, Japan and France, and boba in Singapore.
 
 ## Data
 
-The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest. It's spatially sorted into 514 row groups, so a region only needs a few of them. The scripts read just those row groups (and only the columns they need) with HTTP range requests rather than downloading the whole file or querying Overpass. The US is 96 row groups, about 213 MB.
+The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest. It's spatially sorted into 514 row groups, so a region only needs a few of them. The scripts read just those row groups (and only the columns they need) with HTTP range requests rather than downloading the whole file or querying Overpass. The US is 96 row groups (about 213 MB), Japan 29 (79 MB) and France 104 (255 MB).
 
 `data/pois_meta.parquet` holds the file's footer metadata (bounding box and byte size of each row group), which is enough to work out what a region will cost before fetching anything.
 
-## Building the US map
+## Building the coffee maps
 
-Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe.
+Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `jp` or `fr`. Per-country settings (bounding boxes, boundary files, what counts as a coffee shop) are in `countries.py`; hand fixes go in `maps/coffee-CC.overrides.json`.
 
 ```sh
-# 1. fetch every row group touching the contiguous US, Alaska and Hawaii -> data/rg_us/
+# 1. fetch every row group touching the country -> data/rg_CC/
 python extract_rowgroups.py us "-125,24.4,-66.9,49.4" "-170,51,-129.9,71.5" "-160.3,18.9,-154.8,22.3"
+python extract_rowgroups.py jp "128.5,30.9,146,45.6" "122.9,24,131.4,30.9" "141,24,142.4,27.8"
+python extract_rowgroups.py fr "-5.3,41.3,9.7,51.2"
 
-# 2. clip to the US border -> data/us.duckdb
-#    needs data/boundary/cb_2023_us_nation_5m.shp and cb_2023_us_county_20m.shp from
-#    https://www2.census.gov/geo/tiger/GENZ2023/shp/
-#    and the Name Suggestion Index brand lists in data/nsi/ (amenity_cafe.json, shop_coffee.json,
-#    amenity_fast_food.json from https://github.com/osmlab/name-suggestion-index/tree/main/data/brands)
-python build_us_db.py
+# 2. clip to the country -> data/CC.duckdb
+python build_db.py CC
 
-# 3. pick out coffee shops, work out chains -> web/coffee-us/{chains.json,points.bin,names.json}, data/coffee-us.ndjson
-python build_coffee_us.py
-python build_counties.py
+# 3. pick out coffee shops, work out chains -> web/coffee-CC/{chains.json,points.bin,names.json}, data/coffee-CC.ndjson,
+#    then the regions for the low-zoom view -> web/coffee-CC/{counties.geojson,county.bin}
+python build_coffee.py CC
+python build_regions.py CC
 
 # 4. vector tiles
-tippecanoe -o web/coffee-us/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
-  --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-us.ndjson
+tippecanoe -o web/coffee-CC/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
+  --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-CC.ndjson
 
-# 5. serve web/ with anything that supports range requests
+# 5. pages, then serve web/ with anything that supports range requests
+python make_pages.py
 busybox httpd -f -p 8000 -h web
 ```
 
-Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index, by the hand-written rules in `maps/coffee-curated.chains.json` (mostly Pittsburgh independents), and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). Manual fixes go in `maps/coffee-us.overrides.json`. The name clustering is approximate and gets some cases wrong.
+Files needed in `data/` (not in git):
 
-`fetch_logos.py` downloads logos into `web/logos/` once, from Wikidata/Wikimedia Commons, Wikipedia, or the chain's own site. `contact_sheet.py` puts them on one image so bad ones are easy to spot.
+- `data/nsi/`: the Name Suggestion Index brand lists `amenity_cafe.json`, `shop_coffee.json` and `amenity_fast_food.json` from https://github.com/osmlab/name-suggestion-index/tree/main/data/brands
+- `data/boundary/` for the US: `cb_2023_us_nation_5m.shp` and `cb_2023_us_county_20m.shp` from https://www2.census.gov/geo/tiger/GENZ2023/shp/
+- `data/boundary/` for Japan: `geoBoundaries-JPN-ADM0.geojson` and `geoBoundaries-JPN-ADM2.geojson` (municipalities) from [geoBoundaries](https://www.geoboundaries.org/) (gbOpen), plus Natural Earth's `ne_10m_admin_1_states_provinces.shp` for prefecture names
+- `data/boundary/` for France: `geoBoundaries-FRA-ADM2.geojson` (départements, from IGN) from geoBoundaries. The outline of metropolitan France is the union of the départements.
+
+Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index (brands listed for that country or its region), by hand-written regex rules (`maps/coffee-curated.chains.json` for the US, mostly Pittsburgh independents; `maps/coffee-jp.curated.json` and `maps/coffee-fr.curated.json` for regional chains with no Wikidata item), and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). The name clustering is approximate and gets some cases wrong.
+
+How the countries differ:
+
+- **US**: `amenity=cafe`, `shop=coffee`, and fast-food places that serve coffee (Dunkin', Tim Hortons…).
+- **Japan**: names are mostly Japanese, so they're normalised without folding to ASCII (NFKC, branch suffixes like "渋谷店" dropped). There are no spaces between words, so chains are matched by the longest known prefix ("スターバックスコーヒー渋谷" → Starbucks). Brand names that are also ordinary words (珈琲館, "coffee house") only match exactly (`exact_only`). Old-style kissaten names like ひまわり or フレンド repeat all over the country, so a name cluster only becomes a local chain if it looks like a coffee brand (`local_require_re`, e.g. "…珈琲") and has at least four places. Manga/internet cafés, maid cafés, animal cafés, bubble tea and tea houses are left out.
+- **France**: most `amenity=cafe` are bars, bistros and bar-tabacs, so a place only counts if it's clearly a coffee shop: "coffee", "torréfacteur", "brûlerie" etc. in the name, `shop=coffee`, or `cuisine=coffee_shop` with no sign of being a bar or restaurant (bar words in the name, "Café de la Gare"-style names, beer or wine served, restaurant cuisines, open past 23:00). Untagged branches of chains that are mostly coffee shops (e.g. Columbus Café) are kept too. This turns about 17,000 cafés into about 2,600 coffee shops.
+
+`fetch_logos.py maps/coffee-CC.chains.json data/coffee-CC.ndjson` downloads logos into `web/logos/` once, from Wikidata/Wikimedia Commons, Wikipedia, or the chain's own site; run `build_coffee.py` again afterwards so `chains.json` picks them up. `contact_sheet.py` puts them on one image so bad ones are easy to spot. Local name clusters outside the US get ids starting `ljp`/`lfr`, so their logos can't clash with US ones.
 
 The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.sql` find boba shops worldwide using only a few columns, `pass2.py` fetches the Singapore ones, and `assign_chains.py` produces `web/boba-singapore/data.geojson` and `chains.json`.
 
-`make_pages.py` writes each map's `index.html` from `page_template.html`. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (county view).
+`make_pages.py` writes each map's `index.html` from `page_template.html`. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
 
 ## Credits
 
@@ -51,6 +64,7 @@ The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.s
 - Shop data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL, via [Layercake](https://layercake.openstreetmap.us/).
 - Chain names and Wikidata IDs from the [Name Suggestion Index](https://github.com/osmlab/name-suggestion-index) (BSD-3-Clause) and [Wikidata](https://www.wikidata.org/).
 - County and national boundaries from the US Census Bureau's cartographic boundary files.
+- Japanese municipalities and French départements from [geoBoundaries](https://www.geoboundaries.org/) (CC BY-SA 2.0, from OpenStreetMap, for Japan; Etalab Open Licence 2.0, from IGN, for France). Japanese prefecture names from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - Basemap from [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/).
 - Built with [MapLibre GL JS](https://maplibre.org/), [PMTiles](https://github.com/protomaps/PMTiles), [tippecanoe](https://github.com/felt/tippecanoe) and [DuckDB](https://duckdb.org/).
 

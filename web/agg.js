@@ -1,8 +1,9 @@
-// County view for low zooms (big maps only): each county coloured by its most common chain,
+// Region view for low zooms (big maps only): each region (US county, Japanese municipality, French département) coloured by its most common chain,
 // or by the share of the chain selected in the bar. Dots/badges take over from MAXZ.
 // Uses app.js globals: map, data, chains, selected, INDIE, chainOf, matchesText, q, CFG, esc, badgeHTML.
 const AGG = (() => {
-  const MAXZ = 5;                       // counties below this zoom, dots above
+  const MAXZ = CFG.aggMaxZoom || 5;     // regions below this zoom, dots above
+  const UNIT = CFG.regionNoun || 'county';
   const NATIONAL = 100;                 // chains with >= this many places get their own colour as "leader"
   const OTHER = {id: 'otherchains', name: 'Other chain', color: '#9a948e'};
   let cidx, county, counties, lastKey = '', topSet = new Set();
@@ -42,8 +43,8 @@ const AGG = (() => {
   function legend(leaders) {
     if (selected) {
       const c = selected === 'indie' ? INDIE : selected === 'otherchains' ? OTHER : chains[selected];
-      box.innerHTML = `<small>Share of <b>${esc(c.name)}</b> in each county</small><div class="ramp" style="background:linear-gradient(90deg,#efe9e1,${mix('#f6efe6', c.color, .25)},${c.color})"></div><small class="ends"><span>0%</span><span>50%+</span></small>`;
-    } else box.innerHTML = `<small>Colour = most common chain in each county (independents ignored) · fainter = fewer shops · zoom in for shops</small>` +
+      box.innerHTML = `<small>Share of <b>${esc(c.name)}</b> in each ${UNIT}</small><div class="ramp" style="background:linear-gradient(90deg,#efe9e1,${mix('#f6efe6', c.color, .25)},${c.color})"></div><small class="ends"><span>0%</span><span>50%+</span></small>`;
+    } else box.innerHTML = `<small>Colour = most common chain in each ${UNIT} (independents ignored) · fainter = fewer shops · zoom in for shops</small>` +
       [...leaders].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c]) => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.name)}</span>`).join('');
   }
 

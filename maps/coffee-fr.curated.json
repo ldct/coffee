@@ -1,0 +1,20 @@
+[
+ {
+  "id": "frenchcoffeeshop",
+  "name": "French Coffee Shop",
+  "re": "french coffee shop",
+  "color": "#0055a4"
+ },
+ {
+  "id": "coffea",
+  "name": "Coffea",
+  "re": "^coffea\\b",
+  "color": "#6b3e26"
+ },
+ {
+  "id": "etienne",
+  "name": "Etienne Coffee & Shop",
+  "re": "[ée]tienne coffee",
+  "color": "#7b1e3a"
+ }
+]
