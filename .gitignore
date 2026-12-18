@@ -1,7 +1,7 @@
 .venv/
 .rangecache/
 __pycache__/
-web/coffee-*/coffee.pmtiles
+web/coffee*/coffee.pmtiles
 data/rg_*/
 data/*.duckdb
 data/coffee-*.ndjson

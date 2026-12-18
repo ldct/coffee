@@ -1,8 +1,8 @@
 # Coffee chain maps
 
-Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the big maps colour each region (US county, Japanese municipality, French département) by its most common chain.
+Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the coffee map colours each region (US county, Japanese municipality, French département) by its most common chain, and at world zoom each whole country.
 
-There are four maps: coffee in the US, Japan and France, and boba in Singapore.
+There are two maps: coffee in the US, Japan and France on one map (`/coffee/`, starting on the US, with buttons to jump between countries), and boba in Singapore. The old per-country URLs (`/coffee-us/`, `/coffee-jp/`, `/coffee-fr/`) redirect to `/coffee/` centred on that country.
 
 ## Data
 
@@ -28,9 +28,11 @@ python build_db.py CC
 python build_coffee.py CC
 python build_regions.py CC
 
-# 4. vector tiles
-tippecanoe -o web/coffee-CC/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
-  --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-CC.ndjson
+# 4. once all three countries are built: merge them into web/coffee/ (chains joined by id, regions renumbered,
+#    country outlines for the world view) and data/coffee-all.ndjson, then the vector tiles
+python build_combined.py
+tippecanoe -o web/coffee/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
+  --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-all.ndjson
 
 # 5. pages, then serve web/ with anything that supports range requests
 python make_pages.py
@@ -56,7 +58,7 @@ How the countries differ:
 
 The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.sql` find boba shops worldwide using only a few columns, `pass2.py` fetches the Singapore ones, and `assign_chains.py` produces `web/boba-singapore/data.geojson` and `chains.json`.
 
-`make_pages.py` writes each map's `index.html` from `page_template.html`. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
+`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `make_pages.py`: 5 for the US, 7 for Japan, 6.5 for France); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
 
 ## Credits
 
