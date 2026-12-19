@@ -97,6 +97,28 @@ AUNZ_SELECT = americas_select("coffee|espresso|starbucks|gloria jean|coffee club
 TH_SELECT = americas_select("coffee|espresso|กาแฟ|คอฟฟี่|starbucks|สตาร์บัคส์|amazon|อเมซอน|punthai|พันธุ์ไทย|black canyon|แบล็คแคนยอน|"
                             "inthanin|อินทนิล|doi chaang|ดอยช้าง|chao doi|ชาวดอย|wawee|วาวี|arabitia|d''oro|coffee club|dunkin|tom n toms|barista")
 
+# Philippines: amenity=cafe is mostly coffee shops, but also milk tea shops (on every corner, often with tea puns: "Serendipitea"),
+# carinderias, canteens and other eateries, and internet cafés (pisonet). Like Taiwan, a café whose name says tea, or whose cuisine
+# is tea / bubble tea or Filipino food, is left out unless it also says coffee; tea brands without such a word, eateries and internet
+# cafés are in exclude_re. Fast food and restaurants count if they say coffee or are a coffee chain. Dunkin' counts (as in the US
+# and Korea), and so does J.CO Donuts & Coffee; Krispy Kreme, bakeries (Café France, Red Ribbon, Goldilocks), convenience-store and
+# petrol-station coffee don't.
+PH_COFFEE = "coffee|\\bcof|kof+i|kop+i|kape|espresso|latte\\b|brew|barista|starbucks|dunkin|\\bbo''s|tim hortons|seattle''s best|" \
+            "but first|\\bzus\\b|figaro|j\\.? ?co\\b|highlands coffee|toby''s|tomoro|tom n toms|mccaf[eé]|don mac+h?iato"
+PH_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{PH_COFFEE}') coffee FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (coffee OR (NOT list_has_any(cz, ['bubble_tea','milk_tea','tea','ice_cream','juice'])
+                                         AND (list_contains(cz,'coffee_shop') OR NOT list_has_any(cz, ['filipino','regional','chicken','barbecue','noodle','burger','pizza']))
+                                         AND coalesce(shop,'') NOT IN ('beverages','tea')
+                                         AND NOT regexp_matches(txt, '\\btea|tea\\b|\\bcha\\b|milk ?tea|bubble|boba|pearl|naicha'))))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND (list_contains(cz,'coffee_shop') OR coffee)))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 # Taiwan: amenity=cafe is mostly coffee shops, but also the hand-shaken tea / bubble tea shops that are on every corner (50 Lan,
 # CoCo, Ching Shin…), breakfast shops, shaved-ice and dessert places. Places whose name says tea (茶, "tea"), juice, ice, breakfast
 # etc. are left out unless it also says coffee; tea brands without such a word are in exclude_re. amenity=cafe + shop=beverages
@@ -239,6 +261,18 @@ COUNTRIES = {
         branch_prefix="สาขา|branch\\b",   # "คาเฟ่ อเมซอน สาขาบางนา" -> "คาเฟ่ อเมซอน"
         curated="maps/coffee-th.curated.json",
         select=TH_SELECT,
+    ),
+    "ph": dict(
+        name="Philippines",
+        a3="PHL", short="Philippines", center=[122.0, 12.3], zoom=4.9, aggMaxZoom=7, regionNoun="city/municipality",
+        boxes=["116.9,4.5,126.7,21.2"],
+        outline="regions",           # union of the cities and municipalities
+        # geoBoundaries gbOpen PHL ADM3 (NAMRIA / PSA via OCHA, 2020): 146 cities, 1,488 municipalities, Manila's 14 districts;
+        # labels "Makati, Metro Manila", "Cebu City, Cebu" (prep_ph_boundary.py)
+        regions=dict(file="data/boundary/ph-municipalities.geojson", label="{label}", simplify=0.002),
+        nsi_include=("001", "ph", "142", "035"),
+        curated="maps/coffee-ph.curated.json",
+        select=PH_SELECT,
     ),
     "fr": dict(
         name="France",

@@ -1,0 +1,721 @@
+[
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 472,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 445,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "coffeebean",
+"name": "The Coffee Bean & Tea Leaf",
+"wikidata": "Q1141384",
+"color": "#5c2d91",
+"count": 111,
+"logo": "/logos/coffeebean.png"
+},
+{
+"id": "pickupcoffee",
+"name": "Pickup Coffee",
+"wikidata": "Q126489285",
+"color": "#f7b500",
+"count": 94,
+"logo": "/logos/pickupcoffee.png"
+},
+{
+"id": "boscoffee",
+"name": "Bo's Coffee",
+"wikidata": "Q30591352",
+"color": "#8b2b1c",
+"count": 81,
+"logo": "/logos/boscoffee.png"
+},
+{
+"id": "zuscoffee",
+"name": "ZUS Coffee",
+"wikidata": "Q110811473",
+"color": "#1a237e",
+"count": 52
+},
+{
+"id": "seattlesbestcoffee",
+"name": "Seattle's Best Coffee",
+"wikidata": "Q766329",
+"color": "#bfef45",
+"count": 50,
+"logo": "/logos/seattlesbestcoffee.png"
+},
+{
+"id": "jcodonuts",
+"name": "J.CO Donuts & Coffee",
+"wikidata": "Q4260444",
+"color": "#7d5ba6",
+"count": 49,
+"logo": "/logos/jcodonuts.png"
+},
+{
+"id": "figaro",
+"name": "Figaro",
+"wikidata": "Q17069806",
+"color": "#3b6e3b",
+"count": 42,
+"logo": "/logos/figaro.png"
+},
+{
+"id": "coffeeproject",
+"name": "Coffee Project",
+"wikidata": "Q142194734",
+"color": "#9a6324",
+"count": 40
+},
+{
+"id": "butfirstcoffee",
+"name": "But First, Coffee",
+"color": "#111111",
+"count": 36
+},
+{
+"id": "donmacchiatos",
+"name": "Don Macchiatos",
+"color": "#c8a165",
+"count": 33
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 26,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "lphucc",
+"name": "UCC Café",
+"color": "#8d1b1b",
+"count": 24
+},
+{
+"id": "tomntoms",
+"name": "Tom N Toms",
+"wikidata": "Q18142418",
+"color": "#6b3e26",
+"count": 17
+},
+{
+"id": "unclebrew",
+"name": "Uncle Brew",
+"color": "#5d4037",
+"count": 16
+},
+{
+"id": "dearjoe",
+"name": "Dear Joe",
+"color": "#d4145a",
+"count": 11
+},
+{
+"id": "lphapayaobrew",
+"name": "Apayao Brew",
+"color": "#ffd8b1",
+"local": true,
+"count": 11
+},
+{
+"id": "lphcafetribu",
+"name": "Cafe Tribu",
+"color": "#6b8e23",
+"local": true,
+"count": 11
+},
+{
+"id": "tomorocoffee",
+"name": "TOMORO Coffee",
+"wikidata": "Q126326801",
+"color": "#469990",
+"count": 11
+},
+{
+"id": "lphgreencoffee",
+"name": "Green Coffee",
+"color": "#911eb4",
+"local": true,
+"count": 10
+},
+{
+"id": "highlandscoffee",
+"name": "Highlands Coffee",
+"wikidata": "Q5759361",
+"color": "#b71c1c",
+"count": 10
+},
+{
+"id": "lphblugrecoffee",
+"name": "Blugre Coffee",
+"color": "#469990",
+"local": true,
+"count": 8
+},
+{
+"id": "lphcafebreton",
+"name": "Cafe Breton",
+"color": "#f58231",
+"local": true,
+"count": 8
+},
+{
+"id": "lphtazamiacoffee",
+"name": "Taza Mia Coffee",
+"color": "#bfef45",
+"local": true,
+"count": 8
+},
+{
+"id": "tobysestate",
+"name": "Toby's Estate",
+"wikidata": "Q117006060",
+"color": "#37474f",
+"count": 8
+},
+{
+"id": "lphbeanleaf",
+"name": "Beanleaf",
+"color": "#e6194b",
+"local": true,
+"count": 7
+},
+{
+"id": "cafeamazon",
+"name": "Café Amazon",
+"wikidata": "Q43247503",
+"color": "#bfef45",
+"count": 7,
+"logo": "/logos/cafeamazon.png"
+},
+{
+"id": "lphb1t1takeawaycoffee",
+"name": "B1T1 Takeaway Coffee",
+"color": "#bfef45",
+"local": true,
+"count": 6
+},
+{
+"id": "lphhappykopi",
+"name": "Happykopi",
+"color": "#ffd8b1",
+"local": true,
+"count": 6
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 6,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "lphcelyscafe",
+"name": "Cely's Cafe",
+"color": "#a9a9a9",
+"local": true,
+"count": 5
+},
+{
+"id": "lphdearcoffee",
+"name": "Dear Coffee",
+"color": "#f58231",
+"local": true,
+"count": 5
+},
+{
+"id": "lphjuancafe",
+"name": "Juan Café",
+"color": "#bfef45",
+"local": true,
+"count": 5
+},
+{
+"id": "lphkingbrew",
+"name": "King Brew",
+"color": "#2f4f4f",
+"local": true,
+"count": 5
+},
+{
+"id": "lphthecoffeelibrary",
+"name": "The Coffee Library",
+"color": "#fabed4",
+"local": true,
+"count": 5
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#ffd8b1",
+"count": 5,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "lphahoncoffee",
+"name": "Ahon Coffee",
+"color": "#000075",
+"local": true,
+"count": 4
+},
+{
+"id": "lphcaffeinatedandco",
+"name": "CAFFEINATED & CO.",
+"color": "#6b8e23",
+"local": true,
+"count": 4
+},
+{
+"id": "lphceyloncoffeeclub",
+"name": "Ceylon Coffee Club",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "lphchaptercoffeeroasteryand",
+"name": "Chapter Coffee Roastery & Cafe",
+"color": "#f58231",
+"local": true,
+"count": 4
+},
+{
+"id": "lphcoopers",
+"name": "Cooper's",
+"color": "#a9a9a9",
+"local": true,
+"count": 4
+},
+{
+"id": "lphfosscoffee",
+"name": "Foss Coffee",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "lphkeepsakescafe",
+"name": "Keepsakes Cafe",
+"color": "#000075",
+"local": true,
+"count": 4
+},
+{
+"id": "lphmadgecafe",
+"name": "Madge Café",
+"color": "#808000",
+"local": true,
+"count": 4
+},
+{
+"id": "lphshaka",
+"name": "Shaka",
+"color": "#ffd8b1",
+"local": true,
+"count": 4
+},
+{
+"id": "lphsingleorigin",
+"name": "Single Origin",
+"color": "#e6194b",
+"local": true,
+"count": 4
+},
+{
+"id": "lphtomocoffee",
+"name": "Tomo Coffee",
+"color": "#dcbeff",
+"local": true,
+"count": 4
+},
+{
+"id": "lphyellowtreecafe",
+"name": "Yellow Tree Cafe",
+"color": "#e6beff",
+"local": true,
+"count": 4
+},
+{
+"id": "foamcoffee",
+"name": "Foam Coffee",
+"wikidata": "Q141592639",
+"color": "#dcbeff",
+"count": 4
+},
+{
+"id": "paikscoffee",
+"name": "Paik's Coffee",
+"wikidata": "Q55730575",
+"color": "#bfef45",
+"count": 4,
+"logo": "/logos/paikscoffee.png"
+},
+{
+"id": "kenangancoffee",
+"name": "Kenangan Coffee",
+"wikidata": "Q97221992",
+"color": "#aaffc3",
+"count": 4,
+"logo": "/logos/kenangancoffee.png"
+},
+{
+"id": "lph29thstreetcafe",
+"name": "29th Street Cafe",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphartsandbeans",
+"name": "Arts and Beans",
+"color": "#dcbeff",
+"local": true,
+"count": 3
+},
+{
+"id": "lphbetterbrews",
+"name": "Better Brews",
+"color": "#911eb4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphbitesandbrew",
+"name": "Bites & Brew",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lphblk513",
+"name": "BLK 513",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+},
+{
+"id": "lphbluejaycoffeeandco",
+"name": "Bluejay Coffee & Co",
+"color": "#9a6324",
+"local": true,
+"count": 3
+},
+{
+"id": "lphbrewuniversitycoffee",
+"name": "Brew University Coffee",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcafeamoree",
+"name": "Cafe Amoree",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcafebobs",
+"name": "Cafe Bob's",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcafenoelle",
+"name": "Cafe Noelle",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcallecafe",
+"name": "Calle Cafe",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcandidcoffee",
+"name": "Candid Coffee",
+"color": "#469990",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcoffeebrewtherhood",
+"name": "Coffee Brewtherhood",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcoffeefirst",
+"name": "Coffee First",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcountrybasket",
+"name": "Country Basket",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphcraftcoffeeroastery",
+"name": "Craft Coffee Roastery",
+"color": "#a9a9a9",
+"local": true,
+"count": 3
+},
+{
+"id": "lphdaleachiouscafe",
+"name": "Daleachious cafe",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphdashcoffee",
+"name": "Dash Coffee",
+"color": "#a9a9a9",
+"local": true,
+"count": 3
+},
+{
+"id": "lphdenniscoffeegarden",
+"name": "Dennis Coffee Garden",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lphdoppio",
+"name": "Doppio",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lphdripkofi",
+"name": "Drip Kofi",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphfarroncafe",
+"name": "Farron Cafe",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lphgreyhoundcafe",
+"name": "Greyhound Cafe",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/lphgreyhoundcafe.png"
+},
+{
+"id": "lphhavensbrew",
+"name": "Haven's Brew",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+},
+{
+"id": "lphhugotcafe",
+"name": "Hugot Cafe",
+"color": "#f032e6",
+"local": true,
+"count": 3
+},
+{
+"id": "lphkalinawcafe",
+"name": "Kalinaw Cafe",
+"color": "#9a6324",
+"local": true,
+"count": 3
+},
+{
+"id": "lphkapesinauna",
+"name": "Kape Sina Una",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lphkopikuys",
+"name": "Kopikuys",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lphkuppa",
+"name": "Kuppa",
+"color": "#fabed4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphlotus",
+"name": "Lotus",
+"color": "#f032e6",
+"local": true,
+"count": 3
+},
+{
+"id": "lphmrbrewsko",
+"name": "Mr. Brewsko",
+"color": "#fabed4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphnitro7coffeeandtea",
+"name": "Nitro 7 Coffee and Tea",
+"color": "#911eb4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphnuancafe",
+"name": "Nuan Cafe",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lphpalpitatecoffee",
+"name": "Palpitate Coffee",
+"color": "#e6beff",
+"local": true,
+"count": 3
+},
+{
+"id": "lphpanchocafe",
+"name": "Pancho Cafe",
+"color": "#9a6324",
+"local": true,
+"count": 3
+},
+{
+"id": "lphpapakape",
+"name": "Papa Kape",
+"color": "#e6194b",
+"local": true,
+"count": 3,
+"logo": "/logos/lphpapakape.png"
+},
+{
+"id": "lphparamountcoffee",
+"name": "Paramount Coffee",
+"color": "#911eb4",
+"local": true,
+"count": 3
+},
+{
+"id": "lphplazabrew",
+"name": "Plaza Brew",
+"color": "#4363d8",
+"local": true,
+"count": 3
+},
+{
+"id": "lphredbucks",
+"name": "Redbuck's",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lphskygocafeandresto",
+"name": "Sky Go Cafe & Resto",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "lphspottedpigcafe",
+"name": "Spotted Pig Cafe",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+},
+{
+"id": "lphstmarccafe",
+"name": "St. Marc Café",
+"color": "#2f4f4f",
+"local": true,
+"count": 3
+},
+{
+"id": "lphstreetsidecoffee",
+"name": "Streetside Coffee",
+"color": "#808000",
+"local": true,
+"count": 3
+},
+{
+"id": "lphstudiocoffee",
+"name": "Studio Coffee",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lphthebeanery",
+"name": "The Beanery",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lphvanillabeancafe",
+"name": "Vanilla Bean Cafe",
+"color": "#a9a9a9",
+"local": true,
+"count": 3
+},
+{
+"id": "lphworkplacecafe",
+"name": "Workplace Cafe",
+"color": "#808000",
+"local": true,
+"count": 3
+},
+{
+"id": "lphxtremelyxpressocafe",
+"name": "Xtremely Xpresso Cafe",
+"color": "#f032e6",
+"local": true,
+"count": 3
+},
+{
+"id": "lphyardstickcoffee",
+"name": "Yardstick Coffee",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/lphyardstickcoffee.png"
+}
+]

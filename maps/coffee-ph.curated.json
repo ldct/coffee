@@ -1,0 +1,38 @@
+[
+ {
+  "id": "dunkin",
+  "name": "Dunkin'",
+  "color": "#e11383",
+  "re": "\\bdunkin"
+ },
+ {
+  "id": "butfirstcoffee",
+  "name": "But First, Coffee",
+  "color": "#111111",
+  "re": "^but first,? coffee|\\bbfc\\b"
+ },
+ {
+  "id": "donmacchiatos",
+  "name": "Don Macchiatos",
+  "color": "#c8a165",
+  "re": "^don mac+h?iato"
+ },
+ {
+  "id": "dearjoe",
+  "name": "Dear Joe",
+  "color": "#d4145a",
+  "re": "^dear joe"
+ },
+ {
+  "id": "unclebrew",
+  "name": "Uncle Brew",
+  "color": "#5d4037",
+  "re": "^uncle brew"
+ },
+ {
+  "id": "lphucc",
+  "name": "UCC Café",
+  "color": "#8d1b1b",
+  "re": "^ucc\\b"
+ }
+]

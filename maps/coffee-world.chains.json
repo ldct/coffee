@@ -35,13 +35,6 @@
 "count": 430
 },
 {
-"id": "zuscoffee",
-"name": "ZUS Coffee",
-"wikidata": "Q110811473",
-"color": "#1a237e",
-"count": 339
-},
-{
 "id": "cofix",
 "name": "Cofix",
 "wikidata": "Q16132717",
@@ -75,13 +68,6 @@
 "wikidata": "Q115684369",
 "color": "#ef6c00",
 "count": 280
-},
-{
-"id": "highlandscoffee",
-"name": "Highlands Coffee",
-"wikidata": "Q5759361",
-"color": "#b71c1c",
-"count": 273
 },
 {
 "id": "coffeeisland",
@@ -175,13 +161,6 @@
 "count": 132
 },
 {
-"id": "kenangancoffee",
-"name": "Kenangan Coffee",
-"wikidata": "Q97221992",
-"color": "#7d5ba6",
-"count": 130
-},
-{
 "id": "q110085956",
 "name": "Хлебник",
 "wikidata": "Q110085956",
@@ -193,7 +172,7 @@
 "name": "IKEA",
 "wikidata": "Q54078",
 "color": "#6b8e23",
-"count": 123
+"count": 120
 },
 {
 "id": "aromakava",
@@ -201,13 +180,6 @@
 "wikidata": "Q102175745",
 "color": "#6a1b9a",
 "count": 118
-},
-{
-"id": "jcodonuts",
-"name": "J.Co Donuts'",
-"wikidata": "Q4260444",
-"color": "#7d5ba6",
-"count": 114
 },
 {
 "id": "mannercoffee",
@@ -238,17 +210,17 @@
 "count": 97
 },
 {
-"id": "oldtownwhitecoffee",
-"name": "OldTown White Coffee",
-"wikidata": "Q7085308",
-"color": "#f58231",
-"count": 97
-},
-{
 "id": "wildbeancafe",
 "name": "Wild Bean Cafe",
 "wikidata": "Q61804826",
 "color": "#42d4f4",
+"count": 96
+},
+{
+"id": "oldtownwhitecoffee",
+"name": "OldTown White Coffee",
+"wikidata": "Q7085308",
+"color": "#f58231",
 "count": 96
 },
 {
@@ -308,13 +280,6 @@
 "count": 81
 },
 {
-"id": "boscoffee",
-"name": "Bo's Coffee",
-"wikidata": "Q30591352",
-"color": "#3cb44b",
-"count": 80
-},
-{
 "id": "bootleggercoffeecompany",
 "name": "Bootlegger Coffee Company",
 "wikidata": "Q116646503",
@@ -355,13 +320,6 @@
 "wikidata": "Q62122839",
 "color": "#000075",
 "count": 75
-},
-{
-"id": "tomorocoffee",
-"name": "TOMORO Coffee",
-"wikidata": "Q126326801",
-"color": "#469990",
-"count": 72
 },
 {
 "id": "santagloria",
@@ -546,13 +504,6 @@
 "count": 45
 },
 {
-"id": "figaro",
-"name": "Figaro",
-"wikidata": "Q17069806",
-"color": "#911eb4",
-"count": 42
-},
-{
 "id": "cafecafe",
 "name": "Cafe Cafe",
 "wikidata": "Q5017233",
@@ -592,13 +543,6 @@
 "name": "4all",
 "wikidata": "Q130279387",
 "color": "#e6194b",
-"count": 38
-},
-{
-"id": "coffeeproject",
-"name": "Coffee Project",
-"wikidata": "Q142194734",
-"color": "#9a6324",
 "count": 38
 },
 {
@@ -742,13 +686,6 @@
 "count": 29
 },
 {
-"id": "paul",
-"name": "Paul",
-"wikidata": "Q3370417",
-"color": "#808000",
-"count": 28
-},
-{
 "id": "q117003960",
 "name": "Кулиничі",
 "wikidata": "Q117003960",
@@ -789,6 +726,13 @@
 "wikidata": "Q131742432",
 "color": "#3cb44b",
 "count": 27
+},
+{
+"id": "paul",
+"name": "Paul",
+"wikidata": "Q3370417",
+"color": "#808000",
+"count": 26
 },
 {
 "id": "arabicaw",
@@ -1162,13 +1106,6 @@
 "count": 11
 },
 {
-"id": "chatramue",
-"name": "ChaTraMue",
-"wikidata": "Q119154445",
-"color": "#911eb4",
-"count": 11
-},
-{
 "id": "apadariaportuguesa",
 "name": "A Padaria Portuguesa",
 "wikidata": "Q113951278",
@@ -1330,10 +1267,10 @@
 "count": 8
 },
 {
-"id": "pickupcoffee",
-"name": "Pickup Coffee",
-"wikidata": "Q126489285",
-"color": "#f032e6",
+"id": "chatramue",
+"name": "ChaTraMue",
+"wikidata": "Q119154445",
+"color": "#911eb4",
 "count": 8
 },
 {
@@ -1684,13 +1621,6 @@
 "name": "Теремок",
 "wikidata": "Q4455593",
 "color": "#b8336a",
-"count": 4
-},
-{
-"id": "foamcoffee",
-"name": "Foam Coffee",
-"wikidata": "Q141592639",
-"color": "#f032e6",
 "count": 4
 },
 {
