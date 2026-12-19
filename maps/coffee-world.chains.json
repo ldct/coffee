@@ -7,20 +7,6 @@
 "count": 1027
 },
 {
-"id": "tchibo",
-"name": "Tchibo",
-"wikidata": "Q564213",
-"color": "#1c3f94",
-"count": 679
-},
-{
-"id": "espressohouse",
-"name": "Espresso House",
-"wikidata": "Q10489162",
-"color": "#b2182b",
-"count": 445
-},
-{
 "id": "cafecoffeeday",
 "name": "Cafe Coffee Day",
 "wikidata": "Q5017235",
@@ -77,13 +63,6 @@
 "count": 271
 },
 {
-"id": "coffeefellows",
-"name": "Coffee Fellows",
-"wikidata": "Q23461429",
-"color": "#7d5ba6",
-"count": 246
-},
-{
 "id": "bagginscoffee",
 "name": "Baggins Coffee",
 "wikidata": "Q100272631",
@@ -137,7 +116,7 @@
 "name": "Mikel",
 "wikidata": "Q16952021",
 "color": "#469990",
-"count": 140
+"count": 139
 },
 {
 "id": "85",
@@ -150,13 +129,6 @@
 "id": "kahvedunyas",
 "name": "Kahve Dünyası",
 "wikidata": "Q28008050",
-"color": "#d7263d",
-"count": 132
-},
-{
-"id": "derbeck",
-"name": "Der Beck",
-"wikidata": "Q1192443",
 "color": "#d7263d",
 "count": 132
 },
@@ -175,32 +147,11 @@
 "count": 118
 },
 {
-"id": "ikea",
-"name": "IKEA",
-"wikidata": "Q54078",
-"color": "#6b8e23",
-"count": 115
-},
-{
 "id": "mannercoffee",
 "name": "Manner Coffee",
 "wikidata": "Q111338344",
 "color": "#800000",
 "count": 113
-},
-{
-"id": "cafeextrablatt",
-"name": "Cafe Extrablatt",
-"wikidata": "Q1025505",
-"color": "#800000",
-"count": 111
-},
-{
-"id": "espressolab",
-"name": "Espressolab",
-"wikidata": "Q97599059",
-"color": "#37474f",
-"count": 108
 },
 {
 "id": "365",
@@ -364,10 +315,10 @@
 "count": 62
 },
 {
-"id": "junge",
-"name": "Junge",
-"wikidata": "Q1561751",
-"color": "#3cb44b",
+"id": "ikea",
+"name": "IKEA",
+"wikidata": "Q54078",
+"color": "#6b8e23",
 "count": 60
 },
 {
@@ -560,13 +511,6 @@
 "count": 35
 },
 {
-"id": "schwerdtner",
-"name": "Schwerdtner",
-"wikidata": "Q111431951",
-"color": "#3cb44b",
-"count": 35
-},
-{
 "id": "viva",
 "name": "Viva",
 "wikidata": "Q120134542",
@@ -581,25 +525,11 @@
 "count": 34
 },
 {
-"id": "backergortz",
-"name": "Bäcker Görtz",
-"wikidata": "Q97572517",
-"color": "#e6194b",
-"count": 34
-},
-{
 "id": "annemax",
 "name": "Anne&Max",
 "wikidata": "Q123420280",
 "color": "#3f88c5",
 "count": 34
-},
-{
-"id": "lap",
-"name": "Lap",
-"wikidata": "Q136005591",
-"color": "#3f88c5",
-"count": 33
 },
 {
 "id": "zdraste",
@@ -728,20 +658,6 @@
 "count": 26
 },
 {
-"id": "einsteinkaffee",
-"name": "Einstein Kaffee",
-"wikidata": "Q107987401",
-"color": "#e6194b",
-"count": 26
-},
-{
-"id": "wonderwaffel",
-"name": "WonderWaffel",
-"wikidata": "Q105051786",
-"color": "#4363d8",
-"count": 26
-},
-{
 "id": "aida",
 "name": "Aida",
 "wikidata": "Q794636",
@@ -756,13 +672,6 @@
 "count": 25
 },
 {
-"id": "haferkater",
-"name": "Haferkater",
-"wikidata": "Q117306689",
-"color": "#1b998b",
-"count": 25
-},
-{
 "id": "baristacafe",
 "name": "Barista Cafe",
 "wikidata": "Q136549678",
@@ -774,13 +683,6 @@
 "name": "Mais1 Café",
 "wikidata": "Q120041488",
 "color": "#42d4f4",
-"count": 24
-},
-{
-"id": "tucanocoffee",
-"name": "Tucano Coffee",
-"wikidata": "Q141299641",
-"color": "#ff8f00",
 "count": 24
 },
 {
@@ -812,17 +714,17 @@
 "count": 23
 },
 {
-"id": "backereigrimminger",
-"name": "Bäckerei Grimminger",
-"wikidata": "Q106823533",
-"color": "#800000",
-"count": 23
-},
-{
 "id": "deltacafes",
 "name": "Delta Cafés",
 "wikidata": "Q1184861",
 "color": "#e6194b",
+"count": 22
+},
+{
+"id": "tucanocoffee",
+"name": "Tucano Coffee",
+"wikidata": "Q141299641",
+"color": "#ff8f00",
 "count": 22
 },
 {
@@ -882,13 +784,6 @@
 "count": 20
 },
 {
-"id": "campussuite",
-"name": "Campus Suite",
-"wikidata": "Q111205702",
-"color": "#000075",
-"count": 20
-},
-{
 "id": "delikana",
 "name": "Delikana",
 "wikidata": "Q130334843",
@@ -900,13 +795,6 @@
 "name": "Arcaffe",
 "wikidata": "Q2897147",
 "color": "#c56a3a",
-"count": 18
-},
-{
-"id": "cafebarcelona",
-"name": "Cafe & Bar Celona",
-"wikidata": "Q1025499",
-"color": "#4363d8",
 "count": 18
 },
 {
@@ -1008,20 +896,6 @@
 "count": 15
 },
 {
-"id": "mulleregerer",
-"name": "Müller & Egerer",
-"wikidata": "Q64140618",
-"color": "#4363d8",
-"count": 15
-},
-{
-"id": "goekenbacken",
-"name": "Goeken backen",
-"wikidata": "Q106823580",
-"color": "#b8336a",
-"count": 15
-},
-{
 "id": "cukierniasowa",
 "name": "Cukiernia Sowa",
 "wikidata": "Q113232449",
@@ -1041,20 +915,6 @@
 "wikidata": "Q124651563",
 "color": "#6b8e23",
 "count": 14
-},
-{
-"id": "thebarn",
-"name": "The Barn",
-"wikidata": "Q110545264",
-"color": "#911eb4",
-"count": 13
-},
-{
-"id": "brothaus",
-"name": "BrotHaus",
-"wikidata": "Q26951425",
-"color": "#c56a3a",
-"count": 13
 },
 {
 "id": "martinauer",
@@ -1085,13 +945,6 @@
 "count": 12
 },
 {
-"id": "pappert",
-"name": "Pappert",
-"wikidata": "Q28549952",
-"color": "#c56a3a",
-"count": 12
-},
-{
 "id": "goracopolecam",
 "name": "Gorąco Polecam",
 "wikidata": "Q113228125",
@@ -1106,31 +959,10 @@
 "count": 10
 },
 {
-"id": "ihle",
-"name": "Ihle",
-"wikidata": "Q1626371",
-"color": "#800000",
-"count": 10
-},
-{
-"id": "backereihapp",
-"name": "Bäckerei Happ",
-"wikidata": "Q60303275",
-"color": "#3f88c5",
-"count": 10
-},
-{
 "id": "chocolatecompany",
 "name": "Chocolate Company",
 "wikidata": "Q108926938",
 "color": "#000075",
-"count": 10
-},
-{
-"id": "steinecke",
-"name": "Steinecke",
-"wikidata": "Q57516278",
-"color": "#800000",
 "count": 10
 },
 {
@@ -1152,27 +984,6 @@
 "name": "KFC",
 "wikidata": "Q524757",
 "color": "#800000",
-"count": 9
-},
-{
-"id": "barbarossabackerei",
-"name": "Barbarossa Bäckerei",
-"wikidata": "Q807766",
-"color": "#c56a3a",
-"count": 9
-},
-{
-"id": "dielohners",
-"name": "Die Lohner's",
-"wikidata": "Q105688772",
-"color": "#3f88c5",
-"count": 9
-},
-{
-"id": "kleinsbackstube",
-"name": "Klein's Backstube",
-"wikidata": "Q15859675",
-"color": "#911eb4",
 "count": 9
 },
 {
@@ -1201,34 +1012,6 @@
 "name": "Shakespeare Coffee & Bistro",
 "wikidata": "Q119561507",
 "color": "#9a6324",
-"count": 8
-},
-{
-"id": "sipl",
-"name": "Sipl",
-"wikidata": "Q122771409",
-"color": "#4363d8",
-"count": 8
-},
-{
-"id": "gilgens",
-"name": "Gilgen's",
-"wikidata": "Q1524314",
-"color": "#1b998b",
-"count": 8
-},
-{
-"id": "stinges",
-"name": "Stinges",
-"wikidata": "Q60478280",
-"color": "#808000",
-"count": 8
-},
-{
-"id": "dreiig",
-"name": "Dreißig",
-"wikidata": "Q1018923",
-"color": "#3cb44b",
 "count": 8
 },
 {
@@ -1337,69 +1120,6 @@
 "count": 6
 },
 {
-"id": "backwerk",
-"name": "BackWerk",
-"wikidata": "Q798298",
-"color": "#808000",
-"count": 6
-},
-{
-"id": "backerhausveit",
-"name": "Bäckerhaus Veit",
-"wikidata": "Q140459859",
-"color": "#c56a3a",
-"count": 6
-},
-{
-"id": "steiskal",
-"name": "Steiskal",
-"wikidata": "Q111686819",
-"color": "#808000",
-"count": 6
-},
-{
-"id": "vonallworden",
-"name": "von Allwörden",
-"wikidata": "Q60411349",
-"color": "#f032e6",
-"count": 6
-},
-{
-"id": "brammibalsdonuts",
-"name": "Brammibal’s Donuts",
-"wikidata": "Q109229060",
-"color": "#7d5ba6",
-"count": 6
-},
-{
-"id": "hosselmann",
-"name": "Hosselmann",
-"wikidata": "Q107203160",
-"color": "#3f88c5",
-"count": 6
-},
-{
-"id": "dobbe",
-"name": "Döbbe",
-"wikidata": "Q107406829",
-"color": "#d7263d",
-"count": 6
-},
-{
-"id": "kamps",
-"name": "Kamps",
-"wikidata": "Q1723381",
-"color": "#4363d8",
-"count": 6
-},
-{
-"id": "backereischneider",
-"name": "Bäckerei Schneider",
-"wikidata": "Q107985229",
-"color": "#2f4f4f",
-"count": 6
-},
-{
 "id": "blikle",
 "name": "Blikle",
 "wikidata": "Q9174325",
@@ -1442,13 +1162,6 @@
 "count": 6
 },
 {
-"id": "leonidas",
-"name": "Leonidas",
-"wikidata": "Q80335",
-"color": "#f032e6",
-"count": 5
-},
-{
 "id": "pellini",
 "name": "Pellini",
 "wikidata": "Q119560268",
@@ -1477,55 +1190,6 @@
 "count": 5
 },
 {
-"id": "kaisersgutebackstube",
-"name": "Kaisers Gute Backstube",
-"wikidata": "Q15116031",
-"color": "#000075",
-"count": 5
-},
-{
-"id": "emilreimann",
-"name": "Emil Reimann",
-"wikidata": "Q15110332",
-"color": "#9a6324",
-"count": 5
-},
-{
-"id": "schafers",
-"name": "Schäfer's",
-"wikidata": "Q1464562",
-"color": "#b8336a",
-"count": 5
-},
-{
-"id": "wienerfeinbackerheberer",
-"name": "Wiener Feinbäcker Heberer",
-"wikidata": "Q15854357",
-"color": "#3cb44b",
-"count": 5
-},
-{
-"id": "schaferdeinbacker",
-"name": "Schäfer Dein Bäcker",
-"wikidata": "Q127417068",
-"color": "#d7263d",
-"count": 5
-},
-{
-"id": "busch",
-"name": "Büsch",
-"wikidata": "Q106823554",
-"color": "#469990",
-"count": 5
-},
-{
-"id": "schwalmerbrotladen",
-"name": "Schwälmer Brotladen",
-"wikidata": "Q133461373",
-"color": "#c56a3a",
-"count": 5
-},
-{
 "id": "globus",
 "name": "Globus",
 "wikidata": "Q457503",
@@ -1533,11 +1197,11 @@
 "count": 5
 },
 {
-"id": "bachmeier",
-"name": "Bachmeier",
-"wikidata": "Q106823498",
-"color": "#000075",
-"count": 5
+"id": "leonidas",
+"name": "Leonidas",
+"wikidata": "Q80335",
+"color": "#f032e6",
+"count": 4
 },
 {
 "id": "bluetokaicoffeeroastersw",
@@ -1547,38 +1211,10 @@
 "count": 4
 },
 {
-"id": "servicestoredb",
-"name": "ServiceStore DB",
-"wikidata": "Q84482517",
-"color": "#469990",
-"count": 4
-},
-{
-"id": "datbackhus",
-"name": "Dat Backhus",
-"wikidata": "Q62093175",
-"color": "#4363d8",
-"count": 4
-},
-{
-"id": "backereigoing",
-"name": "Bäckerei Göing",
-"wikidata": "Q141322738",
-"color": "#7d5ba6",
-"count": 4
-},
-{
 "id": "briochedoree",
 "name": "Brioche Dorée",
 "wikidata": "Q2925606",
 "color": "#d7263d",
-"count": 4
-},
-{
-"id": "rischart",
-"name": "Rischart",
-"wikidata": "Q2154631",
-"color": "#42d4f4",
 "count": 4
 },
 {
@@ -1652,48 +1288,6 @@
 "count": 3
 },
 {
-"id": "keim",
-"name": "Keim",
-"wikidata": "Q134360343",
-"color": "#3cb44b",
-"count": 3
-},
-{
-"id": "backhaushackner",
-"name": "Backhaus Hackner",
-"wikidata": "Q122761485",
-"color": "#f032e6",
-"count": 3
-},
-{
-"id": "dblounge",
-"name": "DB Lounge",
-"wikidata": "Q1152059",
-"color": "#9a6324",
-"count": 3
-},
-{
-"id": "hinnerbacker",
-"name": "Hinnerbäcker",
-"wikidata": "Q107985183",
-"color": "#800000",
-"count": 3
-},
-{
-"id": "backhausnahrstedt",
-"name": "Backhaus Nahrstedt",
-"wikidata": "Q798438",
-"color": "#3f88c5",
-"count": 3
-},
-{
-"id": "derbackereifler",
-"name": "Der Bäcker Eifler",
-"wikidata": "Q130551734",
-"color": "#800000",
-"count": 3
-},
-{
 "id": "odinfoodcafe",
 "name": "Odin Foodcafé",
 "wikidata": "Q133457369",
@@ -1712,13 +1306,6 @@
 "name": "Biltema",
 "wikidata": "Q3355552",
 "color": "#9a6324",
-"count": 3
-},
-{
-"id": "backhaushennig",
-"name": "Backhaus Hennig",
-"wikidata": "Q112186151",
-"color": "#1b998b",
 "count": 3
 },
 {

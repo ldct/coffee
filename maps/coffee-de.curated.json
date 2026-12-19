@@ -1,0 +1,6 @@
+[
+ {"id": "coffreez", "name": "Coffreez", "re": "^coffreez", "color": "#00a0b0"},
+ {"id": "woyton", "name": "Woyton", "re": "^woyton", "color": "#c2185b"},
+ {"id": "primocafebar", "name": "Primo Cafébar", "re": "^primo( caf[eé] ?bar| espresso)?$", "color": "#6d4c41"},
+ {"id": "espressoperfetto", "name": "Espresso Perfetto", "re": "^espresso perfetto", "color": "#5d1049"}
+]

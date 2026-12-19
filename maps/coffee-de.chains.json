@@ -1,0 +1,593 @@
+[
+{
+"id": "tchibo",
+"name": "Tchibo",
+"wikidata": "Q564213",
+"color": "#1c3f94",
+"count": 478,
+"logo": "/logos/tchibo.png"
+},
+{
+"id": "coffeefellows",
+"name": "Coffee Fellows",
+"wikidata": "Q23461429",
+"color": "#e87722",
+"count": 242,
+"logo": "/logos/coffeefellows.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 170,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "segafredo",
+"name": "Segafredo",
+"wikidata": "Q21282762",
+"color": "#c8102e",
+"count": 150,
+"logo": "/logos/segafredo.png"
+},
+{
+"id": "cafeextrablatt",
+"name": "Café Extrablatt",
+"wikidata": "Q1025505",
+"color": "#3e2723",
+"count": 109,
+"logo": "/logos/cafeextrablatt.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 93,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "espressohouse",
+"name": "Espresso House",
+"wikidata": "Q10489162",
+"color": "#b2182b",
+"count": 51,
+"logo": "/logos/espressohouse.png"
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 46,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "campussuite",
+"name": "Campus Suite",
+"wikidata": "Q111205702",
+"color": "#7cb342",
+"count": 33,
+"logo": "/logos/campussuite.png"
+},
+{
+"id": "lap",
+"name": "LAP Coffee",
+"wikidata": "Q136005591",
+"color": "#ff7043",
+"count": 33,
+"logo": "/logos/lap.png"
+},
+{
+"id": "einsteinkaffee",
+"name": "Einstein Kaffee",
+"wikidata": "Q107987401",
+"color": "#00897b",
+"count": 27,
+"logo": "/logos/einsteinkaffee.png"
+},
+{
+"id": "haferkater",
+"name": "Haferkater",
+"wikidata": "Q117306689",
+"color": "#f2a900",
+"count": 24
+},
+{
+"id": "espressoperfetto",
+"name": "Espresso Perfetto",
+"color": "#5d1049",
+"count": 23,
+"logo": "/logos/espressoperfetto.png"
+},
+{
+"id": "copenhagencoffeelab",
+"name": "Copenhagen Coffee Lab",
+"wikidata": "Q140147306",
+"color": "#4a6fa5",
+"count": 20,
+"logo": "/logos/copenhagencoffeelab.png"
+},
+{
+"id": "ldeexclusivecoffee",
+"name": "Exclusive Coffee",
+"color": "#2f4f4f",
+"local": true,
+"count": 17
+},
+{
+"id": "primocafebar",
+"name": "Primo Cafébar",
+"color": "#6d4c41",
+"count": 13,
+"logo": "/logos/primocafebar.png"
+},
+{
+"id": "thebarn",
+"name": "The Barn",
+"wikidata": "Q110545264",
+"color": "#8d6e63",
+"count": 12,
+"logo": "/logos/thebarn.png"
+},
+{
+"id": "coffreez",
+"name": "Coffreez",
+"color": "#00a0b0",
+"count": 11
+},
+{
+"id": "ldecoffeecircle",
+"name": "Coffee Circle",
+"color": "#6b8e23",
+"local": true,
+"count": 10,
+"logo": "/logos/ldecoffeecircle.png"
+},
+{
+"id": "ldecafeernst",
+"name": "Café Ernst",
+"color": "#6b8e23",
+"local": true,
+"count": 9,
+"logo": "/logos/ldecafeernst.png"
+},
+{
+"id": "ldecafenova",
+"name": "Café Nova",
+"color": "#c56a3a",
+"local": true,
+"count": 9,
+"logo": "/logos/ldecafenova.png"
+},
+{
+"id": "cotticoffee",
+"name": "Cotti Coffee",
+"wikidata": "Q123370986",
+"color": "#0033a0",
+"count": 9,
+"logo": "/logos/cotticoffee.png"
+},
+{
+"id": "woyton",
+"name": "Woyton",
+"color": "#c2185b",
+"count": 8,
+"logo": "/logos/woyton.png"
+},
+{
+"id": "ldecafelebensart",
+"name": "Café Lebensart",
+"color": "#c56a3a",
+"local": true,
+"count": 6
+},
+{
+"id": "ldemrbleck",
+"name": "Mr. Bleck",
+"color": "#000075",
+"local": true,
+"count": 6,
+"logo": "/logos/ldemrbleck.png"
+},
+{
+"id": "ldebasecoffee",
+"name": "Basecoffee",
+"color": "#c56a3a",
+"local": true,
+"count": 5,
+"logo": "/logos/ldebasecoffee.png"
+},
+{
+"id": "ldebeerencafe",
+"name": "Beerencafé",
+"color": "#aaffc3",
+"local": true,
+"count": 5
+},
+{
+"id": "ldeberlinerkaffeerosterei",
+"name": "Berliner Kaffeerösterei",
+"color": "#469990",
+"local": true,
+"count": 5
+},
+{
+"id": "ldecafeheinemann",
+"name": "Café Heinemann",
+"color": "#aaffc3",
+"local": true,
+"count": 5,
+"logo": "/logos/ldecafeheinemann.png"
+},
+{
+"id": "ldecoffeelab",
+"name": "Coffee Lab",
+"color": "#e6194b",
+"local": true,
+"count": 5
+},
+{
+"id": "ldefiveelephant",
+"name": "Five Elephant",
+"color": "#dcbeff",
+"local": true,
+"count": 5,
+"logo": "/logos/ldefiveelephant.png"
+},
+{
+"id": "ldethevisit",
+"name": "The Visit",
+"color": "#808000",
+"local": true,
+"count": 5
+},
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#6d1f37",
+"count": 5,
+"logo": "/logos/costa.png"
+},
+{
+"id": "espressolab",
+"name": "Espressolab",
+"wikidata": "Q97599059",
+"color": "#37474f",
+"count": 5,
+"logo": "/logos/espressolab.png"
+},
+{
+"id": "ldebirdieandco",
+"name": "Birdie & Co.",
+"color": "#000075",
+"local": true,
+"count": 4
+},
+{
+"id": "ldecafefiedler",
+"name": "Café Fiedler",
+"color": "#bfef45",
+"local": true,
+"count": 4,
+"logo": "/logos/ldecafefiedler.png"
+},
+{
+"id": "ldecafemiddelberg",
+"name": "Café Middelberg",
+"color": "#469990",
+"local": true,
+"count": 4,
+"logo": "/logos/ldecafemiddelberg.png"
+},
+{
+"id": "ldecafepatisserieelysee",
+"name": "Café Pâtisserie Elysée",
+"color": "#6b8e23",
+"local": true,
+"count": 4,
+"logo": "/logos/ldecafepatisserieelysee.png"
+},
+{
+"id": "ldecafesitokaffeerosterei",
+"name": "Cafésito Kaffeerösterei",
+"color": "#f58231",
+"local": true,
+"count": 4,
+"logo": "/logos/ldecafesitokaffeerosterei.png"
+},
+{
+"id": "ldefilicafe",
+"name": "Fili Café",
+"color": "#e6194b",
+"local": true,
+"count": 4,
+"logo": "/logos/ldefilicafe.png"
+},
+{
+"id": "ldeflyingroasters",
+"name": "Flying Roasters",
+"color": "#469990",
+"local": true,
+"count": 4,
+"logo": "/logos/ldeflyingroasters.png"
+},
+{
+"id": "ldegoodwayscoffee",
+"name": "Goodways Coffee",
+"color": "#000075",
+"local": true,
+"count": 4
+},
+{
+"id": "ldeheilandt",
+"name": "Heilandt",
+"color": "#000075",
+"local": true,
+"count": 4,
+"logo": "/logos/ldeheilandt.png"
+},
+{
+"id": "ldejunkerscafe",
+"name": "Junkers Café",
+"color": "#bfef45",
+"local": true,
+"count": 4,
+"logo": "/logos/ldejunkerscafe.png"
+},
+{
+"id": "ldekaffeesack",
+"name": "Kaffeesack",
+"color": "#808000",
+"local": true,
+"count": 4
+},
+{
+"id": "ldemaxim",
+"name": "Maxim",
+"color": "#ffd8b1",
+"local": true,
+"count": 4,
+"logo": "/logos/ldemaxim.png"
+},
+{
+"id": "ldeneuesschwarzkaffeebar",
+"name": "Neues Schwarz Kaffeebar",
+"color": "#2f4f4f",
+"local": true,
+"count": 4
+},
+{
+"id": "ldeperfetto",
+"name": "Perfetto",
+"color": "#000075",
+"local": true,
+"count": 4,
+"logo": "/logos/ldeperfetto.png"
+},
+{
+"id": "lderosttrommel",
+"name": "Rösttrommel",
+"color": "#3cb44b",
+"local": true,
+"count": 4,
+"logo": "/logos/lderosttrommel.png"
+},
+{
+"id": "lde5sensescoffee",
+"name": "5 Senses Coffee",
+"color": "#fabed4",
+"local": true,
+"count": 3
+},
+{
+"id": "ldearan",
+"name": "Aran",
+"color": "#3cb44b",
+"local": true,
+"count": 3,
+"logo": "/logos/ldearan.png"
+},
+{
+"id": "ldebuenavidacoffeeclub",
+"name": "Buena Vida Coffee Club",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/ldebuenavidacoffeeclub.png"
+},
+{
+"id": "ldecafeblum",
+"name": "Café Blum",
+"color": "#9a6324",
+"local": true,
+"count": 3,
+"logo": "/logos/ldecafeblum.png"
+},
+{
+"id": "ldecafelebenskunst",
+"name": "Cafe Lebenskunst",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/ldecafelebenskunst.png"
+},
+{
+"id": "ldecafeliesenkotter",
+"name": "Café Liesenkötter",
+"color": "#a9a9a9",
+"local": true,
+"count": 3,
+"logo": "/logos/ldecafeliesenkotter.png"
+},
+{
+"id": "ldecafevetter",
+"name": "Café Vetter",
+"color": "#4363d8",
+"local": true,
+"count": 3
+},
+{
+"id": "ldedierostmeister",
+"name": "Die Röstmeister",
+"color": "#469990",
+"local": true,
+"count": 3
+},
+{
+"id": "ldeelrojito",
+"name": "el rojito",
+"color": "#4363d8",
+"local": true,
+"count": 3,
+"logo": "/logos/ldeelrojito.png"
+},
+{
+"id": "ldeettli",
+"name": "Ettli",
+"color": "#000075",
+"local": true,
+"count": 3,
+"logo": "/logos/ldeettli.png"
+},
+{
+"id": "ldegalestro",
+"name": "Galestro",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/ldegalestro.png"
+},
+{
+"id": "ldehoppenworthandploch",
+"name": "Hoppenworth & Ploch",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "ldeimpalacoffee",
+"name": "Impala Coffee",
+"color": "#469990",
+"local": true,
+"count": 3,
+"logo": "/logos/ldeimpalacoffee.png"
+},
+{
+"id": "ldekaffeeloft",
+"name": "KaffeeLoft",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "ldekava",
+"name": "KAVA",
+"color": "#e6beff",
+"local": true,
+"count": 3,
+"logo": "/logos/ldekava.png"
+},
+{
+"id": "ldekiezkaffeekraft",
+"name": "Kiez Kaffee Kraft",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "ldemaldanercoffeeroasters",
+"name": "Maldaner Coffee Roasters",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/ldemaldanercoffeeroasters.png"
+},
+{
+"id": "ldemarkischedel",
+"name": "Märkisch Edel",
+"color": "#000075",
+"local": true,
+"count": 3
+},
+{
+"id": "ldemoccasincoffee",
+"name": "MoccaSin Coffee",
+"color": "#808000",
+"local": true,
+"count": 3
+},
+{
+"id": "ldenorthandescoffee",
+"name": "North Andes Coffee",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/ldenorthandescoffee.png"
+},
+{
+"id": "ldepiemecafe",
+"name": "Pie Me Café",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/ldepiemecafe.png"
+},
+{
+"id": "ldeplex",
+"name": "plex",
+"color": "#bfef45",
+"local": true,
+"count": 3,
+"logo": "/logos/ldeplex.png"
+},
+{
+"id": "ldercafe",
+"name": "R-Café",
+"color": "#ffd8b1",
+"local": true,
+"count": 3
+},
+{
+"id": "lderoestbar",
+"name": "Roestbar",
+"color": "#911eb4",
+"local": true,
+"count": 3,
+"logo": "/logos/lderoestbar.png"
+},
+{
+"id": "lderoststattecafe",
+"name": "Röststätte Café",
+"color": "#dcbeff",
+"local": true,
+"count": 3,
+"logo": "/logos/lderoststattecafe.png"
+},
+{
+"id": "ldesundays",
+"name": "Sundays",
+"color": "#4363d8",
+"local": true,
+"count": 3,
+"logo": "/logos/ldesundays.png"
+},
+{
+"id": "ldezazza",
+"name": "Zazza",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/ldezazza.png"
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#f032e6",
+"count": 3,
+"logo": "/logos/arabica.png"
+}
+]

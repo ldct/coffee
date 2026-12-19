@@ -173,6 +173,51 @@ WHERE ((amenity = 'cafe' AND (coffee OR (NOT list_has_any(cz, ['bubble_tea','tea
   AND NOT regexp_matches(txt, ?)
 """
 
+# Germany: amenity=cafe is mostly real cafés: coffee shops and the traditional Café-Konditorei (coffee and cake: kept, that is the
+# German café), but also bakery cafés, Eiscafés (ice-cream parlours), shisha lounges, internet cafés, canteens (Cafeteria) and
+# café-restaurants. Left out: ice cream (cuisine ice_cream without coffee_shop/cake, or an Eiscafé / Gelateria name, or one of the
+# stock Eiscafé names: Venezia, Cortina, Dolomiti…); bakeries, i.e. amenity=cafe + shop=bakery unless the name says Café /
+# Konditorei / coffee and not Bäckerei, Backstube etc., and every branch of a bakery chain, found from the data: a brand or brand
+# id of which at least 30% of all its POIs in Germany are shop=bakery (Der Beck, Junge, Kamps, BackWerk, Steinecke…); cafés whose
+# cuisine is only food (pizza, kebab, burger, Asian…); the rest via exclude_re. Fast food and restaurants count only if the name says
+# coffee/Kaffee/espresso or they are a coffee chain (Dunkin', Starbucks…): restaurants tagged cuisine=coffee_shop are mostly
+# café-restaurants. Tchibo (shop=coffee: coffee roaster's shops, most with a coffee bar) counts, as shop=coffee does everywhere.
+DE_COFFEE = "coffee|kaff?ee|espresso|barista|r[oö]st(erei|werk|haus|bar)|starbucks|dunkin|tchibo|segafredo|mccaf[eé]|coffee fellows|" \
+            "einstein kaffee|balzac|woyton|espresso house|black sheep|joe (&|and) the juice|cotti|tim hortons"
+DE_ICE = "eis ?-?caf|eiscaf|eisdiele|eissalon|eisbar\\b|eiscreme|eismanufaktur|eisladen|eisgarten|eiszeit|eiswerk|eispavillon|\\beis\\b|" \
+         "gelat|ice ?cream|frozen|softeis|m[oö]venpick"
+DE_EISCAFE = "(caf[eé] |cafe |caff[eè] |bar )?(venezia|venedig|cortina|dolomiti|dolomiten|san remo|sanremo|san marco|rialto|capri|adria|rimini|" \
+             "milano|italia|firenze|portofino|sorrento|amalfi|riviera|riva|lido|garda|bellini|cristallo|piccolo|primavera|roma|toscana|" \
+             "venezia [a-z]+|la piazza|dolomiti [a-z]+|bella italia|da [a-z]+)"
+DE_BAKERY = "b[aä]cker|backstube|backhaus|backshop|backwaren|backmanufaktur|backerei|backst[uü]bchen|\\bbrot|brotladen|br[oö]tchen|bakery|boulangerie"
+DE_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois),
+bk AS (SELECT lower(brand) b FROM pois WHERE brand IS NOT NULL GROUP BY 1
+       HAVING count(*) FILTER (shop LIKE '%bakery%') >= greatest(2, 0.3 * count(*))),
+bq AS (SELECT "brand:wikidata" q FROM pois WHERE "brand:wikidata" IS NOT NULL GROUP BY 1
+       HAVING count(*) FILTER (shop LIKE '%bakery%') >= greatest(2, 0.3 * count(*))),
+s AS (SELECT *, regexp_matches(txt, '{DE_COFFEE}') coffee FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe'
+        AND NOT (list_has_any(cz, ['ice_cream','ice_creme','frozen_yogurt']) AND NOT list_has_any(cz, ['coffee_shop','cake','kuchen','breakfast']))
+        AND NOT regexp_matches(txt, '{DE_ICE}')
+        AND NOT regexp_matches(lower(coalesce(nm,'')), '^(eis ?)?{DE_EISCAFE}$')
+        AND NOT (list_has_any(cz, ['bubble_tea','tea','juice','shisha','waffle','waffles','donut','crepe','pancake','chocolate','dessert'])
+                 AND NOT list_has_any(cz, ['coffee_shop','coffee','cake','kuchen','breakfast']) AND NOT coffee)
+        AND NOT (list_has_any(cz, ['pizza','kebab','burger','asian','chinese','vietnamese','japanese','sushi','korean','thai','indian','noodle',
+                                   'turkish','arab','oriental','fish','seafood','grill','barbecue','chicken','fries','sausage','italian_pizza'])
+                 AND NOT list_has_any(cz, ['coffee_shop','cake','kuchen','breakfast','coffee']) AND NOT coffee)
+        AND NOT (coalesce(shop,'') LIKE '%bakery%'
+                 AND NOT (regexp_matches(txt, 'caf[eé]|konditor|coffee|kaff?ee') AND NOT regexp_matches(txt, '{DE_BAKERY}'))))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND coffee))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience','kiosk','supermarket','tobacco','ice_cream')
+  AND coalesce(lower(brand),'') NOT IN (SELECT b FROM bk) AND lower(coalesce(nm,'')) NOT IN (SELECT b FROM bk)
+  AND coalesce("brand:wikidata",'') NOT IN (SELECT q FROM bq)
+  AND NOT regexp_matches(txt, '{DE_BAKERY}')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -352,6 +397,18 @@ COUNTRIES = {
         nsi_include=("001", "ie", "150", "154"),
         curated="maps/coffee-ie.curated.json",
         select=UKIE_SELECT,
+    ),
+    "de": dict(
+        name="Germany",
+        a3="DEU", short="Germany", center=[10.4, 51.2], zoom=5.2, aggMaxZoom=6.5, regionNoun="Kreis",
+        boxes=["5.8,47.2,15.1,55.1"],
+        outline="regions",           # union of the Kreise (VG250 land parts: without coastal waters and Lake Constance)
+        # BKG VG250 Kreise (401: Landkreise, Kreise, kreisfreie Städte), labels "München, Bayern" / "Landkreis München, Bayern"
+        # (prep_de_boundary.py)
+        regions=dict(file="data/boundary/bkg-DE-KRS-VG250.geojson", label="{label}", simplify=0.0025),
+        nsi_include=("001", "de", "150", "155"),
+        curated="maps/coffee-de.curated.json",
+        select=DE_SELECT,
     ),
 }
 
