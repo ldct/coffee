@@ -1,5 +1,11 @@
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CFG = window.MAP;
+// Loading-state log: seconds since navigation start, so it lines up with the browser's network panel.
+const log = (...a) => console.log(`[load ${(performance.now() / 1000).toFixed(2)}s]`, ...a);
+log('app.js running');
+// fetch() that logs when the response has fully arrived, with its size
+const fetchLogged = (url, kind) => { log('fetch', url); return fetch(url).then(r => r[kind]()).then(v => {
+  log('got', url, v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB` : Array.isArray(v) ? `${v.length} items` : ''); return v; }); };
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
 const TOP_K = 8;
 const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, points.bin + names.json for the live tally + list
@@ -41,7 +47,7 @@ try {
   document.getElementById('map').innerHTML = '<p style="padding:6em 2em">This browser can’t draw the map (WebGL unavailable). The list still works.</p>';
   map = null;
 }
-const mapReady = map ? new Promise(r => map.on('load', r)) : Promise.reject();
+const mapReady = map ? new Promise(r => map.on('load', () => { log('map style loaded'); r(); })) : Promise.reject();
 
 // Round badge for a chain, drawn on a canvas: logo (or initials) inside a ring in the chain colour.
 async function makeBadge(c) {
@@ -91,7 +97,10 @@ async function makePill(c) {
 
 async function initMap() {
   const cup = new Image(64, 64); cup.src = CFG.icon; await cup.decode(); map.addImage('generic', cup);
-  await Promise.all(Object.values(chains).filter(c => c.logo).map(async c => map.addImage('chain-' + c.id, await makeBadge(c), {pixelRatio: 2})));
+  const withLogo = Object.values(chains).filter(c => c.logo);
+  log(`loading ${withLogo.length} logo badges`);
+  await Promise.all(withLogo.map(async c => map.addImage('chain-' + c.id, await makeBadge(c), {pixelRatio: 2})));
+  log('logo badges done');
   map.on('styleimagemissing', e => { const c = chains[e.id.replace(/^chain-/, '')]; if (c && !map.hasImage(e.id)) map.addImage(e.id, textBadge(c), {pixelRatio: 2}); });
   const SL = TILES ? {'source-layer': CFG.layer} : {};
   if (TILES) {
@@ -115,10 +124,11 @@ async function initMap() {
     map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
     map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
   }
+  log('shop layers added');
   let raf = 0;
   map.on('move', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); });
   update();
-  if (TILES) { await AGG.init(); AGG.ready = true; }
+  if (TILES) { await AGG.init(); AGG.ready = true; log('region view ready'); }
 }
 
 // ---------- filters + live share bar + list ----------
@@ -236,7 +246,7 @@ if (CCS) {   // jump buttons: one per country
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };
 
 async function loadPoints(cs) {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u16 chain*n] (chain 0 = independent, i = cs[i-1])
-  const [buf, names] = await Promise.all([fetch('points.bin').then(r => r.arrayBuffer()), fetch('names.json').then(r => r.json())]);
+  const [buf, names] = await Promise.all([fetchLogged('points.bin', 'arrayBuffer'), fetchLogged('names.json', 'json')]);
   const n = new DataView(buf).getUint32(0, true), lon = new Float32Array(buf, 4, n), lat = new Float32Array(buf, 4 + 4 * n, n);
   const ci = new Uint16Array(buf, 4 + 8 * n, n), T = {n: 'node', w: 'way', r: 'relation'};
   const features = new Array(n);
@@ -245,9 +255,10 @@ async function loadPoints(cs) {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u
   if (CCS) for (const c of CCS) for (let i = c.start; i < c.end; i++) features[i].cc = c.cc;
   return {features};
 }
-Promise.all([TILES ? null : fetch('data.geojson').then(r => r.json()), fetch('chains.json').then(r => r.json())]).then(async ([d, cs]) => {
+Promise.all([TILES ? null : fetchLogged('data.geojson', 'json'), fetchLogged('chains.json', 'json')]).then(async ([d, cs]) => {
   data = TILES ? await loadPoints(cs) : d; cs.forEach(c => chains[c.id] = c);
   document.getElementById('count').textContent = data.features.length.toLocaleString();
   update();
+  log(`share bar drawn (${data.features.length} shops); waiting for map style`);
   mapReady.then(initMap, () => {});
 });

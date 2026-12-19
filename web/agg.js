@@ -68,7 +68,7 @@ const AGG = (() => {
     if (!on) return;
     topSet = new Set(window.BAR_TOP || []);
     const key = [selected, q.value, selected === 'otherchains' ? [...topSet].join() : ''].join('|');
-    if (key !== lastKey) { lastKey = key; paintAll(); }
+    if (key !== lastKey) { lastKey = key; const t = performance.now(); paintAll(); if (!refresh.done) { refresh.done = true; log(`regions coloured (${Math.round(performance.now() - t)} ms)`); } }
     if (world) return legend('country', countryLeader);
     if (!CCS) return legend(CFG.regionNoun || 'county', regionLeader);
     // regions of the countries in view that are still showing regions at this zoom
@@ -93,10 +93,12 @@ const AGG = (() => {
   async function init() {
     if (!CFG.counties) return;
     cidx = data.features.map(chainOf);
-    const [gj, buf, cgj] = await Promise.all([fetch(CFG.counties).then(r => r.json()), fetch('county.bin').then(r => r.arrayBuffer()),
-      CFG.countriesGeo ? fetch(CFG.countriesGeo).then(r => r.json()) : null]);
+    const [gj, buf, cgj] = await Promise.all([fetchLogged(CFG.counties, 'json'), fetchLogged('county.bin', 'arrayBuffer'),
+      CFG.countriesGeo ? fetchLogged(CFG.countriesGeo, 'json') : null]);
     counties = gj.features; county = new Uint16Array(buf);
     map.addSource('agg-county', {type: 'geojson', data: gj});
+    const onData = e => { if (e.sourceId === 'agg-county' && map.isSourceLoaded('agg-county')) { map.off('sourcedata', onData); log('region shapes processed by map'); } };
+    map.on('sourcedata', onData);
     if (CCS) {
       countryOf = new Uint8Array(cidx.length); CCS.forEach((c, k) => countryOf.fill(k, c.start, c.end));
       map.addSource('agg-country', {type: 'geojson', data: cgj});
@@ -107,6 +109,7 @@ const AGG = (() => {
     map.getContainer().parentNode.append(box);
     map.on('moveend', refresh);
     refresh();
+    map.once('idle', () => log('map idle (colours on screen)'));
   }
   let timer = 0;
   const refreshSoon = () => { clearTimeout(timer); timer = setTimeout(refresh, 120); };
