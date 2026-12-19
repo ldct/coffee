@@ -1,19 +1,15 @@
 """Write web/<map>/index.html for each map from one template (shared /app.js + /style.css).
 The old per-country coffee pages (/coffee-us/ etc.) become redirects into the combined /coffee/ map."""
 import json
-COUNTRIES = [   # combined coffee map; order matches build_combined.py (point ranges come from countries.geojson)
-  {"cc": "us", "name": "United States", "short": "US", "center": [-96, 38.5], "zoom": 3.6, "regionNoun": "county"},
-  {"cc": "ca", "name": "Canada", "short": "Canada", "center": [-96, 55], "zoom": 3.2, "aggMaxZoom": 5.5, "regionNoun": "census division"},
-  {"cc": "mx", "name": "Mexico", "short": "Mexico", "center": [-102, 23.5], "zoom": 4.6, "aggMaxZoom": 6.5, "regionNoun": "municipio"},
-  {"cc": "jp", "name": "Japan", "short": "Japan", "center": [137.0, 37.0], "zoom": 4.7, "aggMaxZoom": 7, "regionNoun": "municipality"},
-  {"cc": "fr", "name": "France", "short": "France", "center": [2.5, 46.6], "zoom": 5.2, "aggMaxZoom": 6.5, "regionNoun": "département"},
-]
+from countries import COUNTRIES as C
+COUNTRIES = [   # combined coffee map, in countries.py order (point ranges come from countries.geojson)
+  {"cc": cc, "name": c["name"], **{k: c[k] for k in ("short", "center", "zoom", "aggMaxZoom", "regionNoun")}} for cc, c in C.items()]
 for c, f in zip(COUNTRIES, json.load(open("web/coffee/countries.geojson"))["features"]):
     assert f["properties"]["cc"] == c["cc"]; c["start"], c["end"] = f["properties"]["start"], f["properties"]["end"]
 MAPS = {
   "boba-singapore": {"site": "Boba Chain Map", "icon": "/boba.svg", "noun": "boba shop", "where": "Singapore",
                      "center": [103.82, 1.355], "zoom": 11, "placeholder": "Filter (e.g. Gong Cha)…", "theme": "#c99a6b"},
-  "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": "US · Canada · Mexico · Japan · France",
+  "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": " · ".join(c["short"] for c in COUNTRIES),
              "center": COUNTRIES[0]["center"], "zoom": COUNTRIES[0]["zoom"], "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37",
              "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson",
              "countriesGeo": "countries.geojson", "countries": COUNTRIES, "worldMaxZoom": 2.5,

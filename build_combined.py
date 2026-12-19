@@ -1,4 +1,4 @@
-"""Merge the per-country coffee maps (US, Canada, Mexico, Japan, France) into one map: web/coffee/.
+"""Merge the per-country coffee maps (every country in countries.py, in that order) into one map: web/coffee/.
 Run after build_coffee.py + build_regions.py for every country; no OSM data is reprocessed.
 
 Writes web/coffee/{chains.json, points.bin, names.json, counties.geojson, county.bin, countries.geojson}
@@ -8,7 +8,8 @@ Points are concatenated country by country; the order and point ranges go into c
 import json, struct, numpy as np, shapely
 from shapely.geometry import shape, mapping
 
-CCS = [("us", "United States"), ("ca", "Canada"), ("mx", "Mexico"), ("jp", "Japan"), ("fr", "France")]
+from countries import COUNTRIES
+CCS = [(cc, C["name"]) for cc, C in COUNTRIES.items()]
 OUT = "web/coffee"
 import os; os.makedirs(OUT, exist_ok=True)
 

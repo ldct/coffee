@@ -1,4 +1,4 @@
-"""Country-level chain tallies for every country except the detailed ones (US, Canada, Mexico, Japan, metropolitan France).
+"""Country-level chain tallies for every country except the detailed ones in countries.py (for France only the metropolitan part).
 Input: data/rg_world/ (extract_world.py), Natural Earth admin-0 countries, the NSI brand lists.
 Output: web/coffee/world.json = {chains: [chains not already in web/coffee/chains.json],
                                  countries: FeatureCollection, properties {name, n, counts: [[chain id, k], ...]}}
@@ -12,7 +12,8 @@ import duckdb, numpy as np, shapely
 from shapely.geometry import shape, mapping
 
 ov = json.load(open("maps/coffee-world.overrides.json"))
-DETAILED = {"USA", "JPN", "FRA", "CAN", "MEX"}
+from countries import COUNTRIES
+DETAILED = {C["a3"] for C in COUNTRIES.values()}
 
 # --- NSI coffee brands (and bubble-tea / tea brands to leave out)
 def norm(s):                     # script-agnostic: NFKC, lower case, no punctuation or spaces
@@ -39,7 +40,7 @@ for fn in ["amenity_cafe", "shop_coffee", "amenity_fast_food"]:
 not_coffee_q -= coffee_q
 not_coffee_q |= set(ov.get("ignore_qids", []))
 MERGE = {}
-for cc in ("us", "jp", "fr", "ca", "mx"): MERGE.update(json.load(open(f"maps/coffee-{cc}.overrides.json")).get("merge", {}))
+for cc in COUNTRIES: MERGE.update(json.load(open(f"maps/coffee-{cc}.overrides.json")).get("merge", {}))
 MERGE.update(ov.get("merge", {}))
 
 # --- coffee places
@@ -103,7 +104,7 @@ print(len(df), "coffee places,", df.q.notna().sum(), "in chains,", df.q.nunique(
 
 # chain ids/colours: reuse the detailed maps' chains (by wikidata id), else make new ones
 known = {}
-for cc in ("us", "jp", "fr", "ca", "mx"):
+for cc in COUNTRIES:
     for c in json.load(open(f"maps/coffee-{cc}.chains.json")):
         if c.get("wikidata"): known.setdefault(c["wikidata"], c["id"])
 combined = {c["id"]: c for c in json.load(open("web/coffee/chains.json"))}

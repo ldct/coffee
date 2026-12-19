@@ -1,4 +1,10 @@
-"""Per-country settings for the coffee maps. Everything else is derived from the country code CC:
+"""Per-country settings for the coffee maps. The order of COUNTRIES is the order of the combined map (points, regions,
+jump buttons). To add a country, add an entry here and its maps/coffee-CC.* files; build_combined.py, build_world.py
+and make_pages.py pick it up from this file.
+
+a3: Natural Earth ADM0_A3 code (the country is left out of the country-level world view).
+short/center/zoom/aggMaxZoom/regionNoun: jump button label, where it flies to, zoom at which regions give way to dots,
+        and what a region is called in the legend. Everything else is derived from the country code CC:
   data/rg_CC/ (row groups), data/CC.duckdb, maps/coffee-CC.overrides.json, maps/coffee-CC.chains.json,
   data/coffee-CC.ndjson, web/coffee-CC/.
 
@@ -67,6 +73,7 @@ MX_SELECT = americas_select("coffee|espresso|cafeter[ií]a|starbucks|cielito que
 COUNTRIES = {
     "us": dict(
         name="United States",
+        a3="USA", short="US", center=[-96, 38.5], zoom=3.6, aggMaxZoom=5, regionNoun="county",
         boxes=["-125,24.4,-66.9,49.4", "-170,51,-129.9,71.5", "-160.3,18.9,-154.8,22.3"],
         outline="data/boundary/cb_2023_us_nation_5m.shp",       # https://www2.census.gov/geo/tiger/GENZ2023/shp/
         regions=dict(file="data/boundary/cb_2023_us_county_20m.shp", label="{NAMELSAD}, {STUSPS}", simplify=0.01),
@@ -74,8 +81,33 @@ COUNTRIES = {
         curated="maps/coffee-curated.chains.json",
         select=US_SELECT,
     ),
+    "ca": dict(
+        name="Canada",
+        a3="CAN", short="Canada", center=[-96, 55], zoom=3.2, aggMaxZoom=5.5, regionNoun="census division",
+        boxes=["-141.1,41.6,-52.5,83.2"],
+        outline="regions",           # census divisions, clipped to land (prep_ca_boundary.py)
+        regions=dict(file="data/boundary/statcan-CAN-CD2016.geojson", label="{CDNAME}, {PR}", simplify=0.01),
+        nsi_include=("001", "ca", "021", "019"),
+        curated="maps/coffee-ca.curated.json",
+        select=CA_SELECT,
+    ),
+    "mx": dict(
+        name="Mexico",
+        a3="MEX", short="Mexico", center=[-102, 23.5], zoom=4.6, aggMaxZoom=6.5, regionNoun="municipio",
+        boxes=["-118.5,14.5,-86.7,32.8"],
+        outline="regions",           # union of the municipios
+        # municipios (geoBoundaries gbOpen MEX ADM2); state name from Natural Earth admin-1
+        regions=dict(file="data/boundary/geoBoundaries-MEX-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.006,
+                     presimplify=0.0005,       # 149 MB file
+                     parent=("data/boundary/ne_10m_admin_1_states_provinces.shp", "adm0_a3", "MEX", "name"),
+                     parent_rename={"Distrito Federal": "Ciudad de México"}),
+        nsi_include=("001", "mx", "013", "419", "019"),
+        curated="maps/coffee-mx.curated.json",
+        select=MX_SELECT,
+    ),
     "jp": dict(
         name="Japan",
+        a3="JPN", short="Japan", center=[137.0, 37.0], zoom=4.7, aggMaxZoom=7, regionNoun="municipality",
         boxes=["128.5,30.9,146,45.6", "122.9,24,131.4,30.9", "141,24,142.4,27.8"],
         outline="data/boundary/geoBoundaries-JPN-ADM0.geojson",  # https://www.geoboundaries.org/ (gbOpen JPN ADM0/ADM2)
         # municipalities; prefecture name from Natural Earth admin-1 (ne_10m_admin_1_states_provinces)
@@ -90,6 +122,7 @@ COUNTRIES = {
     ),
     "fr": dict(
         name="France",
+        a3="FRA", short="France", center=[2.5, 46.6], zoom=5.2, aggMaxZoom=6.5, regionNoun="département",
         boxes=["-5.3,41.3,9.7,51.2"],
         outline="regions",           # union of the départements (metropolitan France incl. Corsica)
         regions=dict(file="data/boundary/geoBoundaries-FRA-ADM2.geojson", label="{shapeName}", simplify=0.005,
@@ -97,28 +130,6 @@ COUNTRIES = {
         nsi_include=("001", "fr", "150", "155"),
         curated="maps/coffee-fr.curated.json",
         select=FR_SELECT,
-    ),
-    "ca": dict(
-        name="Canada",
-        boxes=["-141.1,41.6,-52.5,83.2"],
-        outline="regions",           # census divisions, clipped to land (prep_ca_boundary.py)
-        regions=dict(file="data/boundary/statcan-CAN-CD2016.geojson", label="{CDNAME}, {PR}", simplify=0.01),
-        nsi_include=("001", "ca", "021", "019"),
-        curated="maps/coffee-ca.curated.json",
-        select=CA_SELECT,
-    ),
-    "mx": dict(
-        name="Mexico",
-        boxes=["-118.5,14.5,-86.7,32.8"],
-        outline="regions",           # union of the municipios
-        # municipios (geoBoundaries gbOpen MEX ADM2); state name from Natural Earth admin-1
-        regions=dict(file="data/boundary/geoBoundaries-MEX-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.006,
-                     presimplify=0.0005,       # 149 MB file
-                     parent=("data/boundary/ne_10m_admin_1_states_provinces.shp", "adm0_a3", "MEX", "name"),
-                     parent_rename={"Distrito Federal": "Ciudad de México"}),
-        nsi_include=("001", "mx", "013", "419", "019"),
-        curated="maps/coffee-mx.curated.json",
-        select=MX_SELECT,
     ),
 }
 

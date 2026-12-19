@@ -12,7 +12,7 @@ The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.par
 
 ## Building the coffee maps
 
-Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `ca`, `mx`, `jp` or `fr`. Per-country settings (bounding boxes, boundary files, what counts as a coffee shop) are in `countries.py`; hand fixes go in `maps/coffee-CC.overrides.json`.
+Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `ca`, `mx`, `jp` or `fr`. Per-country settings (bounding boxes, boundary files, what counts as a coffee shop, jump button and zoom) are in `countries.py`, whose order is the order of the combined map; hand fixes go in `maps/coffee-CC.overrides.json`. Adding a country means a `countries.py` entry plus its `maps/coffee-CC.*` files; the combine, world and page scripts read the list from there.
 
 ```sh
 # 1. fetch every row group touching the country -> data/rg_CC/
@@ -71,7 +71,7 @@ How the countries differ:
 
 The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.sql` find boba shops worldwide using only a few columns, `pass2.py` fetches the Singapore ones, and `assign_chains.py` produces `web/boba-singapore/data.geojson` and `chains.json`.
 
-`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `make_pages.py`: 5 for the US, 5.5 for Canada, 6.5 for Mexico, 7 for Japan, 6.5 for France); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
+`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `countries.py`: 5 for the US, 5.5 for Canada, 6.5 for Mexico, 7 for Japan, 6.5 for France); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
 
 ## Credits
 
