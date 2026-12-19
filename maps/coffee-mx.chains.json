@@ -1,0 +1,585 @@
+[
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 526,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "theitaliancoffeecompany",
+"name": "The Italian Coffee Company",
+"wikidata": "Q126896645",
+"color": "#00543c",
+"count": 122,
+"logo": "/logos/theitaliancoffeecompany.png"
+},
+{
+"id": "caffenio",
+"name": "Caffenio",
+"color": "#c8102e",
+"count": 69,
+"logo": "/logos/caffenio.png"
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 39,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "cafepuntadelcielo",
+"name": "Café Punta del Cielo",
+"wikidata": "Q5739148",
+"color": "#e35205",
+"count": 37
+},
+{
+"id": "cielitoquerido",
+"name": "Cielito Querido Café",
+"color": "#e5007e",
+"count": 26
+},
+{
+"id": "flordecordoba",
+"name": "La Flor de Córdoba",
+"color": "#7b3f00",
+"count": 26,
+"logo": "/logos/flordecordoba.png"
+},
+{
+"id": "dvolada",
+"name": "D'Volada",
+"color": "#f7a800",
+"count": 20
+},
+{
+"id": "boladeoro",
+"name": "Bola de Oro",
+"color": "#d4a017",
+"count": 17,
+"logo": "/logos/boladeoro.png"
+},
+{
+"id": "tierragarat",
+"name": "Tierra Garat",
+"color": "#3e6b48",
+"count": 17
+},
+{
+"id": "lmxlaborradelcafe",
+"name": "La Borra del Café",
+"color": "#f032e6",
+"local": true,
+"count": 8
+},
+{
+"id": "lmxsedecafe",
+"name": "Sede Cafe",
+"color": "#2f4f4f",
+"local": true,
+"count": 8
+},
+{
+"id": "lmxcafecolibri",
+"name": "Cafe Colibri",
+"color": "#a9a9a9",
+"local": true,
+"count": 7
+},
+{
+"id": "lmxpueblitocafe",
+"name": "Pueblito Café",
+"color": "#6b8e23",
+"local": true,
+"count": 7
+},
+{
+"id": "fincasantaveracruz",
+"name": "Finca Santa Veracruz",
+"color": "#2e5e4e",
+"count": 6,
+"logo": "/logos/fincasantaveracruz.png"
+},
+{
+"id": "laparroquia",
+"name": "Gran Café de la Parroquia",
+"color": "#1f3a93",
+"count": 6
+},
+{
+"id": "lmxblackcoffeegallery",
+"name": "Black Coffee Gallery",
+"color": "#000075",
+"local": true,
+"count": 6
+},
+{
+"id": "lmxcaramelcoffee",
+"name": "Caramel Coffee",
+"color": "#2f4f4f",
+"local": true,
+"count": 6
+},
+{
+"id": "lmxcafedonjusto",
+"name": "Café Don Justo",
+"color": "#aaffc3",
+"local": true,
+"count": 5
+},
+{
+"id": "lmxcafetoscano",
+"name": "Café Toscano",
+"color": "#3cb44b",
+"local": true,
+"count": 5
+},
+{
+"id": "lmxcocoa",
+"name": "Cocoa",
+"color": "#bfef45",
+"local": true,
+"count": 5,
+"logo": "/logos/lmxcocoa.png"
+},
+{
+"id": "lmxeljarocho",
+"name": "El Jarocho",
+"color": "#f032e6",
+"local": true,
+"count": 5
+},
+{
+"id": "lmxtarletscoffee",
+"name": "Tarlets Coffee",
+"color": "#6b8e23",
+"local": true,
+"count": 5
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 5,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "baristi",
+"name": "Baristi",
+"wikidata": "Q99959844",
+"color": "#6d4c41",
+"count": 5,
+"logo": "/logos/baristi.png"
+},
+{
+"id": "lmxalmanegracafe",
+"name": "Almanegra Café",
+"color": "#800000",
+"local": true,
+"count": 4,
+"logo": "/logos/lmxalmanegracafe.png"
+},
+{
+"id": "lmxboicotcafe",
+"name": "Boicot Café",
+"color": "#a9a9a9",
+"local": true,
+"count": 4,
+"logo": "/logos/lmxboicotcafe.png"
+},
+{
+"id": "lmxcafeemir",
+"name": "Cafe Emir",
+"color": "#fabed4",
+"local": true,
+"count": 4
+},
+{
+"id": "lmxcafeseroga",
+"name": "Café Seroga",
+"color": "#42d4f4",
+"local": true,
+"count": 4
+},
+{
+"id": "lmxcasablason",
+"name": "Casa Blasón",
+"color": "#fabed4",
+"local": true,
+"count": 4
+},
+{
+"id": "lmxjekemircafe",
+"name": "Jekemir Café",
+"color": "#6b8e23",
+"local": true,
+"count": 4
+},
+{
+"id": "lmxlavictoria",
+"name": "La Victoria",
+"color": "#c56a3a",
+"local": true,
+"count": 4
+},
+{
+"id": "lmxlibrecafe",
+"name": "Libre Café",
+"color": "#800000",
+"local": true,
+"count": 4
+},
+{
+"id": "lmxorganiccafe",
+"name": "Organic Café",
+"color": "#469990",
+"local": true,
+"count": 4
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 4,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "lmxamaia",
+"name": "Amaia",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxbernardi",
+"name": "Bernardi",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxblendstation",
+"name": "Blend Station",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxbluelunacafe",
+"name": "Blue Luna Café",
+"color": "#3cb44b",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxbluelunacafe.png"
+},
+{
+"id": "lmxbrujula",
+"name": "Brújula",
+"color": "#f032e6",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcacao",
+"name": "Cacao",
+"color": "#4363d8",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafeantoinette",
+"name": "Café Antoinette",
+"color": "#fabed4",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafebaristi",
+"name": "Café Baristi",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafebrujula",
+"name": "Café Brújula",
+"color": "#3cb44b",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxcafebrujula.png"
+},
+{
+"id": "lmxcafecapri",
+"name": "Cafe Capri",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafedelaselva",
+"name": "Café de la Selva",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafeeljarocho",
+"name": "Café El Jarocho",
+"color": "#469990",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafejacalito",
+"name": "Café Jacalito",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafelimon",
+"name": "Café Limón",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafenader",
+"name": "Cafe Nader",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafenio",
+"name": "Cafenio",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafeteriaescolar",
+"name": "Cafetería escolar",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafeteriainformal",
+"name": "cafeteria informal",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcafeto",
+"name": "Cafeto",
+"color": "#808000",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcaffeino",
+"name": "Caffeino",
+"color": "#808000",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxcardinalcoffeehouse",
+"name": "Cardinal Coffee House",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxchai",
+"name": "Chai",
+"color": "#4363d8",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxchezvoustimecafe",
+"name": "Chez Vous #Timecafe",
+"color": "#000075",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxchezvoustimecafe.png"
+},
+{
+"id": "lmxchiquititocafe",
+"name": "Chiquitito Café",
+"color": "#911eb4",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxconstelacafe",
+"name": "Constela Café",
+"color": "#f032e6",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxconstelacafe.png"
+},
+{
+"id": "lmxcucurucho",
+"name": "Cucurucho",
+"color": "#dcbeff",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxelterriblejuan",
+"name": "El Terrible Juan",
+"color": "#4363d8",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxelterriblejuan.png"
+},
+{
+"id": "lmxformal",
+"name": "FORMAL",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxfortunatacafe",
+"name": "Fortunata Café",
+"color": "#ffd8b1",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxgramlich",
+"name": "Gramlich",
+"color": "#aaffc3",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxgramlich.png"
+},
+{
+"id": "lmxlafamosa",
+"name": "La Famosa",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxlanaranja",
+"name": "La Naranja",
+"color": "#911eb4",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxlaoctava",
+"name": "La Octava",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxlapostreria77",
+"name": "La Postreria 77",
+"color": "#4363d8",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxlapostreria77.png"
+},
+{
+"id": "lmxmiviejocafe",
+"name": "Mi Viejo Café",
+"color": "#aaffc3",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxmiviejomolino",
+"name": "Mi Viejo Molino",
+"color": "#3cb44b",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxmiviejomolino.png"
+},
+{
+"id": "lmxoxxo",
+"name": "OXXO",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxpergaminocafe",
+"name": "Pergamino Café",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxquentin",
+"name": "Quentin",
+"color": "#469990",
+"local": true,
+"count": 3,
+"logo": "/logos/lmxquentin.png"
+},
+{
+"id": "lmxquick",
+"name": "QUICK",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxrooster",
+"name": "Rooster",
+"color": "#f032e6",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxsinforosacafe",
+"name": "Sinforosa Café",
+"color": "#911eb4",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxthecoffeelegacy",
+"name": "The coffee legacy",
+"color": "#6b8e23",
+"local": true,
+"count": 3
+},
+{
+"id": "lmxviva",
+"name": "Viva",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+},
+{
+"id": "thecoffee",
+"name": "The Coffee",
+"wikidata": "Q112042753",
+"color": "#42d4f4",
+"count": 3,
+"logo": "/logos/thecoffee.png"
+},
+{
+"id": "juanvaldezcafe",
+"name": "Juan Valdez Café",
+"wikidata": "Q6301102",
+"color": "#a6192e",
+"count": 3,
+"logo": "/logos/juanvaldezcafe.png"
+}
+]

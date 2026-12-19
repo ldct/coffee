@@ -1,0 +1,26 @@
+[
+ {
+  "id": "pressecafe",
+  "name": "Presse Café",
+  "re": "presse caf",
+  "color": "#b71c1c"
+ },
+ {
+  "id": "vanhoutte",
+  "name": "Van Houtte",
+  "re": "van houtte",
+  "color": "#8b0000"
+ },
+ {
+  "id": "balzacs",
+  "name": "Balzac's Coffee",
+  "re": "balzac",
+  "color": "#3b2a20"
+ },
+ {
+  "id": "williamsfreshcafe",
+  "name": "Williams Fresh Cafe",
+  "re": "williams (fresh )?caf",
+  "color": "#c62828"
+ }
+]

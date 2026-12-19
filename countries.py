@@ -56,6 +56,14 @@ WHERE ((amenity = 'cafe' AND NOT (list_has_any(cz, ['bubble_tea','tea','ice_crea
   AND NOT regexp_matches(txt, ?)
 """
 
+# Canada and Mexico: like the US (amenity=cafe is mostly coffee shops), with their own coffee chains for fast-food places.
+def americas_select(chain_re):
+    return US_SELECT.replace("coffee|espresso|dunkin|starbucks|tim hortons|caribou|dutch bros|biggby|scooter''s|peet''s|7 brew|ziggi|human bean|black rock", chain_re)
+CA_SELECT = americas_select("coffee|espresso|tim hortons|starbucks|second cup|coffee time|country style|timothy''s|williams fresh|blenz|"
+                            "van houtte|caf[eé] d[eé]p[oô]t|presse caf[eé]|balzac|bridgehead|jj bean|good earth|calories|tim horton")
+MX_SELECT = americas_select("coffee|espresso|cafeter[ií]a|starbucks|cielito querido|punta del cielo|italian coffee|tim hortons|juan valdez|"
+                            "finca santa veracruz|caffenio|andatti")
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -90,6 +98,28 @@ COUNTRIES = {
         curated="maps/coffee-fr.curated.json",
         select=FR_SELECT,
     ),
+    "ca": dict(
+        name="Canada",
+        boxes=["-141.1,41.6,-52.5,83.2"],
+        outline="regions",           # census divisions, clipped to land (prep_ca_boundary.py)
+        regions=dict(file="data/boundary/statcan-CAN-CD2016.geojson", label="{CDNAME}, {PR}", simplify=0.01),
+        nsi_include=("001", "ca", "021", "019"),
+        curated="maps/coffee-ca.curated.json",
+        select=CA_SELECT,
+    ),
+    "mx": dict(
+        name="Mexico",
+        boxes=["-118.5,14.5,-86.7,32.8"],
+        outline="regions",           # union of the municipios
+        # municipios (geoBoundaries gbOpen MEX ADM2); state name from Natural Earth admin-1
+        regions=dict(file="data/boundary/geoBoundaries-MEX-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.006,
+                     presimplify=0.0005,       # 149 MB file
+                     parent=("data/boundary/ne_10m_admin_1_states_provinces.shp", "adm0_a3", "MEX", "name"),
+                     parent_rename={"Distrito Federal": "Ciudad de México"}),
+        nsi_include=("001", "mx", "013", "419", "019"),
+        curated="maps/coffee-mx.curated.json",
+        select=MX_SELECT,
+    ),
 }
 
 
@@ -107,7 +137,8 @@ def load_regions(cc):
     if R.get("parent"):              # add {parent}: name of the larger unit containing each region
         path, key, val, field = R["parent"]
         r = shapefile.Reader(path)
-        par = [(shape(s.__geo_interface__), rec[field]) for s, rec in zip(r.shapes(), r.records()) if rec[key] == val]
+        ren = R.get("parent_rename", {})
+        par = [(shape(s.__geo_interface__), ren.get(rec[field], rec[field])) for s, rec in zip(r.shapes(), r.records()) if rec[key] == val and rec[field]]
         tree = shapely.STRtree([g for g, _ in par])
         for g, p in items:
             p["parent"] = par[int(tree.query_nearest(g.representative_point())[0])][1]

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "caffenio",
+  "name": "Caffenio",
+  "re": "caffenio",
+  "color": "#c8102e"
+ },
+ {
+  "id": "cielitoquerido",
+  "name": "Cielito Querido Café",
+  "re": "cielito querido",
+  "color": "#e5007e"
+ },
+ {
+  "id": "dvolada",
+  "name": "D'Volada",
+  "re": "\\bd.?\\s?volada|de volada",
+  "color": "#f7a800"
+ },
+ {
+  "id": "flordecordoba",
+  "name": "La Flor de Córdoba",
+  "re": "flor de c[oó]rdoba",
+  "color": "#7b3f00"
+ },
+ {
+  "id": "tierragarat",
+  "name": "Tierra Garat",
+  "re": "tierra garat",
+  "color": "#3e6b48"
+ },
+ {
+  "id": "boladeoro",
+  "name": "Bola de Oro",
+  "re": "bola de oro",
+  "color": "#d4a017"
+ },
+ {
+  "id": "fincasantaveracruz",
+  "name": "Finca Santa Veracruz",
+  "re": "finca santa veracruz",
+  "color": "#2e5e4e"
+ },
+ {
+  "id": "laparroquia",
+  "name": "Gran Café de la Parroquia",
+  "re": "caf[eé] de la parroquia",
+  "color": "#1f3a93"
+ }
+]

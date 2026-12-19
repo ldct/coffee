@@ -32,7 +32,7 @@
 "name": "Cafe Coffee Day",
 "wikidata": "Q5017235",
 "color": "#d71920",
-"count": 434
+"count": 432
 },
 {
 "id": "megacoffee",
@@ -98,13 +98,6 @@
 "count": 288
 },
 {
-"id": "tealive",
-"name": "Tealive",
-"wikidata": "Q95722097",
-"color": "#4363d8",
-"count": 282
-},
-{
 "id": "5togo",
 "name": "5 to go",
 "wikidata": "Q115684369",
@@ -137,7 +130,7 @@
 "name": "Joe & The Juice",
 "wikidata": "Q26221514",
 "color": "#ad1457",
-"count": 259
+"count": 257
 },
 {
 "id": "composecoffee",
@@ -245,13 +238,6 @@
 "count": 137
 },
 {
-"id": "ikea",
-"name": "IKEA",
-"wikidata": "Q54078",
-"color": "#6b8e23",
-"count": 135
-},
-{
 "id": "kahvedunyas",
 "name": "Kahve Dünyası",
 "wikidata": "Q28008050",
@@ -278,6 +264,13 @@
 "wikidata": "Q110085956",
 "color": "#7d5ba6",
 "count": 128
+},
+{
+"id": "ikea",
+"name": "IKEA",
+"wikidata": "Q54078",
+"color": "#6b8e23",
+"count": 126
 },
 {
 "id": "muffinbreak",
@@ -490,13 +483,6 @@
 "count": 79
 },
 {
-"id": "countrystyle",
-"name": "Country Style",
-"wikidata": "Q5177435",
-"color": "#9a6324",
-"count": 78
-},
-{
 "id": "caffeine",
 "name": "Caffeine",
 "wikidata": "Q115548758",
@@ -523,13 +509,6 @@
 "wikidata": "Q62122839",
 "color": "#000075",
 "count": 75
-},
-{
-"id": "thecoffee",
-"name": "The Coffee",
-"wikidata": "Q112042753",
-"color": "#3cb44b",
-"count": 73
 },
 {
 "id": "tomorocoffee",
@@ -607,13 +586,6 @@
 "wikidata": "Q105210995",
 "color": "#00acc1",
 "count": 62
-},
-{
-"id": "theitaliancoffeecompany",
-"name": "The Italian Coffee Company",
-"wikidata": "Q126896645",
-"color": "#2f4f4f",
-"count": 60
 },
 {
 "id": "junge",
@@ -767,13 +739,6 @@
 "name": "Stars Coffee",
 "wikidata": "Q117236699",
 "color": "#b8336a",
-"count": 47
-},
-{
-"id": "blenzcoffee",
-"name": "Blenz Coffee",
-"wikidata": "Q4926090",
-"color": "#911eb4",
 "count": 47
 },
 {
@@ -1022,13 +987,6 @@
 "count": 31
 },
 {
-"id": "cafedepot",
-"name": "Café Dépôt",
-"wikidata": "Q64924449",
-"color": "#3f88c5",
-"count": 30
-},
-{
 "id": "caffevergnano1882",
 "name": "Caffè Vergnano 1882",
 "wikidata": "Q3649598",
@@ -1055,13 +1013,6 @@
 "wikidata": "Q121652432",
 "color": "#f032e6",
 "count": 30
-},
-{
-"id": "coffeeculture",
-"name": "Coffee Culture",
-"wikidata": "Q130545230",
-"color": "#3f88c5",
-"count": 29
 },
 {
 "id": "tempo",
@@ -1176,13 +1127,6 @@
 "count": 26
 },
 {
-"id": "jjbean",
-"name": "JJ Bean",
-"wikidata": "Q111937483",
-"color": "#469990",
-"count": 25
-},
-{
 "id": "haferkater",
 "name": "Haferkater",
 "wikidata": "Q117306689",
@@ -1274,13 +1218,6 @@
 "count": 23
 },
 {
-"id": "wavescoffeehouse",
-"name": "Waves Coffee House",
-"wikidata": "Q114096538",
-"color": "#b8336a",
-"count": 23
-},
-{
 "id": "deltacafes",
 "name": "Delta Cafés",
 "wikidata": "Q1184861",
@@ -1365,13 +1302,6 @@
 "count": 20
 },
 {
-"id": "cafepuntadelcielo",
-"name": "Café Punta del Cielo",
-"wikidata": "Q5739148",
-"color": "#9a6324",
-"count": 19
-},
-{
 "id": "delikana",
 "name": "Delikana",
 "wikidata": "Q130334843",
@@ -1425,13 +1355,6 @@
 "name": "Plato Coffee",
 "wikidata": "Q130216194",
 "color": "#f58231",
-"count": 18
-},
-{
-"id": "bridgehead",
-"name": "Bridgehead",
-"wikidata": "Q4966509",
-"color": "#4363d8",
 "count": 18
 },
 {
@@ -1568,13 +1491,6 @@
 "count": 15
 },
 {
-"id": "timothys",
-"name": "Timothy's",
-"wikidata": "Q7807011",
-"color": "#e6194b",
-"count": 14
-},
-{
 "id": "thebarn",
 "name": "The Barn",
 "wikidata": "Q110545264",
@@ -1670,13 +1586,6 @@
 "name": "Faborit",
 "wikidata": "Q134499716",
 "color": "#f032e6",
-"count": 12
-},
-{
-"id": "williamsfreshcafe",
-"name": "Williams Fresh Cafe",
-"wikidata": "Q106195633",
-"color": "#c56a3a",
 "count": 12
 },
 {
@@ -2072,13 +1981,6 @@
 "count": 6
 },
 {
-"id": "leonidas",
-"name": "Leonidas",
-"wikidata": "Q80335",
-"color": "#f032e6",
-"count": 6
-},
-{
 "id": "drcafe",
 "name": "dr-cafe",
 "wikidata": "Q105714225",
@@ -2268,6 +2170,13 @@
 "count": 6
 },
 {
+"id": "leonidas",
+"name": "Leonidas",
+"wikidata": "Q80335",
+"color": "#f032e6",
+"count": 5
+},
+{
 "id": "pellini",
 "name": "Pellini",
 "wikidata": "Q119560268",
@@ -2394,13 +2303,6 @@
 "count": 4
 },
 {
-"id": "baristi",
-"name": "Baristi",
-"wikidata": "Q99959844",
-"color": "#6b8e23",
-"count": 4
-},
-{
 "id": "servicestoredb",
 "name": "ServiceStore DB",
 "wikidata": "Q84482517",
@@ -2524,13 +2426,6 @@
 "name": "Panishop",
 "wikidata": "Q108472015",
 "color": "#c56a3a",
-"count": 3
-},
-{
-"id": "huilaushan",
-"name": "Hui Lau Shan",
-"wikidata": "Q5934913",
-"color": "#469990",
 "count": 3
 },
 {

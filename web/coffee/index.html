@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coffee Chain Map — US · Japan · France</title><link rel="icon" href="/coffee.svg">
+<title>Coffee Chain Map — US · Canada · Mexico · Japan · France</title><link rel="icon" href="/coffee.svg">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@4.3.0/dist/pmtiles.js"></script>
 <link rel="stylesheet" href="/style.css"><style>:root{--theme:#6f4e37}</style>
 </head><body><div id="page">
-<header><a href="/" class="home"><img src="/coffee.svg" alt=""><h1>Coffee Chain Map</h1></a><nav id="jump"></nav><span class="sub"><span id="where">US · Japan · France</span> · <span id="count"></span> coffee shops from OpenStreetMap</span></header>
+<header><a href="/" class="home"><img src="/coffee.svg" alt=""><h1>Coffee Chain Map</h1></a><nav id="jump"></nav><span class="sub"><span id="where">US · Canada · Mexico · Japan · France</span> · <span id="count"></span> coffee shops from OpenStreetMap</span></header>
 <div id="wrap">
   <aside>
     <input id="q" placeholder="Filter (e.g. Dutch Bros, ドトール)…" autocomplete="off">
@@ -21,7 +21,7 @@
     </section>
   </div>
 </div></div>
-<script>window.MAP = {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": "US · Japan · France", "center": [-96, 38.5], "zoom": 3.6, "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37", "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson", "countriesGeo": "countries.geojson", "countries": [{"cc": "us", "name": "United States", "short": "US", "center": [-96, 38.5], "zoom": 3.6, "regionNoun": "county", "start": 0, "end": 60041}, {"cc": "jp", "name": "Japan", "short": "Japan", "center": [137.0, 37.0], "zoom": 4.7, "aggMaxZoom": 7, "regionNoun": "municipality", "start": 60041, "end": 89369}, {"cc": "fr", "name": "France", "short": "France", "center": [2.5, 46.6], "zoom": 5.2, "aggMaxZoom": 6.5, "regionNoun": "département", "start": 89369, "end": 92003}], "worldMaxZoom": 2.5, "world": "world.json"};</script>
+<script>window.MAP = {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": "US · Canada · Mexico · Japan · France", "center": [-96, 38.5], "zoom": 3.6, "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37", "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson", "countriesGeo": "countries.geojson", "countries": [{"cc": "us", "name": "United States", "short": "US", "center": [-96, 38.5], "zoom": 3.6, "regionNoun": "county", "start": 0, "end": 60041}, {"cc": "ca", "name": "Canada", "short": "Canada", "center": [-96, 55], "zoom": 3.2, "aggMaxZoom": 5.5, "regionNoun": "census division", "start": 60041, "end": 71857}, {"cc": "mx", "name": "Mexico", "short": "Mexico", "center": [-102, 23.5], "zoom": 4.6, "aggMaxZoom": 6.5, "regionNoun": "municipio", "start": 71857, "end": 77526}, {"cc": "jp", "name": "Japan", "short": "Japan", "center": [137.0, 37.0], "zoom": 4.7, "aggMaxZoom": 7, "regionNoun": "municipality", "start": 77526, "end": 106854}, {"cc": "fr", "name": "France", "short": "France", "center": [2.5, 46.6], "zoom": 5.2, "aggMaxZoom": 6.5, "regionNoun": "département", "start": 106854, "end": 109488}], "worldMaxZoom": 2.5, "world": "world.json"};</script>
 <script src="/app.js"></script>
 <script src="/agg.js"></script>
 </body></html>

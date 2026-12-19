@@ -74,7 +74,7 @@ const AGG = (() => {
     if (selected) {
       const c = selected === 'indie' ? INDIE : selected === 'otherchains' ? OTHER : chains[selected];
       box.innerHTML = `<small>Share of <b>${esc(c.name)}</b> in each ${unit}</small><div class="ramp" style="background:linear-gradient(90deg,#efe9e1,${mix('#f6efe6', c.color, .25)},${c.color})"></div><small class="ends"><span>0%</span><span>50%+</span></small>`;
-    } else box.innerHTML = `<small>Colour = most common chain in each ${unit} (independents ignored; purple = no chain${unit === 'country' ? ` with ${WORLD_MIN}+ shops` : ' at all'}) · fainter = fewer shops · zoom in for ${unit === 'country' ? (CCS ? 'regions (US, Japan, France)' : 'regions') : 'shops'}</small>` +
+    } else box.innerHTML = `<small>Colour = most common chain in each ${unit} (independents ignored; purple = no chain${unit === 'country' ? ` with ${WORLD_MIN}+ shops` : ' at all'}) · fainter = fewer shops · zoom in for ${unit === 'country' ? (CCS ? 'regions (US, Canada, Mexico, Japan, France)' : 'regions') : 'shops'}</small>` +
       [...[...leaders].filter(([c]) => c !== SOLO).sort((a, b) => b[1] - a[1]).slice(0, 10), ...[...leaders].filter(([c]) => c === SOLO)].map(([c]) => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.name)}</span>`).join('');
   }
 

@@ -1,6 +1,7 @@
 """Fetch display columns for ALL rows in the row groups overlapping any of several bboxes (no clipping).
-Usage: extract_rowgroups.py NAME "W,S,E,N" ["W,S,E,N" ...]  -> data/rg_NAME/<rg>.parquet (one file per row group; resumable)"""
-import sys, os, time, threading, concurrent.futures as cf
+Usage: extract_rowgroups.py NAME "W,S,E,N" ["W,S,E,N" ...]  -> data/rg_NAME/<rg>.parquet (one file per row group; resumable)
+Row groups another country already fetched (data/rg_*/, same columns) are hard-linked instead of fetched again."""
+import sys, os, glob, time, threading, concurrent.futures as cf
 import pyarrow.parquet as pq, pyarrow as pa, pyarrow.compute as pc, duckdb
 from httpfile import HTTPRangeFile
 URL = "https://data.openstreetmap.us/layercake/pois.parquet"; SIZE = 4764650109
@@ -12,6 +13,9 @@ for W, S, E, N in boxes:
          AND min(CASE WHEN path_in_schema='bbox, ymin' THEN stats_min::DOUBLE END) <= ? AND max(CASE WHEN path_in_schema='bbox, ymax' THEN stats_max::DOUBLE END) >= ?""",
       params=[E, W, N, S]).fetchall()}
 rgs = sorted(rgs); out = f"data/rg_{name}"; os.makedirs(out, exist_ok=True)
+for rg in rgs:
+    have = [p for p in glob.glob(f"data/rg_*/{rg}.parquet") if "rg_world" not in p]
+    if have and not os.path.exists(f"{out}/{rg}.parquet"): os.link(have[0], f"{out}/{rg}.parquet")
 todo = [rg for rg in rgs if not os.path.exists(f"{out}/{rg}.parquet")]
 print(f"{len(rgs)} row groups, {len(todo)} to fetch", flush=True)
 cols = ["type", "id", "amenity", "shop", "cuisine", "brand", "brand:wikidata", "name", "bbox", "opening_hours", "website", "drinks"]
