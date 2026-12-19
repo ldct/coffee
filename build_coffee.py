@@ -11,6 +11,7 @@ curated = json.load(open(C["curated"])) if os.path.exists(C["curated"]) else [] 
 GENERIC = set(ov["generic_tokens"])
 UNI = C.get("unicode_names", False)
 BRANCH = C.get("branch_suffix", "店|号店|支店")   # (unicode_names) branch suffixes: "渋谷店", "강남점"
+BRANCH_PRE = C.get("branch_prefix")             # (unicode_names) words that start a branch name, dropped with the rest: "สาขา…" (Thai "branch …")
 MERGE = ov.get("merge", {})            # duplicate wikidata ids for one brand -> canonical id
 NOT_CHAINS = set(ov.get("not_chains", []))
 EXACT_ONLY = set(ov.get("exact_only", []))   # (Japan) brand names that are also generic words: no prefix matching
@@ -30,8 +31,9 @@ if UNI:
         s = re.sub(r"^\s*(\(주\)|주식회사)\s*", "", s)                  # "(주)커피빈코리아 ..." (Korean "Ltd.")
         s = re.sub(r"\s*[-–@|(\[【「].*$", "", s)                   # "スターバックス (渋谷店)" -> "スターバックス"
         s = re.sub(rf"\s+\S+({BRANCH})$", "", s)                         # "ドトール 渋谷店" -> "ドトール", "메가MGC커피 강남점" -> "메가MGC커피"
+        if BRANCH_PRE: s = re.sub(rf"\s*({BRANCH_PRE}).*$", "", s, flags=re.I)   # "คาเฟ่ อเมซอน สาขาบางนา" -> "คาเฟ่ อเมซอน"
         s = s.lower().replace("&", " and ").replace("'", "").replace("’", "")
-        s = re.sub(r"[^\w ]+", "", s)                                   # also drops ・ (katakana middle dot)
+        s = re.sub(r"[^\w\u0e00-\u0e7f ]+", "", s)                     # also drops ・ (katakana middle dot); keeps Thai vowel/tone marks
         s = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", s)       # "エクセルシオール カフェ" -> "エクセルシオールカフェ"
         return re.sub(r"\s+", " ", s).strip()
 
@@ -152,6 +154,7 @@ for key, sub in df[df.key.notna()].groupby("key"):
         nm = collections.Counter(sub.name).most_common(1)[0][0]
         nm = re.sub(r"\s+[-–@|(].*$", "", nm)
         if UNI: nm = re.sub(rf"\s+\S+({BRANCH})$", "", nm)          # "모리커피 포항초곡점" -> "모리커피"
+        if UNI and BRANCH_PRE: nm = re.sub(rf"\s*({BRANCH_PRE}).*$", "", nm, flags=re.I).strip() or nm
         pre = "l" if cc == "us" else "l" + cc     # local ids are per country (logo files are shared in web/logos/)
         chains[key] = {"id": pre + slug(nm, hashlib.md5(nm.encode()).hexdigest()[:8]), "name": nm, "color": None, "local": True}
     chains[key]["count"] = len(sub)

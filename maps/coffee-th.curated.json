@@ -1,0 +1,74 @@
+[
+ {
+  "id": "doichaang",
+  "name": "Doi Chaang Coffee",
+  "re": "doi\\s*chaang|^(ร้าน)?(กาแฟ(สด)?)?\\s*ดอยช้าง\\s*(คาเฟ่|คอฟฟี่)?(\\s|$)",
+  "color": "#2f6b3a"
+ },
+ {
+  "id": "truecoffee",
+  "name": "True Coffee",
+  "re": "true\\s*coffee|ทรู\\s*คอฟฟี่|ทรูคอฟฟี่",
+  "color": "#e30613"
+ },
+ {
+  "id": "waweecoffee",
+  "name": "Wawee Coffee",
+  "re": "wawee|วาวี",
+  "color": "#a1887f"
+ },
+ {
+  "id": "arabitia",
+  "name": "Arabitia",
+  "re": "arabitia|อราบิเทีย",
+  "color": "#ff8f00"
+ },
+ {
+  "id": "kaizencoffee",
+  "name": "Kaizen Coffee",
+  "re": "kaizen\\s*coffee|ไคเซ็น",
+  "color": "#212121"
+ },
+ {
+  "id": "mezzocoffee",
+  "name": "Mezzo",
+  "re": "^mezzo\\b|เมซโซ่",
+  "color": "#c2185b"
+ },
+ {
+  "id": "rabikacoffee",
+  "name": "Rabika Coffee",
+  "re": "rabika|ราบิก้า",
+  "color": "#6d4c41"
+ },
+ {
+  "id": "casalapin",
+  "name": "Casa Lapin",
+  "re": "casa\\s*lapin|คาซ่า\\s*ลาแปง",
+  "color": "#90a4ae"
+ },
+ {
+  "id": "doitung",
+  "name": "Doi Tung Coffee",
+  "re": "doi\\s*tung|ดอยตุง",
+  "color": "#827717"
+ },
+ {
+  "id": "hopchafe",
+  "name": "Hop Chafe",
+  "re": "hop\\s*chafe|ฮ็อป\\s*ชาเฟ|ฮอป\\s*ชาเฟ",
+  "color": "#f9a825"
+ },
+ {
+  "id": "roastniyom",
+  "name": "Roastniyom Coffee",
+  "re": "roastniyom|กาแฟรสนิยม|^รสนิยม",
+  "color": "#4e342e"
+ },
+ {
+  "id": "pacamara",
+  "name": "Pacamara",
+  "re": "pacamara|พาคามาร่า",
+  "color": "#5d4037"
+ }
+]

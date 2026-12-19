@@ -1,12 +1,5 @@
 [
 {
-"id": "cafeamazon",
-"name": "Café Amazon",
-"wikidata": "Q43247503",
-"color": "#8bc34a",
-"count": 1333
-},
-{
 "id": "coffeelike",
 "name": "Coffee Like",
 "wikidata": "Q55662627",
@@ -322,13 +315,6 @@
 "count": 81
 },
 {
-"id": "blackcanyon",
-"name": "Black Canyon",
-"wikidata": "Q125870828",
-"color": "#3e2723",
-"count": 81
-},
-{
 "id": "boscoffee",
 "name": "Bo's Coffee",
 "wikidata": "Q30591352",
@@ -347,13 +333,6 @@
 "name": "Stolle",
 "wikidata": "Q62502236",
 "color": "#6b8e23",
-"count": 79
-},
-{
-"id": "punthaicoffee",
-"name": "Punthai Coffee",
-"wikidata": "Q140377250",
-"color": "#3f88c5",
 "count": 79
 },
 {
@@ -861,13 +840,6 @@
 "count": 25
 },
 {
-"id": "sp",
-"name": "S&P",
-"wikidata": "Q125872113",
-"color": "#f58231",
-"count": 25
-},
-{
 "id": "mais1cafe",
 "name": "Mais1 Café",
 "wikidata": "Q120041488",
@@ -1092,13 +1064,6 @@
 "count": 16
 },
 {
-"id": "chatramue",
-"name": "ChaTraMue",
-"wikidata": "Q119154445",
-"color": "#911eb4",
-"count": 16
-},
-{
 "id": "q110278626",
 "name": "Брынза",
 "wikidata": "Q110278626",
@@ -1131,13 +1096,6 @@
 "name": "Goeken backen",
 "wikidata": "Q106823580",
 "color": "#b8336a",
-"count": 15
-},
-{
-"id": "chaodoi",
-"name": "Chao Doi",
-"wikidata": "Q118608511",
-"color": "#e6194b",
 "count": 15
 },
 {
@@ -1211,17 +1169,17 @@
 "count": 12
 },
 {
-"id": "flashcoffee",
-"name": "Flash Coffee",
-"wikidata": "Q118627777",
-"color": "#911eb4",
-"count": 12
-},
-{
 "id": "goracopolecam",
 "name": "Gorąco Polecam",
 "wikidata": "Q113228125",
 "color": "#f58231",
+"count": 11
+},
+{
+"id": "chatramue",
+"name": "ChaTraMue",
+"wikidata": "Q119154445",
+"color": "#911eb4",
 "count": 11
 },
 {
@@ -1768,13 +1726,6 @@
 "name": "Foam Coffee",
 "wikidata": "Q141592639",
 "color": "#f032e6",
-"count": 4
-},
-{
-"id": "doro",
-"name": "D'Oro",
-"wikidata": "Q119134832",
-"color": "#1b998b",
 "count": 4
 },
 {

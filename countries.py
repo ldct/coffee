@@ -91,6 +91,12 @@ AUNZ_SELECT = americas_select("coffee|espresso|starbucks|gloria jean|coffee club
                               "\\bd[oô]me\\b|cibo|merlo|di bella|muzz buzz|soul origin|columbus|robert harris|esquires|mojo|altezano|"
                               "coffee culture|cotti|toby''s estate|mccaf[eé]|barista")
 
+# Thailand: amenity=cafe is mostly coffee shops (plus bubble tea, Thai-tea stalls, bakeries and dessert cafés, dropped via exclude_re),
+# so the US selection, with Thai coffee words and chains for fast-food places. Café Amazon (at PTT petrol stations) and Inthanin
+# (Bangchak stations) count: they are the country's biggest coffee chains.
+TH_SELECT = americas_select("coffee|espresso|กาแฟ|คอฟฟี่|starbucks|สตาร์บัคส์|amazon|อเมซอน|punthai|พันธุ์ไทย|black canyon|แบล็คแคนยอน|"
+                            "inthanin|อินทนิล|doi chaang|ดอยช้าง|chao doi|ชาวดอย|wawee|วาวี|arabitia|d''oro|coffee club|dunkin|tom n toms|barista")
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -178,6 +184,25 @@ COUNTRIES = {
         nsi_include=("001", "nz", "053", "009"),
         curated="maps/coffee-nz.curated.json",
         select=AUNZ_SELECT,
+    ),
+    "th": dict(
+        name="Thailand",
+        a3="THA", short="Thailand", center=[101.0, 13.0], zoom=4.9, aggMaxZoom=7, regionNoun="district",
+        boxes=["97.3,5.6,105.7,20.5"],
+        outline="regions",           # union of the districts
+        # amphoe and Bangkok's khet (geoBoundaries gbOpen THA ADM2, Royal Thai Survey Department via OCHA, 2019);
+        # province name from Natural Earth admin-1
+        regions=dict(file="data/boundary/geoBoundaries-THA-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.0025,
+                     presimplify=0.0005,       # 266 MB file
+                     parent=("data/boundary/ne_10m_admin_1_states_provinces.shp", "adm0_a3", "THA", "name"),
+                     parent_rename={"Bangkok Metropolis": "Bangkok"}),
+        nsi_include=("001", "th", "142", "035"),
+        nsi_extra_names=("name:en", "brand:en", "name:th", "brand:th"),
+        prefer_en=True,
+        unicode_names=True,          # keep Thai script; no spaces between words, so longest-prefix matching like Japan
+        branch_prefix="สาขา|branch\\b",   # "คาเฟ่ อเมซอน สาขาบางนา" -> "คาเฟ่ อเมซอน"
+        curated="maps/coffee-th.curated.json",
+        select=TH_SELECT,
     ),
     "fr": dict(
         name="France",
