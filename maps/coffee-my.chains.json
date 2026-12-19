@@ -1,0 +1,322 @@
+[
+{
+"id": "zuscoffee",
+"name": "ZUS Coffee",
+"wikidata": "Q110811473",
+"color": "#1a237e",
+"count": 285,
+"logo": "/logos/zuscoffee.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 251,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "coffeebean",
+"name": "The Coffee Bean & Tea Leaf",
+"wikidata": "Q1141384",
+"color": "#5c2d91",
+"count": 114,
+"logo": "/logos/coffeebean.png"
+},
+{
+"id": "oldtownwhitecoffee",
+"name": "OldTown White Coffee",
+"wikidata": "Q7085308",
+"color": "#a0522d",
+"count": 90,
+"logo": "/logos/oldtownwhitecoffee.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 52,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "luckincoffee",
+"name": "Luckin Coffee",
+"wikidata": "Q56811344",
+"color": "#f58231",
+"count": 34,
+"logo": "/logos/luckincoffee.png"
+},
+{
+"id": "baskbearcoffee",
+"name": "Bask Bear Coffee",
+"color": "#f4b400",
+"count": 26,
+"logo": "/logos/baskbearcoffee.png"
+},
+{
+"id": "richiamocoffee",
+"name": "Richiamo Coffee",
+"color": "#4e342e",
+"count": 24,
+"logo": "/logos/richiamocoffee.png"
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 23,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "sanfranciscocoffee",
+"name": "San Francisco Coffee",
+"color": "#b5121b",
+"count": 20,
+"logo": "/logos/sanfranciscocoffee.png"
+},
+{
+"id": "bigappledonuts",
+"name": "Big Apple Donuts & Coffee",
+"color": "#e53935",
+"count": 17,
+"logo": "/logos/bigappledonuts.png"
+},
+{
+"id": "gigicoffee",
+"name": "Gigi Coffee",
+"color": "#e91e63",
+"count": 16
+},
+{
+"id": "kenangancoffee",
+"name": "Kenangan Coffee",
+"wikidata": "Q97221992",
+"color": "#aaffc3",
+"count": 16,
+"logo": "/logos/kenangancoffee.png"
+},
+{
+"id": "kopisaigon",
+"name": "Kopi Saigon",
+"color": "#d32f2f",
+"count": 15
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 12,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "obriens",
+"name": "O'Briens",
+"wikidata": "Q7071686",
+"color": "#00843d",
+"count": 12,
+"logo": "/logos/obriens.png"
+},
+{
+"id": "heandshecoffee",
+"name": "He & She Coffee",
+"color": "#ad1457",
+"count": 11
+},
+{
+"id": "hometownhainancoffee",
+"name": "Hometown Hainan Coffee",
+"color": "#795548",
+"count": 11,
+"logo": "/logos/hometownhainancoffee.png"
+},
+{
+"id": "lmyorientalkopi",
+"name": "Oriental Kopi",
+"color": "#c56a3a",
+"local": true,
+"count": 8,
+"logo": "/logos/lmyorientalkopi.png"
+},
+{
+"id": "dome",
+"name": "Dome",
+"wikidata": "Q5289995",
+"color": "#8b1a1a",
+"count": 8
+},
+{
+"id": "hwccoffee",
+"name": "HWC Coffee",
+"color": "#2e7d32",
+"count": 6
+},
+{
+"id": "lmykopitanclassic",
+"name": "Kopitan Classic",
+"color": "#3cb44b",
+"local": true,
+"count": 6
+},
+{
+"id": "jcodonuts",
+"name": "J.CO Donuts & Coffee",
+"wikidata": "Q4260444",
+"color": "#7d5ba6",
+"count": 5,
+"logo": "/logos/jcodonuts.png"
+},
+{
+"id": "feekacoffee",
+"name": "Feeka Coffee Roasters",
+"color": "#212121",
+"count": 4
+},
+{
+"id": "kluangrailcoffee",
+"name": "Kluang Rail Coffee",
+"color": "#33691e",
+"count": 4
+},
+{
+"id": "lmyhailamkopitiam",
+"name": "Hailam Kopitiam",
+"color": "#42d4f4",
+"local": true,
+"count": 4
+},
+{
+"id": "lmykopyjam",
+"name": "Kopyjam",
+"color": "#aaffc3",
+"local": true,
+"count": 4
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#f032e6",
+"count": 4,
+"logo": "/logos/arabica.png"
+},
+{
+"id": "cotticoffee",
+"name": "Cotti Coffee",
+"wikidata": "Q123370986",
+"color": "#0033a0",
+"count": 4
+},
+{
+"id": "lmybangikopitiam",
+"name": "Bangi Kopitiam",
+"color": "#ffd8b1",
+"local": true,
+"count": 3
+},
+{
+"id": "lmybingcoffee",
+"name": "Bing Coffee",
+"color": "#ffd8b1",
+"local": true,
+"count": 3
+},
+{
+"id": "lmycafemesra",
+"name": "Cafe Mesra",
+"color": "#9a6324",
+"local": true,
+"count": 3
+},
+{
+"id": "lmydojo",
+"name": "DOJO",
+"color": "#9a6324",
+"local": true,
+"count": 3
+},
+{
+"id": "lmydoszcoffee",
+"name": "Dosz Coffee",
+"color": "#000075",
+"local": true,
+"count": 3
+},
+{
+"id": "lmykhingcafe",
+"name": "Khing Cafe",
+"color": "#4363d8",
+"local": true,
+"count": 3
+},
+{
+"id": "lmykoppiku",
+"name": "Koppiku",
+"color": "#808000",
+"local": true,
+"count": 3
+},
+{
+"id": "lmymiyakoricoffee",
+"name": "Miyakori Coffee",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lmyroastandcoffee",
+"name": "Roast & Coffee",
+"color": "#4363d8",
+"local": true,
+"count": 3
+},
+{
+"id": "lmythecoffeecode",
+"name": "The Coffee Code",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "blackcanyon",
+"name": "Black Canyon",
+"wikidata": "Q125870828",
+"color": "#a9a9a9",
+"count": 3,
+"logo": "/logos/blackcanyon.png"
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 3,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "jamaicablue",
+"name": "Jamaica Blue",
+"wikidata": "Q24965819",
+"color": "#2f4f4f",
+"count": 3,
+"logo": "/logos/jamaicablue.png"
+},
+{
+"id": "cafeamazon",
+"name": "Café Amazon",
+"wikidata": "Q43247503",
+"color": "#bfef45",
+"count": 3,
+"logo": "/logos/cafeamazon.png"
+},
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#6d1f37",
+"count": 3,
+"logo": "/logos/costa.png"
+}
+]

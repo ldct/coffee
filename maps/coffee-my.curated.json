@@ -1,0 +1,74 @@
+[
+ {
+  "id": "sanfranciscocoffee",
+  "name": "San Francisco Coffee",
+  "color": "#b5121b",
+  "re": "san francisco coffee|\\bsfc\\b"
+ },
+ {
+  "id": "richiamocoffee",
+  "name": "Richiamo Coffee",
+  "color": "#4e342e",
+  "re": "richiamo"
+ },
+ {
+  "id": "baskbearcoffee",
+  "name": "Bask Bear Coffee",
+  "color": "#f4b400",
+  "re": "bask ?bear"
+ },
+ {
+  "id": "gigicoffee",
+  "name": "Gigi Coffee",
+  "color": "#e91e63",
+  "re": "gigi coffee"
+ },
+ {
+  "id": "kopisaigon",
+  "name": "Kopi Saigon",
+  "color": "#d32f2f",
+  "re": "kopi saigon"
+ },
+ {
+  "id": "hwccoffee",
+  "name": "HWC Coffee",
+  "color": "#2e7d32",
+  "re": "hwc\\b"
+ },
+ {
+  "id": "hometownhainancoffee",
+  "name": "Hometown Hainan Coffee",
+  "color": "#795548",
+  "re": "hometown hainan"
+ },
+ {
+  "id": "pakhailamkopitiam",
+  "name": "Pak Hailam Kopitiam",
+  "color": "#bf360c",
+  "re": "pak hailam"
+ },
+ {
+  "id": "kluangrailcoffee",
+  "name": "Kluang Rail Coffee",
+  "color": "#33691e",
+  "re": "kluang rail"
+ },
+ {
+  "id": "bigappledonuts",
+  "name": "Big Apple Donuts & Coffee",
+  "color": "#e53935",
+  "re": "big apple"
+ },
+ {
+  "id": "heandshecoffee",
+  "name": "He & She Coffee",
+  "color": "#ad1457",
+  "re": "he ?(&|and) ?she"
+ },
+ {
+  "id": "feekacoffee",
+  "name": "Feeka Coffee Roasters",
+  "color": "#212121",
+  "re": "feeka"
+ }
+]

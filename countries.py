@@ -119,6 +119,39 @@ WHERE ((amenity = 'cafe' AND (coffee OR (NOT list_has_any(cz, ['bubble_tea','mil
   AND NOT regexp_matches(txt, ?)
 """
 
+# Malaysia: amenity=cafe is mostly coffee shops, but also bubble tea and milk tea (Tealive, Chagee, Mixue…), dessert and bingsu
+# cafés, kopitiams and other eateries. "Kopitiam" / "kedai kopi" / 茶室 literally mean "coffee shop": a café with such a name is a
+# traditional coffee shop and counts (and so do kopitiam chains such as OldTown White Coffee anywhere). Other cafés are left out if
+# the name says tea, dessert, juice etc. or it looks like an eatery (restoran, warung, kantin, nasi…, or a food cuisine without
+# coffee_shop), unless the name also says coffee / kopi. Fast food and restaurants count only if the name says coffee or kopi
+# beyond the generic "kopitiam" (Malaysian restaurants tagged cuisine=coffee_shop are mostly kopitiam eateries) or they are a
+# coffee chain (Dunkin', J.CO, Big Apple Donuts & Coffee, Hometown Hainan Coffee). Secret Recipe (cakes and meals), Krispy Kreme,
+# bakeries, convenience-store and petrol-station coffee (deli2go, Mesra) are left out via exclude_re.
+MY_KOPITIAM = "kopi ?tia[mn]|kedai kopi|warung kopi|茶室|茶餐|咖啡店|咖啡室|coffee ?shop"
+MY_COFFEE = "coffee|\\bkof+[iy]|\\bkop+[iy]|ngopi|kahwa|c[aà] ?ph[eê]|espresso|latte\\b|barista|咖啡|珈琲|starbucks|\\bzus\\b|" \
+            "luckin|cotti|tomoro|kenangan|bask bear|old ?town white|pak hailam|hailam kopi|richiamo|\\bhwc\\b|tim hortons|arabica|dunkin|j\\.? ?co\\b|" \
+            "big apple|mccaf[eé]|gloria jean|o''briens|\\bcosta\\b|\\bd[oô]me\\b"
+MY_EATERY = "restoran|restaurant|warung|gerai|kantin|canteen|kafeteria|cafeteria|cafetería|dewan makan|medan selera|food ?court|" \
+            "kedai makan|nasi|\\bmee\\b|mee ?sup|\\bmi\\b|bihun|kuey ?teow|koay ?teow|laksa|porridge|bubur|roti canai|capati|chapati|" \
+            "tosai|thosai|satay|\\bsate\\b|seafood|ikan bakar|\\bbbq\\b|steamboat|burger|pizza|sushi|ramen|claypot|tom ?yam|bak kut teh|" \
+            "dim sum|chicken rice|noodle|udang|ikan|ketam|\\bcrab\\b|ayam|daging|lontong|briyani|biryani|mamak|koperasi|grocery|mart\\b|饭|面|粥|菜|肉"
+MY_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois),
+s AS (SELECT *, regexp_matches(regexp_replace(txt, '{MY_KOPITIAM}', '', 'g'), '{MY_COFFEE}') coffee,
+             regexp_matches(txt, '{MY_KOPITIAM}') kopitiam FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (coffee OR kopitiam
+                              OR (NOT list_has_any(cz, ['bubble_tea','milk_tea','tea','ice_cream','juice','dessert','frozen_yogurt'])
+                                  AND (list_contains(cz,'coffee_shop') OR NOT list_has_any(cz, ['malaysian','chinese','regional','local','indian','mamak',
+                                       'noodle','chicken','seafood','thai','japanese','korean','burger','pizza','asian','nasi_lemak','rice','halal']))
+                                  AND coalesce(shop,'') NOT IN ('beverages','tea')
+                                  AND NOT regexp_matches(txt, '\\btea\\b|tea$|\\bteh\\b|\\bcha\\b|milk ?tea|bubble|boba|dessert|bingsu|cendol|ais kacang|tong sui|糖水|茶|奶|冰|\\b(?:{MY_EATERY})'))))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND coffee))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 # Taiwan: amenity=cafe is mostly coffee shops, but also the hand-shaken tea / bubble tea shops that are on every corner (50 Lan,
 # CoCo, Ching Shin…), breakfast shops, shaved-ice and dessert places. Places whose name says tea (茶, "tea"), juice, ice, breakfast
 # etc. are left out unless it also says coffee; tea brands without such a word are in exclude_re. amenity=cafe + shop=beverages
@@ -273,6 +306,19 @@ COUNTRIES = {
         nsi_include=("001", "ph", "142", "035"),
         curated="maps/coffee-ph.curated.json",
         select=PH_SELECT,
+    ),
+    "my": dict(
+        name="Malaysia",
+        a3="MYS", short="Malaysia", center=[109.5, 4.0], zoom=5.0, aggMaxZoom=7, regionNoun="district",
+        boxes=["99.6,1.2,104.6,6.8", "109.5,0.8,119.3,7.4"],     # Peninsular Malaysia; Sabah, Sarawak, Labuan
+        outline="regions",           # union of the districts (they follow the coastline)
+        # geoBoundaries gbOpen MYS ADM2 (citypopulation.de, 2020): 159 districts + Putrajaya cut out of Sepang; labels
+        # "Petaling, Selangor", federal territories "Kuala Lumpur" (prep_my_boundary.py)
+        regions=dict(file="data/boundary/my-districts.geojson", label="{label}", simplify=0.002),
+        nsi_include=("001", "my", "142", "035"),
+        name_prefix="restoran|restaurant|kedai kopi|kedai makanan dan minuman|kedai makanan|kafe|warung",   # "Restoran OldTown White Coffee"
+        curated="maps/coffee-my.curated.json",
+        select=MY_SELECT,
     ),
     "fr": dict(
         name="France",

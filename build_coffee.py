@@ -12,6 +12,7 @@ GENERIC = set(ov["generic_tokens"])
 UNI = C.get("unicode_names", False)
 BRANCH = C.get("branch_suffix", "店|号店|支店")   # (unicode_names) branch suffixes: "渋谷店", "강남점"
 BRANCH_PRE = C.get("branch_prefix")             # (unicode_names) words that start a branch name, dropped with the rest: "สาขา…" (Thai "branch …")
+NAME_PRE = C.get("name_prefix")                 # generic words in front of the name, dropped when normalising: "Restoran …", "Kedai Kopi …" (Malaysia)
 MERGE = ov.get("merge", {})            # duplicate wikidata ids for one brand -> canonical id
 NOT_CHAINS = set(ov.get("not_chains", []))
 EXACT_ONLY = set(ov.get("exact_only", []))   # (Japan) brand names that are also generic words: no prefix matching
@@ -22,7 +23,8 @@ def norm(s):
     s = re.sub(r"\s+[-–@|(].*$", "", s)                          # "Commonplace Coffee - Nova Place" -> "Commonplace Coffee"
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("&", " and ")
     s = re.sub(r"[^a-z0-9 ]+", "", s.replace("'", ""))
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    return re.sub(rf"^({NAME_PRE}) (?=\S)", "", s) if NAME_PRE else s
 ascii_norm = norm
 if UNI:
     def norm(s):              # keep kana/kanji: NFKC (full-width -> ASCII), drop branch suffixes, punctuation and CJK spacing
@@ -35,7 +37,8 @@ if UNI:
         s = s.lower().replace("&", " and ").replace("'", "").replace("’", "")
         s = re.sub(r"[^\w\u0e00-\u0e7f ]+", "", s)                     # also drops ・ (katakana middle dot); keeps Thai vowel/tone marks
         s = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", s)       # "エクセルシオール カフェ" -> "エクセルシオールカフェ"
-        return re.sub(r"\s+", " ", s).strip()
+        s = re.sub(r"\s+", " ", s).strip()
+        return re.sub(rf"^({NAME_PRE}) (?=\S)", "", s) if NAME_PRE else s
 
 con = duckdb.connect(f"data/{cc}.duckdb", read_only=True)
 df = con.sql(C["select"], params=[ov["exclude_re"]]).df()

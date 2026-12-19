@@ -168,18 +168,18 @@
 "count": 128
 },
 {
-"id": "ikea",
-"name": "IKEA",
-"wikidata": "Q54078",
-"color": "#6b8e23",
-"count": 120
-},
-{
 "id": "aromakava",
 "name": "Aroma Kava",
 "wikidata": "Q102175745",
 "color": "#6a1b9a",
 "count": 118
+},
+{
+"id": "ikea",
+"name": "IKEA",
+"wikidata": "Q54078",
+"color": "#6b8e23",
+"count": 115
 },
 {
 "id": "mannercoffee",
@@ -214,13 +214,6 @@
 "name": "Wild Bean Cafe",
 "wikidata": "Q61804826",
 "color": "#42d4f4",
-"count": 96
-},
-{
-"id": "oldtownwhitecoffee",
-"name": "OldTown White Coffee",
-"wikidata": "Q7085308",
-"color": "#f58231",
 "count": 96
 },
 {
@@ -728,13 +721,6 @@
 "count": 27
 },
 {
-"id": "paul",
-"name": "Paul",
-"wikidata": "Q3370417",
-"color": "#808000",
-"count": 26
-},
-{
 "id": "arabicaw",
 "name": "Arabica",
 "wikidata": "Q115987749",
@@ -761,6 +747,13 @@
 "wikidata": "Q794636",
 "color": "#b8336a",
 "count": 26
+},
+{
+"id": "paul",
+"name": "Paul",
+"wikidata": "Q3370417",
+"color": "#808000",
+"count": 25
 },
 {
 "id": "haferkater",
@@ -1267,13 +1260,6 @@
 "count": 8
 },
 {
-"id": "chatramue",
-"name": "ChaTraMue",
-"wikidata": "Q119154445",
-"color": "#911eb4",
-"count": 8
-},
-{
 "id": "castano",
 "name": "Castaño",
 "wikidata": "Q5049629",
@@ -1621,6 +1607,13 @@
 "name": "Теремок",
 "wikidata": "Q4455593",
 "color": "#b8336a",
+"count": 4
+},
+{
+"id": "chatramue",
+"name": "ChaTraMue",
+"wikidata": "Q119154445",
+"color": "#911eb4",
 "count": 4
 },
 {
