@@ -36,7 +36,7 @@ tippecanoe -o web/coffee/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
 
 # 5. pages, then serve web/ with anything that supports range requests
 python make_pages.py
-busybox httpd -f -p 8000 -h web
+(cd serve && go build -o coffeeserve .) && serve/coffeeserve -addr :8000 -dir web   # keep-alive, Range, gzip
 ```
 
 Files needed in `data/` (not in git):
