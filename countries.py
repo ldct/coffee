@@ -75,6 +75,13 @@ MX_SELECT = americas_select("coffee|espresso|cafeter[ií]a|starbucks|cielito que
 UKIE_SELECT = americas_select("coffee|espresso|costa|starbucks|caff[eè] nero|pret a manger|\\bpret\\b|black sheep|esquires|muffin break|"
                               "tim hortons|joe & the juice|joe and the juice|insomnia|butlers|bewley|coffee angel|o''briens|puccino")
 
+# South Korea: amenity=cafe is mostly coffee shops, but also study cafés, kids' cafés (indoor playgrounds), board-game, room
+# and animal cafés, bingsu/dessert cafés and bubble tea (exclude_re). Fast food / restaurants count if they say coffee or are a coffee
+# chain (Dunkin', Ediya…); not for "카페" alone, which restaurants use too (분식카페, snack bars).
+KR_SELECT = JP_SELECT.replace("list_contains(cz,'coffee_shop')))\n  AND coalesce(shop,'')",
+    "(list_contains(cz,'coffee_shop') OR regexp_matches(txt, 'coffee|espresso|커피|starbucks|스타벅스|dunkin|던킨|ediya|이디야|빽다방|투썸|twosome'))))\n  AND coalesce(shop,'')")
+assert KR_SELECT != JP_SELECT
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -122,8 +129,24 @@ COUNTRIES = {
         nsi_extra_names=("name:en", "brand:en", "name:ja", "brand:ja"),
         prefer_en=True,              # chain display names from NSI brand:en / name:en
         unicode_names=True,          # keep kana/kanji when normalising names
+        branch_suffix="店|号店|支店",   # "ドトール 渋谷店" -> "ドトール"
         curated="maps/coffee-jp.curated.json",
         select=JP_SELECT,
+    ),
+    "kr": dict(
+        name="South Korea",
+        a3="KOR", short="South Korea", center=[127.8, 35.9], zoom=5.8, aggMaxZoom=7, regionNoun="si/gun/gu",
+        boxes=["124.5,33,131.0,38.7"],
+        outline="regions",           # union of the si/gun/gu
+        # KOSTAT (SGIS) 2018 si/gun/gu, with the big cities' non-autonomous gu; English labels (prep_kr_boundary.py)
+        regions=dict(file="data/boundary/kostat-KR-SGG2018.geojson", label="{label}", simplify=0.002),
+        nsi_include=("001", "kr", "142", "030"),
+        nsi_extra_names=("name:en", "brand:en", "name:ko", "brand:ko"),
+        prefer_en=True,
+        unicode_names=True,          # keep Hangul when normalising names
+        branch_suffix="점|지점|본점",   # "메가MGC커피 강남점" -> "메가MGC커피"
+        curated="maps/coffee-kr.curated.json",
+        select=KR_SELECT,
     ),
     "fr": dict(
         name="France",

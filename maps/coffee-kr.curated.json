@@ -1,0 +1,134 @@
+[
+ {
+  "id": "bombom",
+  "name": "Cafe Bombom",
+  "re": "카페\\s*봄봄|^봄봄$|cafe\\s*bombom",
+  "color": "#ff8fab"
+ },
+ {
+  "id": "manwolgyeong",
+  "name": "Manwolgyeong",
+  "re": "만월경",
+  "color": "#2c3e75"
+ },
+ {
+  "id": "cheongjadabang",
+  "name": "Cheongja Dabang",
+  "re": "청자다방",
+  "color": "#2a9d8f"
+ },
+ {
+  "id": "joseondabang",
+  "name": "Joseon Dabang",
+  "re": "조선다방",
+  "color": "#9c6644"
+ },
+ {
+  "id": "theliter",
+  "name": "The Liter",
+  "re": "더\\s*리터|the\\s*liter",
+  "color": "#e76f51"
+ },
+ {
+  "id": "bluepot",
+  "name": "Blue Pot",
+  "re": "블루포트|blue\\s*pot",
+  "color": "#1d70b8"
+ },
+ {
+  "id": "artisee",
+  "name": "Artisée",
+  "re": "아티제|artis[eé]e",
+  "color": "#b08d57"
+ },
+ {
+  "id": "mangosix",
+  "name": "Mango Six",
+  "re": "망고식스|mango\\s*six",
+  "color": "#f4a300"
+ },
+ {
+  "id": "coffeemama",
+  "name": "Coffee Mama",
+  "re": "커피\\s*마마|coffee\\s*mama",
+  "color": "#7b2d26"
+ },
+ {
+  "id": "mocambo",
+  "name": "Mocambo",
+  "re": "모캄보|mocambo",
+  "color": "#5e3023"
+ },
+ {
+  "id": "eupcheonri382",
+  "name": "Eupcheonri 382",
+  "re": "읍천리\\s*382",
+  "color": "#3a5a40"
+ },
+ {
+  "id": "coffeeny",
+  "name": "Coffeenie",
+  "re": "커피니|coffeen(ie|y)",
+  "color": "#d62828"
+ },
+ {
+  "id": "musindabang",
+  "name": "Muin Dabang",
+  "re": "무인\\s*다방",
+  "color": "#6c757d"
+ },
+ {
+  "id": "paranmanjan",
+  "name": "Paran Manjan",
+  "re": "파란만잔",
+  "color": "#3a86ff"
+ },
+ {
+  "id": "pandorothy",
+  "name": "Pandorothy",
+  "re": "팬도로시|pandorothy",
+  "color": "#ff006e"
+ },
+ {
+  "id": "dutchnbean",
+  "name": "Dutch & Bean",
+  "re": "더치\\s*(앤|&)\\s*빈|dutch\\s*(&|and|n)\\s*bean",
+  "color": "#8338ec"
+ },
+ {
+  "id": "caffetiamo",
+  "name": "Caffé Tiamo",
+  "re": "카페\\s*띠아모|caff?[eé]\\s*tiamo",
+  "color": "#c9184a"
+ },
+ {
+  "id": "nineblock",
+  "name": "Nine Block",
+  "re": "나인\\s*블럭|nine\\s*block",
+  "color": "#344e41"
+ },
+ {
+  "id": "blueshark",
+  "name": "Blue Shark",
+  "re": "블루\\s*샥|blue\\s*shark",
+  "color": "#0096c7"
+ },
+ {
+  "id": "grazie",
+  "name": "Grazie",
+  "re": "그라찌에|grazie",
+  "color": "#6f1d1b"
+ },
+ {
+  "id": "masscoffee",
+  "name": "Mass Coffee",
+  "re": "매스\\s*커피|mass\\s*coffee",
+  "color": "#495057"
+ },
+ {
+  "id": "frankcoffeeinbar",
+  "name": "Frank Coffeein Bar",
+  "re": "프랭크\\s*커핀\\s*바|frank\\s*coffee",
+  "color": "#e09f3e"
+ }
+]

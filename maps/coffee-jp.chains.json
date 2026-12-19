@@ -438,7 +438,8 @@
 "name": "Costa",
 "wikidata": "Q608845",
 "color": "#6d1f37",
-"count": 5
+"count": 5,
+"logo": "/logos/costa.png"
 },
 {
 "id": "godiva",
@@ -651,7 +652,8 @@
 "name": "% Arabica",
 "wikidata": "Q107639197",
 "color": "#f032e6",
-"count": 4
+"count": 4,
+"logo": "/logos/arabica.png"
 },
 {
 "id": "mccafe",

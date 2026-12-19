@@ -1,0 +1,596 @@
+[
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 1022,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "megacoffee",
+"name": "Mega MGC Coffee",
+"wikidata": "Q120998343",
+"color": "#f6c500",
+"count": 539,
+"logo": "/logos/megacoffee.png"
+},
+{
+"id": "ediyacoffee",
+"name": "Ediya Coffee",
+"wikidata": "Q12611298",
+"color": "#1b2f6e",
+"count": 511,
+"logo": "/logos/ediyacoffee.png"
+},
+{
+"id": "atwosomeplace",
+"name": "A Twosome Place",
+"wikidata": "Q12621301",
+"color": "#8b0f2a",
+"count": 404,
+"logo": "/logos/atwosomeplace.png"
+},
+{
+"id": "composecoffee",
+"name": "Compose Coffee",
+"wikidata": "Q120997937",
+"color": "#3a3a3a",
+"count": 306,
+"logo": "/logos/composecoffee.png"
+},
+{
+"id": "paikscoffee",
+"name": "Paik's Coffee",
+"wikidata": "Q55730575",
+"color": "#f08c00",
+"count": 230,
+"logo": "/logos/paikscoffee.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 157,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "hollysw",
+"name": "Hollys Coffee",
+"wikidata": "Q12624386",
+"color": "#e2231a",
+"count": 133,
+"logo": "/logos/hollysw.png"
+},
+{
+"id": "theventi",
+"name": "The Venti",
+"wikidata": "Q120998398",
+"color": "#6a3d9a",
+"count": 110
+},
+{
+"id": "caffepascucci",
+"name": "Caffè Pascucci",
+"wikidata": "Q5017191",
+"color": "#1f4e9c",
+"count": 110,
+"logo": "/logos/caffepascucci.png"
+},
+{
+"id": "angelinuscoffee",
+"name": "Angel-in-us Coffee",
+"wikidata": "Q12606781",
+"color": "#a0522d",
+"count": 100
+},
+{
+"id": "coffeebean",
+"name": "The Coffee Bean & Tea Leaf",
+"wikidata": "Q1141384",
+"color": "#5c2d91",
+"count": 87,
+"logo": "/logos/coffeebean.png"
+},
+{
+"id": "tomntoms",
+"name": "Tom N Toms",
+"wikidata": "Q18142418",
+"color": "#6b3e26",
+"count": 85
+},
+{
+"id": "caffebene",
+"name": "Caffe Bene",
+"wikidata": "Q5017149",
+"color": "#6d1b7b",
+"count": 66,
+"logo": "/logos/caffebene.png"
+},
+{
+"id": "tenpercentcoffee",
+"name": "Tenpercent Coffee",
+"wikidata": "Q124309804",
+"color": "#3f88c5",
+"count": 53,
+"logo": "/logos/tenpercentcoffee.png"
+},
+{
+"id": "yogerpresso",
+"name": "Yogerpresso",
+"wikidata": "Q28699804",
+"color": "#e85d9e",
+"count": 46
+},
+{
+"id": "mammothcoffee",
+"name": "Mammoth Coffee",
+"wikidata": "Q120998386",
+"color": "#c56a3a",
+"count": 45,
+"logo": "/logos/mammothcoffee.png"
+},
+{
+"id": "paulbassett",
+"name": "Paul Bassett",
+"wikidata": "Q30674569",
+"color": "#2f2f2f",
+"count": 36
+},
+{
+"id": "banapresso",
+"name": "Banapresso",
+"wikidata": "Q120998331",
+"color": "#ef4b5c",
+"count": 33,
+"logo": "/logos/banapresso.png"
+},
+{
+"id": "vanadacoffee",
+"name": "Vanada Coffee",
+"wikidata": "Q109458170",
+"color": "#800000",
+"count": 29
+},
+{
+"id": "cafedroptop",
+"name": "Cafe Droptop",
+"wikidata": "Q28699799",
+"color": "#000075",
+"count": 28
+},
+{
+"id": "lkr33ceb591",
+"name": "하이오커피",
+"color": "#6b8e23",
+"local": true,
+"count": 25
+},
+{
+"id": "coffeebay",
+"name": "Coffeebay",
+"wikidata": "Q61092211",
+"color": "#808000",
+"count": 22
+},
+{
+"id": "lkr1fcab3fb",
+"name": "하삼동커피",
+"color": "#000075",
+"local": true,
+"count": 21
+},
+{
+"id": "theliter",
+"name": "The Liter",
+"color": "#e76f51",
+"count": 19
+},
+{
+"id": "bombom",
+"name": "Cafe Bombom",
+"color": "#ff8fab",
+"count": 18,
+"logo": "/logos/bombom.png"
+},
+{
+"id": "cheongjadabang",
+"name": "Cheongja Dabang",
+"color": "#2a9d8f",
+"count": 18
+},
+{
+"id": "coffeesmith",
+"name": "Coffeesmith",
+"wikidata": "Q120998545",
+"color": "#469990",
+"count": 18
+},
+{
+"id": "coffeemama",
+"name": "Coffee Mama",
+"color": "#7b2d26",
+"count": 16,
+"logo": "/logos/coffeemama.png"
+},
+{
+"id": "lkr321bd57b",
+"name": "우지커피",
+"color": "#ffd8b1",
+"local": true,
+"count": 16,
+"logo": "/logos/lkr321bd57b.png"
+},
+{
+"id": "lkr281d2282",
+"name": "벌크커피",
+"color": "#4363d8",
+"local": true,
+"count": 15
+},
+{
+"id": "coffeeny",
+"name": "Coffeenie",
+"color": "#d62828",
+"count": 14
+},
+{
+"id": "lkr5a26882a",
+"name": "백억커피",
+"color": "#800000",
+"local": true,
+"count": 13
+},
+{
+"id": "manwolgyeong",
+"name": "Manwolgyeong",
+"color": "#2c3e75",
+"count": 12
+},
+{
+"id": "lkr8f868f3d",
+"name": "감성커피",
+"color": "#e6194b",
+"local": true,
+"count": 12
+},
+{
+"id": "lkrba6c697e",
+"name": "달리는커피",
+"color": "#469990",
+"local": true,
+"count": 12
+},
+{
+"id": "artisee",
+"name": "Artisée",
+"color": "#b08d57",
+"count": 11
+},
+{
+"id": "bluepot",
+"name": "Blue Pot",
+"color": "#1d70b8",
+"count": 11
+},
+{
+"id": "joseondabang",
+"name": "Joseon Dabang",
+"color": "#9c6644",
+"count": 11
+},
+{
+"id": "lkred76453e",
+"name": "토프레소",
+"color": "#aaffc3",
+"local": true,
+"count": 11
+},
+{
+"id": "lkr616f95d7",
+"name": "셀렉토커피",
+"color": "#aaffc3",
+"local": true,
+"count": 10
+},
+{
+"id": "paranmanjan",
+"name": "Paran Manjan",
+"color": "#3a86ff",
+"count": 9
+},
+{
+"id": "lkr40faf522",
+"name": "봉명동내커피",
+"color": "#aaffc3",
+"local": true,
+"count": 9
+},
+{
+"id": "mangosix",
+"name": "Mango Six",
+"color": "#f4a300",
+"count": 8
+},
+{
+"id": "lkr4f8b714b",
+"name": "마실커피",
+"color": "#ffd8b1",
+"local": true,
+"count": 8
+},
+{
+"id": "lkr20291082",
+"name": "테라커피",
+"color": "#e6beff",
+"local": true,
+"count": 8
+},
+{
+"id": "lkr088782ed",
+"name": "포트캔커피",
+"color": "#4363d8",
+"local": true,
+"count": 8,
+"logo": "/logos/lkr088782ed.png"
+},
+{
+"id": "lkr70cdd05a",
+"name": "핸즈커피",
+"color": "#ffd8b1",
+"local": true,
+"count": 8
+},
+{
+"id": "mocambo",
+"name": "Mocambo",
+"color": "#5e3023",
+"count": 7
+},
+{
+"id": "lkrf9ce0c23",
+"name": "커피명가",
+"color": "#4363d8",
+"local": true,
+"count": 7
+},
+{
+"id": "lkrbc92a5b1",
+"name": "커스텀커피",
+"color": "#fabed4",
+"local": true,
+"count": 7
+},
+{
+"id": "dalkommcoffee",
+"name": "Dal.komm Coffee",
+"wikidata": "Q120997961",
+"color": "#2bb3a6",
+"count": 7
+},
+{
+"id": "caffetiamo",
+"name": "Caffé Tiamo",
+"color": "#c9184a",
+"count": 6
+},
+{
+"id": "eupcheonri382",
+"name": "Eupcheonri 382",
+"color": "#3a5a40",
+"count": 6
+},
+{
+"id": "lkr145753e3",
+"name": "커피플라워",
+"color": "#e6194b",
+"local": true,
+"count": 6
+},
+{
+"id": "bluebottle",
+"name": "Blue Bottle Coffee",
+"wikidata": "Q4928917",
+"color": "#00a3e0",
+"count": 6
+},
+{
+"id": "dutchnbean",
+"name": "Dutch & Bean",
+"color": "#8338ec",
+"count": 5
+},
+{
+"id": "nineblock",
+"name": "Nine Block",
+"color": "#344e41",
+"count": 5
+},
+{
+"id": "lkr3b281fc1",
+"name": "나우커피",
+"color": "#3cb44b",
+"local": true,
+"count": 5
+},
+{
+"id": "lkrea73576a",
+"name": "디에떼에스프레소",
+"color": "#3cb44b",
+"local": true,
+"count": 5
+},
+{
+"id": "lkr9caa20e3",
+"name": "만랩커피",
+"color": "#3cb44b",
+"local": true,
+"count": 5
+},
+{
+"id": "lkr05882e08",
+"name": "커피사피엔스",
+"color": "#dcbeff",
+"local": true,
+"count": 5
+},
+{
+"id": "lkr75fdfdd6",
+"name": "커피스토리",
+"color": "#e6194b",
+"local": true,
+"count": 5
+},
+{
+"id": "lkr6ecb316e",
+"name": "에슬로우 커피",
+"color": "#42d4f4",
+"local": true,
+"count": 5
+},
+{
+"id": "lkrb894568f",
+"name": "에이바우트커피",
+"color": "#fabed4",
+"local": true,
+"count": 5
+},
+{
+"id": "lkr8a2839e7",
+"name": "컵오브커피",
+"color": "#42d4f4",
+"local": true,
+"count": 5
+},
+{
+"id": "lkr7cafd665",
+"name": "트리플에이커피",
+"color": "#f58231",
+"local": true,
+"count": 5
+},
+{
+"id": "blueshark",
+"name": "Blue Shark",
+"color": "#0096c7",
+"count": 4,
+"logo": "/logos/blueshark.png"
+},
+{
+"id": "pandorothy",
+"name": "Pandorothy",
+"color": "#ff006e",
+"count": 4
+},
+{
+"id": "lkre2de28c4",
+"name": "곰에스프레소",
+"color": "#4363d8",
+"local": true,
+"count": 4
+},
+{
+"id": "lkrd4167ea5",
+"name": "마린 커피",
+"color": "#dcbeff",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr62e7575b",
+"name": "모리커피",
+"color": "#e6194b",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr5cc110b0",
+"name": "몬스터커피",
+"color": "#3cb44b",
+"local": true,
+"count": 4
+},
+{
+"id": "lkrfa7004da",
+"name": "브리즈커피",
+"color": "#a9a9a9",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr0f52d573",
+"name": "카멜커피",
+"color": "#42d4f4",
+"local": true,
+"count": 4
+},
+{
+"id": "lkraf97121f",
+"name": "코너커피",
+"color": "#800000",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr321d98de",
+"name": "테라로사커피",
+"color": "#e6194b",
+"local": true,
+"count": 4
+},
+{
+"id": "lkra920066d",
+"name": "프롬하츠커피",
+"color": "#f58231",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr8ad927c7",
+"name": "해머스미스커피컴퍼니",
+"color": "#aaffc3",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr52df9f7b",
+"name": "커피허브",
+"color": "#42d4f4",
+"local": true,
+"count": 4
+},
+{
+"id": "lkr1832f559",
+"name": "힘이나는커피생활",
+"color": "#911eb4",
+"local": true,
+"count": 4
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 4,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "frankcoffeeinbar",
+"name": "Frank Coffeein Bar",
+"color": "#e09f3e",
+"count": 3
+},
+{
+"id": "grazie",
+"name": "Grazie",
+"color": "#6f1d1b",
+"count": 3
+},
+{
+"id": "masscoffee",
+"name": "Mass Coffee",
+"color": "#495057",
+"count": 3
+}
+]

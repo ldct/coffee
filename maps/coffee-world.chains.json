@@ -35,13 +35,6 @@
 "count": 432
 },
 {
-"id": "megacoffee",
-"name": "Mega Coffee",
-"wikidata": "Q120998343",
-"color": "#000075",
-"count": 432
-},
-{
 "id": "onepricecoffee",
 "name": "One Price Coffee",
 "wikidata": "Q108215010",
@@ -49,25 +42,11 @@
 "count": 430
 },
 {
-"id": "ediyacoffee",
-"name": "Ediya Coffee",
-"wikidata": "Q12611298",
-"color": "#6b8e23",
-"count": 407
-},
-{
 "id": "zuscoffee",
 "name": "ZUS Coffee",
 "wikidata": "Q110811473",
 "color": "#1a237e",
 "count": 339
-},
-{
-"id": "atwosomeplace",
-"name": "A Twosome Place",
-"wikidata": "Q12621301",
-"color": "#1b998b",
-"count": 332
 },
 {
 "id": "cofix",
@@ -126,13 +105,6 @@
 "count": 271
 },
 {
-"id": "composecoffee",
-"name": "Compose Coffee",
-"wikidata": "Q120997937",
-"color": "#7d5ba6",
-"count": 250
-},
-{
 "id": "coffeefellows",
 "name": "Coffee Fellows",
 "wikidata": "Q23461429",
@@ -159,13 +131,6 @@
 "wikidata": "Q7726599",
 "color": "#00838f",
 "count": 207
-},
-{
-"id": "paikscoffee",
-"name": "Paik's Coffee",
-"wikidata": "Q55730575",
-"color": "#e6194b",
-"count": 194
 },
 {
 "id": "cafemartinez",
@@ -294,13 +259,6 @@
 "count": 108
 },
 {
-"id": "tomntoms",
-"name": "Tom N Toms",
-"wikidata": "Q18142418",
-"color": "#42d4f4",
-"count": 99
-},
-{
 "id": "365",
 "name": "365",
 "wikidata": "Q135921692",
@@ -322,32 +280,11 @@
 "count": 95
 },
 {
-"id": "theventi",
-"name": "The Venti",
-"wikidata": "Q120998398",
-"color": "#4363d8",
-"count": 94
-},
-{
 "id": "thecoffeehouse",
 "name": "The Coffee House",
 "wikidata": "Q60775742",
 "color": "#e6194b",
 "count": 91
-},
-{
-"id": "caffepascucci",
-"name": "Caffè Pascucci",
-"wikidata": "Q5017191",
-"color": "#4363d8",
-"count": 88
-},
-{
-"id": "hollysw",
-"name": "Hollys",
-"wikidata": "Q12624386",
-"color": "#42d4f4",
-"count": 88
 },
 {
 "id": "pacificcoffee",
@@ -532,20 +469,6 @@
 "count": 60
 },
 {
-"id": "angelinuscoffee",
-"name": "Angel-in-us Coffee",
-"wikidata": "Q12606781",
-"color": "#4363d8",
-"count": 59
-},
-{
-"id": "sulbing",
-"name": "Sulbing",
-"wikidata": "Q18156373",
-"color": "#e6194b",
-"count": 58
-},
-{
 "id": "teremokcafe",
 "name": "Teremok Cafe",
 "wikidata": "Q109996560",
@@ -616,13 +539,6 @@
 "count": 48
 },
 {
-"id": "congcaphe",
-"name": "Cộng Cà Phê",
-"wikidata": "Q63864181",
-"color": "#e6194b",
-"count": 48
-},
-{
 "id": "cafeoma",
 "name": "Café OMA",
 "wikidata": "Q108929487",
@@ -658,6 +574,13 @@
 "count": 46
 },
 {
+"id": "congcaphe",
+"name": "Cộng Cà Phê",
+"wikidata": "Q63864181",
+"color": "#e6194b",
+"count": 46
+},
+{
 "id": "dome",
 "name": "Dôme",
 "wikidata": "Q5289995",
@@ -679,13 +602,6 @@
 "count": 45
 },
 {
-"id": "tenpercentcoffee",
-"name": "Tenpercent Coffee",
-"wikidata": "Q124309804",
-"color": "#3f88c5",
-"count": 44
-},
-{
 "id": "figaro",
 "name": "Figaro",
 "wikidata": "Q17069806",
@@ -704,13 +620,6 @@
 "name": "Kuzina",
 "wikidata": "Q48947300",
 "color": "#d7263d",
-"count": 41
-},
-{
-"id": "yogerpresso",
-"name": "Yogerpresso",
-"wikidata": "Q28699804",
-"color": "#f58231",
 "count": 41
 },
 {
@@ -840,13 +749,6 @@
 "count": 32
 },
 {
-"id": "paulbassett",
-"name": "Paul Bassett",
-"wikidata": "Q30674569",
-"color": "#1b998b",
-"count": 32
-},
-{
 "id": "thirdwavecoffeeroasters",
 "name": "Third Wave Coffee Roasters",
 "wikidata": "Q137711794",
@@ -858,13 +760,6 @@
 "name": "Север-Метрополь",
 "wikidata": "Q4411982",
 "color": "#800000",
-"count": 31
-},
-{
-"id": "banapresso",
-"name": "Banapresso",
-"wikidata": "Q120998331",
-"color": "#e6194b",
 "count": 31
 },
 {
@@ -949,13 +844,6 @@
 "name": "Пироговый дворик",
 "wikidata": "Q110240743",
 "color": "#911eb4",
-"count": 28
-},
-{
-"id": "mammothcoffee",
-"name": "Mammoth Coffee",
-"wikidata": "Q120998386",
-"color": "#c56a3a",
 "count": 28
 },
 {
@@ -1054,13 +942,6 @@
 "name": "30ML",
 "wikidata": "Q140987197",
 "color": "#42d4f4",
-"count": 24
-},
-{
-"id": "vanadacoffee",
-"name": "Vanada Coffee",
-"wikidata": "Q109458170",
-"color": "#800000",
 "count": 24
 },
 {
@@ -1274,13 +1155,6 @@
 "count": 16
 },
 {
-"id": "coffeebay",
-"name": "Coffeebay",
-"wikidata": "Q61092211",
-"color": "#808000",
-"count": 16
-},
-{
 "id": "baristacoffee",
 "name": "Barista Coffee",
 "wikidata": "Q130525295",
@@ -1337,13 +1211,6 @@
 "count": 15
 },
 {
-"id": "thebarn",
-"name": "The Barn",
-"wikidata": "Q110545264",
-"color": "#911eb4",
-"count": 14
-},
-{
 "id": "cukierniasowa",
 "name": "Cukiernia Sowa",
 "wikidata": "Q113232449",
@@ -1365,6 +1232,13 @@
 "count": 14
 },
 {
+"id": "thebarn",
+"name": "The Barn",
+"wikidata": "Q110545264",
+"color": "#911eb4",
+"count": 13
+},
+{
 "id": "brothaus",
 "name": "BrotHaus",
 "wikidata": "Q26951425",
@@ -1376,20 +1250,6 @@
 "name": "Martin Auer",
 "wikidata": "Q55523880",
 "color": "#f58231",
-"count": 13
-},
-{
-"id": "coffeesmith",
-"name": "Coffeesmith",
-"wikidata": "Q120998545",
-"color": "#808000",
-"count": 13
-},
-{
-"id": "flashcoffee",
-"name": "Flash Coffee",
-"wikidata": "Q118627777",
-"color": "#911eb4",
 "count": 13
 },
 {
@@ -1432,6 +1292,13 @@
 "name": "Pappert",
 "wikidata": "Q28549952",
 "color": "#c56a3a",
+"count": 12
+},
+{
+"id": "flashcoffee",
+"name": "Flash Coffee",
+"wikidata": "Q118627777",
+"color": "#911eb4",
 "count": 12
 },
 {
@@ -1530,13 +1397,6 @@
 "name": "Vincent",
 "wikidata": "Q113308366",
 "color": "#7d5ba6",
-"count": 9
-},
-{
-"id": "cafedroptop",
-"name": "Cafe Droptop",
-"wikidata": "Q28699799",
-"color": "#000075",
 "count": 9
 },
 {
@@ -1670,13 +1530,6 @@
 "name": "Anker",
 "wikidata": "Q557116",
 "color": "#469990",
-"count": 7
-},
-{
-"id": "dalkommcoffee",
-"name": "Dal.komm Coffee",
-"wikidata": "Q120997961",
-"color": "#3f88c5",
 "count": 7
 },
 {
@@ -1824,13 +1677,6 @@
 "name": "ABC",
 "wikidata": "Q10397504",
 "color": "#000075",
-"count": 6
-},
-{
-"id": "q12624133",
-"name": "빽다방",
-"wikidata": "Q12624133",
-"color": "#4363d8",
 "count": 6
 },
 {
@@ -2069,13 +1915,6 @@
 "name": "Pan Pa' Ya!",
 "wikidata": "Q131744932",
 "color": "#800000",
-"count": 3
-},
-{
-"id": "7eleven",
-"name": "7-Eleven",
-"wikidata": "Q259340",
-"color": "#1b998b",
 "count": 3
 },
 {

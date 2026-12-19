@@ -10,6 +10,7 @@ ov = json.load(open(f"maps/coffee-{cc}.overrides.json"))
 curated = json.load(open(C["curated"])) if os.path.exists(C["curated"]) else []   # hand-made regex chains
 GENERIC = set(ov["generic_tokens"])
 UNI = C.get("unicode_names", False)
+BRANCH = C.get("branch_suffix", "店|号店|支店")   # (unicode_names) branch suffixes: "渋谷店", "강남점"
 MERGE = ov.get("merge", {})            # duplicate wikidata ids for one brand -> canonical id
 NOT_CHAINS = set(ov.get("not_chains", []))
 EXACT_ONLY = set(ov.get("exact_only", []))   # (Japan) brand names that are also generic words: no prefix matching
@@ -26,8 +27,9 @@ if UNI:
     def norm(s):              # keep kana/kanji: NFKC (full-width -> ASCII), drop branch suffixes, punctuation and CJK spacing
         if not isinstance(s, str) or not s: return ""
         s = unicodedata.normalize("NFKC", s)
+        s = re.sub(r"^\s*(\(주\)|주식회사)\s*", "", s)                  # "(주)커피빈코리아 ..." (Korean "Ltd.")
         s = re.sub(r"\s*[-–@|(\[【「].*$", "", s)                   # "スターバックス (渋谷店)" -> "スターバックス"
-        s = re.sub(r"\s+\S+(店|号店|支店)$", "", s)                     # "ドトール 渋谷店" -> "ドトール"
+        s = re.sub(rf"\s+\S+({BRANCH})$", "", s)                         # "ドトール 渋谷店" -> "ドトール", "메가MGC커피 강남점" -> "메가MGC커피"
         s = s.lower().replace("&", " and ").replace("'", "").replace("’", "")
         s = re.sub(r"[^\w ]+", "", s)                                   # also drops ・ (katakana middle dot)
         s = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", s)       # "エクセルシオール カフェ" -> "エクセルシオールカフェ"
@@ -71,7 +73,7 @@ def match_q(brand, name):
         k = norm(name)
         for n in range(len(k) - 1, 2, -1):
             p = k[:n].strip()
-            if p in EXACT_ONLY and not k.endswith("店"): continue      # "珈琲館 X" is a generic kissaten name; "珈琲館 X店" a branch
+            if p in EXACT_ONLY and not re.search(f"({BRANCH})$", k): continue      # "珈琲館 X" is a generic kissaten name; "珈琲館 X店" a branch
             if p in lookup and p not in GENERIC and (len(p) >= 5 or not p.isascii()): return lookup[p]
         return None
     toks = norm(name).split()
@@ -149,6 +151,7 @@ for key, sub in df[df.key.notna()].groupby("key"):
     else:
         nm = collections.Counter(sub.name).most_common(1)[0][0]
         nm = re.sub(r"\s+[-–@|(].*$", "", nm)
+        if UNI: nm = re.sub(rf"\s+\S+({BRANCH})$", "", nm)          # "모리커피 포항초곡점" -> "모리커피"
         pre = "l" if cc == "us" else "l" + cc     # local ids are per country (logo files are shared in web/logos/)
         chains[key] = {"id": pre + slug(nm, hashlib.md5(nm.encode()).hexdigest()[:8]), "name": nm, "color": None, "local": True}
     chains[key]["count"] = len(sub)
