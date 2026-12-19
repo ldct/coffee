@@ -14,7 +14,8 @@ MAPS = {
   "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": "US · Japan · France",
              "center": COUNTRIES[0]["center"], "zoom": COUNTRIES[0]["zoom"], "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37",
              "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson",
-             "countriesGeo": "countries.geojson", "countries": COUNTRIES, "worldMaxZoom": 2.5},
+             "countriesGeo": "countries.geojson", "countries": COUNTRIES, "worldMaxZoom": 2.5,
+             "world": "world.json"},
 }
 T = open("page_template.html").read()
 for slug, m in MAPS.items():

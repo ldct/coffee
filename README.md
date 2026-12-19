@@ -1,6 +1,6 @@
 # Coffee chain maps
 
-Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the coffee map colours each region (US county, Japanese municipality, French département) by its most common chain, and at world zoom each whole country.
+Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the coffee map colours each region (US county, Japanese municipality, French département) by its most common chain, and at world zoom each whole country. Every other country in the world is coloured too, but only at the country level (no regions or shops).
 
 There are two maps: coffee in the US, Japan and France on one map (`/coffee/`, starting on the US, with buttons to jump between countries), and boba in Singapore. The old per-country URLs (`/coffee-us/`, `/coffee-jp/`, `/coffee-fr/`) redirect to `/coffee/` centred on that country.
 
@@ -31,6 +31,9 @@ python build_regions.py CC
 # 4. once all three countries are built: merge them into web/coffee/ (chains joined by id, regions renumbered,
 #    country outlines for the world view) and data/coffee-all.ndjson, then the vector tiles
 python build_combined.py
+# 4b. every other country, country level only -> data/rg_world/ (~350 MB fetched, under a minute), web/coffee/world.json
+python extract_world.py
+python build_world.py
 tippecanoe -o web/coffee/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
   --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-all.ndjson
 
@@ -41,6 +44,8 @@ python make_pages.py
 
 Files needed in `data/` (not in git):
 
+- `data/boundary/ne_10m_admin_0_countries.geojson` and `ne_50m_admin_0_countries.geojson` (Natural Earth, from https://github.com/nvkelso/natural-earth-vector/tree/master/geojson) for the world view
+
 - `data/nsi/`: the Name Suggestion Index brand lists `amenity_cafe.json`, `shop_coffee.json` and `amenity_fast_food.json` from https://github.com/osmlab/name-suggestion-index/tree/main/data/brands
 - `data/boundary/` for the US: `cb_2023_us_nation_5m.shp` and `cb_2023_us_county_20m.shp` from https://www2.census.gov/geo/tiger/GENZ2023/shp/
 - `data/boundary/` for Japan: `geoBoundaries-JPN-ADM0.geojson` and `geoBoundaries-JPN-ADM2.geojson` (municipalities) from [geoBoundaries](https://www.geoboundaries.org/) (gbOpen), plus Natural Earth's `ne_10m_admin_1_states_provinces.shp` for prefecture names
@@ -49,6 +54,8 @@ Files needed in `data/` (not in git):
 Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index (brands listed for that country or its region), by hand-written regex rules (`maps/coffee-curated.chains.json` for the US, mostly Pittsburgh independents; `maps/coffee-jp.curated.json` and `maps/coffee-fr.curated.json` for regional chains with no Wikidata item), and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). The name clustering is approximate and gets some cases wrong.
 
 How the countries differ:
+
+- **Rest of the world** (`build_world.py`, country level only): `amenity=cafe` (minus bubble tea, ice cream, tea houses, internet/manga cafés), `shop=coffee`, and fast food/restaurants that are tagged `coffee_shop` or belong to a coffee chain. Chains come from `brand:wikidata` (ignored if the Name Suggestion Index says the brand isn't in that country) or from matching NSI coffee brands valid there; no local name clusters. A country's leader needs at least 3 shops there. Fixes (ignored brands such as petrol stations and Nespresso, colours, NSI location corrections) are in `maps/coffee-world.overrides.json`. Some countries tag ordinary restaurants (Russia) or bars (Italy) as cafés, which inflates their totals but not the chain counts.
 
 - **US**: `amenity=cafe`, `shop=coffee`, and fast-food places that serve coffee (Dunkin', Tim Hortons…).
 - **Japan**: names are mostly Japanese, so they're normalised without folding to ASCII (NFKC, branch suffixes like "渋谷店" dropped). There are no spaces between words, so chains are matched by the longest known prefix ("スターバックスコーヒー渋谷" → Starbucks). Brand names that are also ordinary words (珈琲館, "coffee house") only match exactly (`exact_only`). Old-style kissaten names like ひまわり or フレンド repeat all over the country, so a name cluster only becomes a local chain if it looks like a coffee brand (`local_require_re`, e.g. "…珈琲") and has at least four places. Manga/internet cafés, maid cafés, animal cafés, bubble tea and tea houses are left out.

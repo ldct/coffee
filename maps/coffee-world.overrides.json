@@ -1,0 +1,131 @@
+{
+  "ignore_qids": [
+    "Q67200667",
+    "Q244457",
+    "Q301301",
+    "Q543750",
+    "Q154037",
+    "Q3268010"
+  ],
+  "_ignore_qids": "Rustpunt.nu (farm rest stops), Subway, Nespresso (capsule boutiques), Lavazza (supplier brand tagged on independent cafés); petrol station brands (Circle K, TotalEnergies)",
+  "names": {
+    "Q30891188": "Shokoladnitsa"
+  },
+  "colors": {
+    "Q5017235": [
+      "cafecoffeeday",
+      "#d71920"
+    ],
+    "Q43247503": [
+      "cafeamazon",
+      "#8bc34a"
+    ],
+    "Q6959786": [
+      "javahouse",
+      "#e07b00"
+    ],
+    "Q10489162": [
+      "espressohouse",
+      "#b2182b"
+    ],
+    "Q129256375": [
+      "freshcorner",
+      "#7fb800"
+    ],
+    "Q131823194": [
+      "kafeteria",
+      "#ff6f00"
+    ],
+    "Q7726599": [
+      "thecoffeeclub",
+      "#00838f"
+    ],
+    "Q26221514": [
+      "joethejuice",
+      "#ad1457"
+    ],
+    "Q60867333": [
+      "coffeeisland",
+      "#ffb300"
+    ],
+    "Q564213": [
+      "tchibo",
+      "#1c3f94"
+    ],
+    "Q5759361": [
+      "highlandscoffee",
+      "#b71c1c"
+    ],
+    "Q102175745": [
+      "aromakava",
+      "#6a1b9a"
+    ],
+    "Q55662627": [
+      "coffeelike",
+      "#d4a017"
+    ],
+    "Q115684369": [
+      "5togo",
+      "#ef6c00"
+    ],
+    "Q110811473": [
+      "zuscoffee",
+      "#1a237e"
+    ],
+    "Q60632476": [
+      "tostao",
+      "#fbc02d"
+    ],
+    "Q130868061": [
+      "stopcafe",
+      "#5d4037"
+    ],
+    "Q105210995": [
+      "cafefrei",
+      "#00acc1"
+    ],
+    "Q16540032": [
+      "cafemartinez",
+      "#4e342e"
+    ],
+    "Q7927650": [
+      "vidaecaffe",
+      "#c2185b"
+    ],
+    "Q141299641": [
+      "tucanocoffee",
+      "#ff8f00"
+    ],
+    "Q97599059": [
+      "espressolab",
+      "#37474f"
+    ],
+    "Q116646503": [
+      "bootleggercoffeecompany",
+      "#263238"
+    ],
+    "Q116646221": [
+      "seattlecoffeecompany",
+      "#0277bd"
+    ],
+    "Q115548758": [
+      "caffeine",
+      "#212121"
+    ],
+    "Q125870828": [
+      "blackcanyon",
+      "#3e2723"
+    ],
+    "Q30891188": [
+      "shokoladnitsa",
+      "#795548"
+    ]
+  },
+  "merge": {},
+  "locations": {
+    "Q5140932": [
+      "ca"
+    ]
+  },
+  "_locations": "brands NSI lists as worldwide that are really national (Coffee Time: Canada); a brand tag outside these countries is ignored"
+}

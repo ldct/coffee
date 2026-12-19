@@ -1,0 +1,2746 @@
+[
+{
+"id": "cafeamazon",
+"name": "Café Amazon",
+"wikidata": "Q43247503",
+"color": "#8bc34a",
+"count": 1333
+},
+{
+"id": "coffeelike",
+"name": "Coffee Like",
+"wikidata": "Q55662627",
+"color": "#d4a017",
+"count": 1027
+},
+{
+"id": "tchibo",
+"name": "Tchibo",
+"wikidata": "Q564213",
+"color": "#1c3f94",
+"count": 679
+},
+{
+"id": "espressohouse",
+"name": "Espresso House",
+"wikidata": "Q10489162",
+"color": "#b2182b",
+"count": 445
+},
+{
+"id": "cafecoffeeday",
+"name": "Cafe Coffee Day",
+"wikidata": "Q5017235",
+"color": "#d71920",
+"count": 434
+},
+{
+"id": "megacoffee",
+"name": "Mega Coffee",
+"wikidata": "Q120998343",
+"color": "#000075",
+"count": 432
+},
+{
+"id": "onepricecoffee",
+"name": "One Price Coffee",
+"wikidata": "Q108215010",
+"color": "#3cb44b",
+"count": 430
+},
+{
+"id": "ediyacoffee",
+"name": "Ediya Coffee",
+"wikidata": "Q12611298",
+"color": "#6b8e23",
+"count": 407
+},
+{
+"id": "zuscoffee",
+"name": "ZUS Coffee",
+"wikidata": "Q110811473",
+"color": "#1a237e",
+"count": 339
+},
+{
+"id": "atwosomeplace",
+"name": "A Twosome Place",
+"wikidata": "Q12621301",
+"color": "#1b998b",
+"count": 332
+},
+{
+"id": "cofix",
+"name": "Cofix",
+"wikidata": "Q16132717",
+"color": "#f032e6",
+"count": 310
+},
+{
+"id": "shokoladnitsa",
+"name": "Shokoladnitsa",
+"wikidata": "Q30891188",
+"color": "#795548",
+"count": 302
+},
+{
+"id": "stopcafe",
+"name": "Stop Cafe",
+"wikidata": "Q130868061",
+"color": "#5d4037",
+"count": 302
+},
+{
+"id": "surfcoffee",
+"name": "Surf Coffee",
+"wikidata": "Q110278756",
+"color": "#b8336a",
+"count": 288
+},
+{
+"id": "tealive",
+"name": "Tealive",
+"wikidata": "Q95722097",
+"color": "#4363d8",
+"count": 282
+},
+{
+"id": "5togo",
+"name": "5 to go",
+"wikidata": "Q115684369",
+"color": "#ef6c00",
+"count": 280
+},
+{
+"id": "louisacoffee",
+"name": "Louisa Coffee",
+"wikidata": "Q96390921",
+"color": "#9a6324",
+"count": 279
+},
+{
+"id": "highlandscoffee",
+"name": "Highlands Coffee",
+"wikidata": "Q5759361",
+"color": "#b71c1c",
+"count": 273
+},
+{
+"id": "coffeeisland",
+"name": "Coffee Island",
+"wikidata": "Q60867333",
+"color": "#ffb300",
+"count": 271
+},
+{
+"id": "joethejuice",
+"name": "Joe & The Juice",
+"wikidata": "Q26221514",
+"color": "#ad1457",
+"count": 259
+},
+{
+"id": "composecoffee",
+"name": "Compose Coffee",
+"wikidata": "Q120997937",
+"color": "#7d5ba6",
+"count": 250
+},
+{
+"id": "coffeefellows",
+"name": "Coffee Fellows",
+"wikidata": "Q23461429",
+"color": "#7d5ba6",
+"count": 246
+},
+{
+"id": "asda",
+"name": "Asda",
+"wikidata": "Q297410",
+"color": "#800000",
+"count": 239
+},
+{
+"id": "bagginscoffee",
+"name": "Baggins Coffee",
+"wikidata": "Q100272631",
+"color": "#e6194b",
+"count": 219
+},
+{
+"id": "havanna",
+"name": "Havanna",
+"wikidata": "Q2900869",
+"color": "#e6194b",
+"count": 209
+},
+{
+"id": "thecoffeeclub",
+"name": "The Coffee Club",
+"wikidata": "Q7726599",
+"color": "#00838f",
+"count": 207
+},
+{
+"id": "wildbeancafe",
+"name": "Wild Bean Cafe",
+"wikidata": "Q61804826",
+"color": "#42d4f4",
+"count": 196
+},
+{
+"id": "paikscoffee",
+"name": "Paik's Coffee",
+"wikidata": "Q55730575",
+"color": "#e6194b",
+"count": 194
+},
+{
+"id": "cafemartinez",
+"name": "Café Martínez",
+"wikidata": "Q16540032",
+"color": "#4e342e",
+"count": 185
+},
+{
+"id": "freshcorner",
+"name": "Fresh Corner",
+"wikidata": "Q129256375",
+"color": "#7fb800",
+"count": 158
+},
+{
+"id": "mado",
+"name": "Mado",
+"wikidata": "Q17116336",
+"color": "#42d4f4",
+"count": 154
+},
+{
+"id": "tostao",
+"name": "Tostao'",
+"wikidata": "Q60632476",
+"color": "#fbc02d",
+"count": 152
+},
+{
+"id": "bonafide",
+"name": "Bonafide",
+"wikidata": "Q62122746",
+"color": "#800000",
+"count": 149
+},
+{
+"id": "mikel",
+"name": "Mikel",
+"wikidata": "Q16952021",
+"color": "#469990",
+"count": 141
+},
+{
+"id": "85",
+"name": "Цех85",
+"wikidata": "Q109682756",
+"color": "#469990",
+"count": 137
+},
+{
+"id": "ikea",
+"name": "IKEA",
+"wikidata": "Q54078",
+"color": "#6b8e23",
+"count": 135
+},
+{
+"id": "kahvedunyas",
+"name": "Kahve Dünyası",
+"wikidata": "Q28008050",
+"color": "#d7263d",
+"count": 133
+},
+{
+"id": "derbeck",
+"name": "Der Beck",
+"wikidata": "Q1192443",
+"color": "#d7263d",
+"count": 132
+},
+{
+"id": "kenangancoffee",
+"name": "Kenangan Coffee",
+"wikidata": "Q97221992",
+"color": "#7d5ba6",
+"count": 130
+},
+{
+"id": "q110085956",
+"name": "Хлебник",
+"wikidata": "Q110085956",
+"color": "#7d5ba6",
+"count": 128
+},
+{
+"id": "muffinbreak",
+"name": "Muffin Break",
+"wikidata": "Q16964876",
+"color": "#469990",
+"count": 126
+},
+{
+"id": "coffee1",
+"name": "Coffee#1",
+"wikidata": "Q22032058",
+"color": "#9a6324",
+"count": 123
+},
+{
+"id": "aromakava",
+"name": "Aroma Kava",
+"wikidata": "Q102175745",
+"color": "#6a1b9a",
+"count": 118
+},
+{
+"id": "jcodonuts",
+"name": "J.Co Donuts'",
+"wikidata": "Q4260444",
+"color": "#7d5ba6",
+"count": 114
+},
+{
+"id": "mannercoffee",
+"name": "Manner Coffee",
+"wikidata": "Q111338344",
+"color": "#800000",
+"count": 113
+},
+{
+"id": "cafeextrablatt",
+"name": "Cafe Extrablatt",
+"wikidata": "Q1025505",
+"color": "#800000",
+"count": 111
+},
+{
+"id": "espressolab",
+"name": "Espressolab",
+"wikidata": "Q97599059",
+"color": "#37474f",
+"count": 108
+},
+{
+"id": "morrisons",
+"name": "Morrisons",
+"wikidata": "Q922344",
+"color": "#9a6324",
+"count": 100
+},
+{
+"id": "tomntoms",
+"name": "Tom N Toms",
+"wikidata": "Q18142418",
+"color": "#42d4f4",
+"count": 99
+},
+{
+"id": "365",
+"name": "365",
+"wikidata": "Q135921692",
+"color": "#d7263d",
+"count": 97
+},
+{
+"id": "oldtownwhitecoffee",
+"name": "OldTown White Coffee",
+"wikidata": "Q7085308",
+"color": "#f58231",
+"count": 97
+},
+{
+"id": "pointcoffee",
+"name": "Point Coffee",
+"wikidata": "Q124651558",
+"color": "#4363d8",
+"count": 95
+},
+{
+"id": "theventi",
+"name": "The Venti",
+"wikidata": "Q120998398",
+"color": "#4363d8",
+"count": 94
+},
+{
+"id": "thecoffeehouse",
+"name": "The Coffee House",
+"wikidata": "Q60775742",
+"color": "#e6194b",
+"count": 91
+},
+{
+"id": "insomnia",
+"name": "Insomnia",
+"wikidata": "Q6038271",
+"color": "#911eb4",
+"count": 89
+},
+{
+"id": "caffepascucci",
+"name": "Caffè Pascucci",
+"wikidata": "Q5017191",
+"color": "#4363d8",
+"count": 88
+},
+{
+"id": "hollysw",
+"name": "Hollys",
+"wikidata": "Q12624386",
+"color": "#42d4f4",
+"count": 88
+},
+{
+"id": "pacificcoffee",
+"name": "Pacific Coffee",
+"wikidata": "Q7122398",
+"color": "#3f88c5",
+"count": 88
+},
+{
+"id": "coffeeberry",
+"name": "Coffee Berry",
+"wikidata": "Q115323784",
+"color": "#3f88c5",
+"count": 85
+},
+{
+"id": "coffeelab",
+"name": "Coffee Lab",
+"wikidata": "Q109568497",
+"color": "#3f88c5",
+"count": 85
+},
+{
+"id": "toastbox",
+"name": "Toast Box",
+"wikidata": "Q100285490",
+"color": "#808000",
+"count": 84
+},
+{
+"id": "vivari",
+"name": "Vivari",
+"wikidata": "Q139549831",
+"color": "#6b8e23",
+"count": 83
+},
+{
+"id": "bagelsbeans",
+"name": "Bagels & Beans",
+"wikidata": "Q13433690",
+"color": "#d7263d",
+"count": 83
+},
+{
+"id": "pravdacoffee",
+"name": "Pravda Coffee",
+"wikidata": "Q139555237",
+"color": "#f58231",
+"count": 81
+},
+{
+"id": "blackcanyon",
+"name": "Black Canyon",
+"wikidata": "Q125870828",
+"color": "#3e2723",
+"count": 81
+},
+{
+"id": "boscoffee",
+"name": "Bo's Coffee",
+"wikidata": "Q30591352",
+"color": "#3cb44b",
+"count": 80
+},
+{
+"id": "bootleggercoffeecompany",
+"name": "Bootlegger Coffee Company",
+"wikidata": "Q116646503",
+"color": "#263238",
+"count": 80
+},
+{
+"id": "stolle",
+"name": "Stolle",
+"wikidata": "Q62502236",
+"color": "#6b8e23",
+"count": 79
+},
+{
+"id": "punthaicoffee",
+"name": "Punthai Coffee",
+"wikidata": "Q140377250",
+"color": "#3f88c5",
+"count": 79
+},
+{
+"id": "pieface",
+"name": "Pie Face",
+"wikidata": "Q18166370",
+"color": "#d7263d",
+"count": 79
+},
+{
+"id": "countrystyle",
+"name": "Country Style",
+"wikidata": "Q5177435",
+"color": "#9a6324",
+"count": 78
+},
+{
+"id": "caffeine",
+"name": "Caffeine",
+"wikidata": "Q115548758",
+"color": "#212121",
+"count": 78
+},
+{
+"id": "yakunkayatoast",
+"name": "Ya Kun Kaya Toast",
+"wikidata": "Q8046237",
+"color": "#2f4f4f",
+"count": 77
+},
+{
+"id": "q129419587",
+"name": "ЧебурекМи",
+"wikidata": "Q129419587",
+"color": "#4363d8",
+"count": 75
+},
+{
+"id": "prime",
+"name": "Prime",
+"wikidata": "Q62122839",
+"color": "#000075",
+"count": 75
+},
+{
+"id": "thecoffee",
+"name": "The Coffee",
+"wikidata": "Q112042753",
+"color": "#3cb44b",
+"count": 73
+},
+{
+"id": "tomorocoffee",
+"name": "TOMORO Coffee",
+"wikidata": "Q126326801",
+"color": "#469990",
+"count": 72
+},
+{
+"id": "santagloria",
+"name": "Santagloria",
+"wikidata": "Q54606497",
+"color": "#800000",
+"count": 71
+},
+{
+"id": "muggbean",
+"name": "Mugg & Bean",
+"wikidata": "Q6932113",
+"color": "#4363d8",
+"count": 71
+},
+{
+"id": "tesco",
+"name": "Tesco",
+"wikidata": "Q487494",
+"color": "#4363d8",
+"count": 70
+},
+{
+"id": "jamaicablue",
+"name": "Jamaica Blue",
+"wikidata": "Q24965819",
+"color": "#e6194b",
+"count": 68
+},
+{
+"id": "travelerscoffee",
+"name": "Traveler's Coffee",
+"wikidata": "Q4051716",
+"color": "#911eb4",
+"count": 67
+},
+{
+"id": "drinkit",
+"name": "Drinkit",
+"wikidata": "Q139554667",
+"color": "#808000",
+"count": 66
+},
+{
+"id": "zarraffascoffee",
+"name": "Zarraffa's Coffee",
+"wikidata": "Q8066878",
+"color": "#f032e6",
+"count": 66
+},
+{
+"id": "q110254113",
+"name": "Люди любят",
+"wikidata": "Q110254113",
+"color": "#f58231",
+"count": 65
+},
+{
+"id": "luckycup",
+"name": "Lucky Cup",
+"wikidata": "Q135657515",
+"color": "#000075",
+"count": 64
+},
+{
+"id": "cafefrei",
+"name": "Cafe Frei",
+"wikidata": "Q105210995",
+"color": "#00acc1",
+"count": 62
+},
+{
+"id": "theitaliancoffeecompany",
+"name": "The Italian Coffee Company",
+"wikidata": "Q126896645",
+"color": "#2f4f4f",
+"count": 60
+},
+{
+"id": "junge",
+"name": "Junge",
+"wikidata": "Q1561751",
+"color": "#3cb44b",
+"count": 60
+},
+{
+"id": "chaiiwala",
+"name": "Chaiiwala",
+"wikidata": "Q124478909",
+"color": "#f032e6",
+"count": 59
+},
+{
+"id": "angelinuscoffee",
+"name": "Angel-in-us Coffee",
+"wikidata": "Q12606781",
+"color": "#4363d8",
+"count": 59
+},
+{
+"id": "sulbing",
+"name": "Sulbing",
+"wikidata": "Q18156373",
+"color": "#e6194b",
+"count": 58
+},
+{
+"id": "teremokcafe",
+"name": "Teremok Cafe",
+"wikidata": "Q109996560",
+"color": "#469990",
+"count": 57
+},
+{
+"id": "mstand",
+"name": "M Stand",
+"wikidata": "Q116056845",
+"color": "#1b998b",
+"count": 57
+},
+{
+"id": "doubleb",
+"name": "Double B",
+"wikidata": "Q62501686",
+"color": "#f58231",
+"count": 55
+},
+{
+"id": "marksspencer",
+"name": "Marks & Spencer",
+"wikidata": "Q714491",
+"color": "#000075",
+"count": 55
+},
+{
+"id": "skuratovcoffee",
+"name": "Skuratov Coffee",
+"wikidata": "Q98642885",
+"color": "#7d5ba6",
+"count": 55
+},
+{
+"id": "wagas",
+"name": "Wagas",
+"wikidata": "Q104668297",
+"color": "#000075",
+"count": 55
+},
+{
+"id": "vidaecaffe",
+"name": "Vida e Caffè",
+"wikidata": "Q7927650",
+"color": "#c2185b",
+"count": 53
+},
+{
+"id": "casadopaodequeijo",
+"name": "Casa do Pão de Queijo",
+"wikidata": "Q9698946",
+"color": "#9a6324",
+"count": 50
+},
+{
+"id": "indiancoffeehouse",
+"name": "Indian Coffee House",
+"wikidata": "Q3595301",
+"color": "#4363d8",
+"count": 48
+},
+{
+"id": "kafeteria",
+"name": "Kafeteria",
+"wikidata": "Q131823194",
+"color": "#ff6f00",
+"count": 48
+},
+{
+"id": "cafelocal",
+"name": "Café Local",
+"wikidata": "Q27825961",
+"color": "#b8336a",
+"count": 48
+},
+{
+"id": "kaffebrenneriet",
+"name": "Kaffebrenneriet",
+"wikidata": "Q6346093",
+"color": "#f58231",
+"count": 48
+},
+{
+"id": "congcaphe",
+"name": "Cộng Cà Phê",
+"wikidata": "Q63864181",
+"color": "#e6194b",
+"count": 48
+},
+{
+"id": "cafeoma",
+"name": "Café OMA",
+"wikidata": "Q108929487",
+"color": "#e6194b",
+"count": 47
+},
+{
+"id": "javahouse",
+"name": "Java House",
+"wikidata": "Q6959786",
+"color": "#e07b00",
+"count": 47
+},
+{
+"id": "tedscoffeeco",
+"name": "Ted's Coffee Co.",
+"wikidata": "Q137035177",
+"color": "#42d4f4",
+"count": 47
+},
+{
+"id": "gailsbakery",
+"name": "GAIL's Bakery",
+"wikidata": "Q110662562",
+"color": "#3f88c5",
+"count": 47
+},
+{
+"id": "starscoffee",
+"name": "Stars Coffee",
+"wikidata": "Q117236699",
+"color": "#b8336a",
+"count": 47
+},
+{
+"id": "blenzcoffee",
+"name": "Blenz Coffee",
+"wikidata": "Q4926090",
+"color": "#911eb4",
+"count": 47
+},
+{
+"id": "waynescoffee",
+"name": "Wayne's Coffee",
+"wikidata": "Q2637272",
+"color": "#808000",
+"count": 46
+},
+{
+"id": "dome",
+"name": "Dôme",
+"wikidata": "Q5289995",
+"color": "#9a6324",
+"count": 46
+},
+{
+"id": "chaipoint",
+"name": "Chai Point",
+"wikidata": "Q28173415",
+"color": "#e6194b",
+"count": 45
+},
+{
+"id": "obriens",
+"name": "O'Briens",
+"wikidata": "Q7071686",
+"color": "#808000",
+"count": 45
+},
+{
+"id": "janjijiwa",
+"name": "Janji Jiwa",
+"wikidata": "Q124030785",
+"color": "#000075",
+"count": 45
+},
+{
+"id": "tenpercentcoffee",
+"name": "Tenpercent Coffee",
+"wikidata": "Q124309804",
+"color": "#3f88c5",
+"count": 44
+},
+{
+"id": "figaro",
+"name": "Figaro",
+"wikidata": "Q17069806",
+"color": "#911eb4",
+"count": 42
+},
+{
+"id": "cafecafe",
+"name": "Cafe Cafe",
+"wikidata": "Q5017233",
+"color": "#808000",
+"count": 41
+},
+{
+"id": "kuzina",
+"name": "Kuzina",
+"wikidata": "Q48947300",
+"color": "#d7263d",
+"count": 41
+},
+{
+"id": "yogerpresso",
+"name": "Yogerpresso",
+"wikidata": "Q28699804",
+"color": "#f58231",
+"count": 41
+},
+{
+"id": "soulorigin",
+"name": "Soul Origin",
+"wikidata": "Q110473093",
+"color": "#469990",
+"count": 41
+},
+{
+"id": "bluetokaicoffeeroasters",
+"name": "Blue Tokai Coffee Roasters",
+"wikidata": "Q137711807",
+"color": "#f032e6",
+"count": 39
+},
+{
+"id": "q110044050",
+"name": "буше",
+"wikidata": "Q110044050",
+"color": "#b8336a",
+"count": 39
+},
+{
+"id": "ozsut",
+"name": "Özsüt",
+"wikidata": "Q20472928",
+"color": "#808000",
+"count": 38
+},
+{
+"id": "4all",
+"name": "4all",
+"wikidata": "Q130279387",
+"color": "#e6194b",
+"count": 38
+},
+{
+"id": "pausa",
+"name": "Pausa",
+"wikidata": "Q121360236",
+"color": "#2f4f4f",
+"count": 38
+},
+{
+"id": "coffeeproject",
+"name": "Coffee Project",
+"wikidata": "Q142194734",
+"color": "#9a6324",
+"count": 38
+},
+{
+"id": "puccinos",
+"name": "Puccino's",
+"wikidata": "Q134366319",
+"color": "#d7263d",
+"count": 36
+},
+{
+"id": "seattlecoffeecompany",
+"name": "Seattle Coffee Company",
+"wikidata": "Q116646221",
+"color": "#0277bd",
+"count": 36
+},
+{
+"id": "landwercoffee",
+"name": "Landwer Coffee",
+"wikidata": "Q6485288",
+"color": "#000075",
+"count": 35
+},
+{
+"id": "roladin",
+"name": "Roladin",
+"wikidata": "Q18390972",
+"color": "#7d5ba6",
+"count": 35
+},
+{
+"id": "schwerdtner",
+"name": "Schwerdtner",
+"wikidata": "Q111431951",
+"color": "#3cb44b",
+"count": 35
+},
+{
+"id": "viva",
+"name": "Viva",
+"wikidata": "Q120134542",
+"color": "#469990",
+"count": 35
+},
+{
+"id": "granier",
+"name": "Granier",
+"wikidata": "Q102311169",
+"color": "#d7263d",
+"count": 34
+},
+{
+"id": "backergortz",
+"name": "Bäcker Görtz",
+"wikidata": "Q97572517",
+"color": "#e6194b",
+"count": 34
+},
+{
+"id": "annemax",
+"name": "Anne&Max",
+"wikidata": "Q123420280",
+"color": "#3f88c5",
+"count": 34
+},
+{
+"id": "paul",
+"name": "Paul",
+"wikidata": "Q3370417",
+"color": "#808000",
+"count": 33
+},
+{
+"id": "lap",
+"name": "Lap",
+"wikidata": "Q136005591",
+"color": "#3f88c5",
+"count": 33
+},
+{
+"id": "zdraste",
+"name": "Zdraste",
+"wikidata": "Q139554652",
+"color": "#469990",
+"count": 33
+},
+{
+"id": "forecoffee",
+"name": "Fore Coffee",
+"wikidata": "Q66424373",
+"color": "#d7263d",
+"count": 33
+},
+{
+"id": "coffeedream",
+"name": "coffeedream",
+"wikidata": "Q133001964",
+"color": "#000075",
+"count": 32
+},
+{
+"id": "paulbassett",
+"name": "Paul Bassett",
+"wikidata": "Q30674569",
+"color": "#1b998b",
+"count": 32
+},
+{
+"id": "thirdwavecoffeeroasters",
+"name": "Third Wave Coffee Roasters",
+"wikidata": "Q137711794",
+"color": "#2f4f4f",
+"count": 31
+},
+{
+"id": "q4411982",
+"name": "Север-Метрополь",
+"wikidata": "Q4411982",
+"color": "#800000",
+"count": 31
+},
+{
+"id": "banapresso",
+"name": "Banapresso",
+"wikidata": "Q120998331",
+"color": "#e6194b",
+"count": 31
+},
+{
+"id": "cafedepot",
+"name": "Café Dépôt",
+"wikidata": "Q64924449",
+"color": "#3f88c5",
+"count": 30
+},
+{
+"id": "caffevergnano1882",
+"name": "Caffè Vergnano 1882",
+"wikidata": "Q3649598",
+"color": "#3cb44b",
+"count": 30
+},
+{
+"id": "coffeecompany",
+"name": "Coffee Company",
+"wikidata": "Q108927063",
+"color": "#7d5ba6",
+"count": 30
+},
+{
+"id": "lvivhandmadechocolate",
+"name": "Lviv Handmade Chocolate",
+"wikidata": "Q122241258",
+"color": "#3f88c5",
+"count": 30
+},
+{
+"id": "robertharris",
+"name": "Robert Harris",
+"wikidata": "Q121652432",
+"color": "#f032e6",
+"count": 30
+},
+{
+"id": "coffeeculture",
+"name": "Coffee Culture",
+"wikidata": "Q130545230",
+"color": "#3f88c5",
+"count": 29
+},
+{
+"id": "tempo",
+"name": "Tempo",
+"wikidata": "Q131469961",
+"color": "#2f4f4f",
+"count": 29
+},
+{
+"id": "simitsaray",
+"name": "Simit Sarayı",
+"wikidata": "Q28042608",
+"color": "#42d4f4",
+"count": 29
+},
+{
+"id": "verocafe",
+"name": "Vero Cafe",
+"wikidata": "Q136825432",
+"color": "#d7263d",
+"count": 29
+},
+{
+"id": "q117003960",
+"name": "Кулиничі",
+"wikidata": "Q117003960",
+"color": "#469990",
+"count": 28
+},
+{
+"id": "britishbakery",
+"name": "British bakery",
+"wikidata": "Q110236478",
+"color": "#d7263d",
+"count": 28
+},
+{
+"id": "q4236456",
+"name": "Кофе Хауз",
+"wikidata": "Q4236456",
+"color": "#1b998b",
+"count": 28
+},
+{
+"id": "q110240743",
+"name": "Пироговый дворик",
+"wikidata": "Q110240743",
+"color": "#911eb4",
+"count": 28
+},
+{
+"id": "mammothcoffee",
+"name": "Mammoth Coffee",
+"wikidata": "Q120998386",
+"color": "#c56a3a",
+"count": 28
+},
+{
+"id": "cheirinbao",
+"name": "Cheirin Bão",
+"wikidata": "Q140672648",
+"color": "#d7263d",
+"count": 27
+},
+{
+"id": "manolobakes",
+"name": "Manolo Bakes",
+"wikidata": "Q131742432",
+"color": "#3cb44b",
+"count": 27
+},
+{
+"id": "tobysestate",
+"name": "Toby's Estate",
+"wikidata": "Q117006060",
+"color": "#e6194b",
+"count": 26
+},
+{
+"id": "arabicaw",
+"name": "Arabica",
+"wikidata": "Q115987749",
+"color": "#f58231",
+"count": 26
+},
+{
+"id": "einsteinkaffee",
+"name": "Einstein Kaffee",
+"wikidata": "Q107987401",
+"color": "#e6194b",
+"count": 26
+},
+{
+"id": "wonderwaffel",
+"name": "WonderWaffel",
+"wikidata": "Q105051786",
+"color": "#4363d8",
+"count": 26
+},
+{
+"id": "lounges",
+"name": "Lounges",
+"wikidata": "Q114313933",
+"color": "#469990",
+"count": 26
+},
+{
+"id": "aida",
+"name": "Aida",
+"wikidata": "Q794636",
+"color": "#b8336a",
+"count": 26
+},
+{
+"id": "jjbean",
+"name": "JJ Bean",
+"wikidata": "Q111937483",
+"color": "#469990",
+"count": 25
+},
+{
+"id": "haferkater",
+"name": "Haferkater",
+"wikidata": "Q117306689",
+"color": "#1b998b",
+"count": 25
+},
+{
+"id": "baristacafe",
+"name": "Barista Cafe",
+"wikidata": "Q136549678",
+"color": "#3cb44b",
+"count": 25
+},
+{
+"id": "sp",
+"name": "S&P",
+"wikidata": "Q125872113",
+"color": "#f58231",
+"count": 25
+},
+{
+"id": "mais1cafe",
+"name": "Mais1 Café",
+"wikidata": "Q120041488",
+"color": "#42d4f4",
+"count": 24
+},
+{
+"id": "tucanocoffee",
+"name": "Tucano Coffee",
+"wikidata": "Q141299641",
+"color": "#ff8f00",
+"count": 24
+},
+{
+"id": "caffespettacolo",
+"name": "Caffè Spettacolo",
+"wikidata": "Q111728781",
+"color": "#f58231",
+"count": 24
+},
+{
+"id": "30ml",
+"name": "30ML",
+"wikidata": "Q140987197",
+"color": "#42d4f4",
+"count": 24
+},
+{
+"id": "vanadacoffee",
+"name": "Vanada Coffee",
+"wikidata": "Q109458170",
+"color": "#800000",
+"count": 24
+},
+{
+"id": "kcoffee",
+"name": "KCOFFEE",
+"wikidata": "Q135678114",
+"color": "#7d5ba6",
+"count": 24
+},
+{
+"id": "bostonteaparty",
+"name": "Boston Tea Party",
+"wikidata": "Q23461358",
+"color": "#9a6324",
+"count": 24
+},
+{
+"id": "franscafe",
+"name": "Fran's Café",
+"wikidata": "Q62075645",
+"color": "#d7263d",
+"count": 23
+},
+{
+"id": "backereigrimminger",
+"name": "Bäckerei Grimminger",
+"wikidata": "Q106823533",
+"color": "#800000",
+"count": 23
+},
+{
+"id": "bakersbaristas",
+"name": "Bakers + Baristas",
+"wikidata": "Q85199581",
+"color": "#2f4f4f",
+"count": 23
+},
+{
+"id": "wavescoffeehouse",
+"name": "Waves Coffee House",
+"wikidata": "Q114096538",
+"color": "#b8336a",
+"count": 23
+},
+{
+"id": "deltacafes",
+"name": "Delta Cafés",
+"wikidata": "Q1184861",
+"color": "#e6194b",
+"count": 22
+},
+{
+"id": "meama",
+"name": "Meama",
+"wikidata": "Q99850395",
+"color": "#2f4f4f",
+"count": 22
+},
+{
+"id": "izycoffee",
+"name": "IzyCoffee",
+"wikidata": "Q124358963",
+"color": "#2f4f4f",
+"count": 22
+},
+{
+"id": "lvivcroissants",
+"name": "Lviv Croissants",
+"wikidata": "Q116871093",
+"color": "#1b998b",
+"count": 22
+},
+{
+"id": "bakerhansen",
+"name": "Baker Hansen",
+"wikidata": "Q11960022",
+"color": "#e6194b",
+"count": 22
+},
+{
+"id": "full",
+"name": "Full",
+"wikidata": "Q126681765",
+"color": "#911eb4",
+"count": 21
+},
+{
+"id": "harrishoole",
+"name": "Harris + Hoole",
+"wikidata": "Q19903306",
+"color": "#9a6324",
+"count": 21
+},
+{
+"id": "stach",
+"name": "STACH",
+"wikidata": "Q124807442",
+"color": "#4363d8",
+"count": 21
+},
+{
+"id": "q102174655",
+"name": "Молоко від фермера",
+"wikidata": "Q102174655",
+"color": "#42d4f4",
+"count": 21
+},
+{
+"id": "gregcafe",
+"name": "Greg Cafe",
+"wikidata": "Q43295499",
+"color": "#800000",
+"count": 20
+},
+{
+"id": "campussuite",
+"name": "Campus Suite",
+"wikidata": "Q111205702",
+"color": "#000075",
+"count": 20
+},
+{
+"id": "muzzbuzz",
+"name": "Muzz Buzz",
+"wikidata": "Q6944483",
+"color": "#1b998b",
+"count": 20
+},
+{
+"id": "cafepuntadelcielo",
+"name": "Café Punta del Cielo",
+"wikidata": "Q5739148",
+"color": "#9a6324",
+"count": 19
+},
+{
+"id": "delikana",
+"name": "Delikana",
+"wikidata": "Q130334843",
+"color": "#000075",
+"count": 19
+},
+{
+"id": "arcaffe",
+"name": "Arcaffe",
+"wikidata": "Q2897147",
+"color": "#c56a3a",
+"count": 18
+},
+{
+"id": "cafebarcelona",
+"name": "Cafe & Bar Celona",
+"wikidata": "Q1025499",
+"color": "#4363d8",
+"count": 18
+},
+{
+"id": "shellcafe",
+"name": "Shell Café",
+"wikidata": "Q124259169",
+"color": "#000075",
+"count": 18
+},
+{
+"id": "q122361953",
+"name": "Франс.уа",
+"wikidata": "Q122361953",
+"color": "#9a6324",
+"count": 18
+},
+{
+"id": "hudsonscoffee",
+"name": "Hudsons Coffee",
+"wikidata": "Q5929076",
+"color": "#4363d8",
+"count": 18
+},
+{
+"id": "coffeeculturew",
+"name": "Coffee Culture",
+"wikidata": "Q100272682",
+"color": "#7d5ba6",
+"count": 18
+},
+{
+"id": "platocoffee",
+"name": "Plato Coffee",
+"wikidata": "Q130216194",
+"color": "#f58231",
+"count": 18
+},
+{
+"id": "bridgehead",
+"name": "Bridgehead",
+"wikidata": "Q4966509",
+"color": "#4363d8",
+"count": 18
+},
+{
+"id": "bobberts",
+"name": "Bob & Berts",
+"wikidata": "Q113494662",
+"color": "#9a6324",
+"count": 18
+},
+{
+"id": "200degreescoffee",
+"name": "200 Degrees Coffee",
+"wikidata": "Q140248241",
+"color": "#911eb4",
+"count": 18
+},
+{
+"id": "gocoffee",
+"name": "Go Coffee",
+"wikidata": "Q130293405",
+"color": "#3f88c5",
+"count": 17
+},
+{
+"id": "cafequindio",
+"name": "Café Quindío",
+"wikidata": "Q130549729",
+"color": "#9a6324",
+"count": 17
+},
+{
+"id": "cafejoe",
+"name": "Cafe Joe",
+"wikidata": "Q6774425",
+"color": "#42d4f4",
+"count": 17
+},
+{
+"id": "buenasmigas",
+"name": "Buenas Migas",
+"wikidata": "Q115258266",
+"color": "#808000",
+"count": 17
+},
+{
+"id": "caffetrieste",
+"name": "Caffé Trieste",
+"wikidata": "Q136735524",
+"color": "#3f88c5",
+"count": 17
+},
+{
+"id": "kopenhagen",
+"name": "Kopenhagen",
+"wikidata": "Q10314624",
+"color": "#800000",
+"count": 16
+},
+{
+"id": "thirdwavecoffeeroastersw",
+"name": "Third Wave Coffee Roasters",
+"wikidata": "Q7785004",
+"color": "#e6194b",
+"count": 16
+},
+{
+"id": "cinnabon",
+"name": "Cinnabon",
+"wikidata": "Q1092539",
+"color": "#b8336a",
+"count": 16
+},
+{
+"id": "coffeebay",
+"name": "Coffeebay",
+"wikidata": "Q61092211",
+"color": "#808000",
+"count": 16
+},
+{
+"id": "baristacoffee",
+"name": "Barista Coffee",
+"wikidata": "Q130525295",
+"color": "#3f88c5",
+"count": 16
+},
+{
+"id": "chatramue",
+"name": "ChaTraMue",
+"wikidata": "Q119154445",
+"color": "#911eb4",
+"count": 16
+},
+{
+"id": "q110278626",
+"name": "Брынза",
+"wikidata": "Q110278626",
+"color": "#4363d8",
+"count": 15
+},
+{
+"id": "juliusmeinl",
+"name": "Julius Meinl",
+"wikidata": "Q670154",
+"color": "#3cb44b",
+"count": 15
+},
+{
+"id": "doppioespresso",
+"name": "Doppio Espresso",
+"wikidata": "Q108927102",
+"color": "#c56a3a",
+"count": 15
+},
+{
+"id": "mulleregerer",
+"name": "Müller & Egerer",
+"wikidata": "Q64140618",
+"color": "#4363d8",
+"count": 15
+},
+{
+"id": "goekenbacken",
+"name": "Goeken backen",
+"wikidata": "Q106823580",
+"color": "#b8336a",
+"count": 15
+},
+{
+"id": "chaodoi",
+"name": "Chao Doi",
+"wikidata": "Q118608511",
+"color": "#e6194b",
+"count": 15
+},
+{
+"id": "timothys",
+"name": "Timothy's",
+"wikidata": "Q7807011",
+"color": "#e6194b",
+"count": 14
+},
+{
+"id": "thebarn",
+"name": "The Barn",
+"wikidata": "Q110545264",
+"color": "#911eb4",
+"count": 14
+},
+{
+"id": "coffeehouse",
+"name": "Coffee House",
+"wikidata": "Q141791435",
+"color": "#808000",
+"count": 14
+},
+{
+"id": "urbanbaristas",
+"name": "Urban Baristas",
+"wikidata": "Q111262189",
+"color": "#469990",
+"count": 14
+},
+{
+"id": "amtcoffee",
+"name": "AMT Coffee",
+"wikidata": "Q80229",
+"color": "#1b998b",
+"count": 14
+},
+{
+"id": "cukierniasowa",
+"name": "Cukiernia Sowa",
+"wikidata": "Q113232449",
+"color": "#808000",
+"count": 14
+},
+{
+"id": "coffeehousew",
+"name": "Coffee House",
+"wikidata": "Q11855430",
+"color": "#3f88c5",
+"count": 14
+},
+{
+"id": "maxxcoffee",
+"name": "Maxx Coffee",
+"wikidata": "Q124651563",
+"color": "#6b8e23",
+"count": 14
+},
+{
+"id": "eln",
+"name": "EL&N",
+"wikidata": "Q131470289",
+"color": "#e6194b",
+"count": 13
+},
+{
+"id": "brothaus",
+"name": "BrotHaus",
+"wikidata": "Q26951425",
+"color": "#c56a3a",
+"count": 13
+},
+{
+"id": "martinauer",
+"name": "Martin Auer",
+"wikidata": "Q55523880",
+"color": "#f58231",
+"count": 13
+},
+{
+"id": "coffeesmith",
+"name": "Coffeesmith",
+"wikidata": "Q120998545",
+"color": "#808000",
+"count": 13
+},
+{
+"id": "flashcoffee",
+"name": "Flash Coffee",
+"wikidata": "Q118627777",
+"color": "#911eb4",
+"count": 13
+},
+{
+"id": "michelspatisserie",
+"name": "Michel's Patisserie",
+"wikidata": "Q6836235",
+"color": "#9a6324",
+"count": 13
+},
+{
+"id": "faborit",
+"name": "Faborit",
+"wikidata": "Q134499716",
+"color": "#f032e6",
+"count": 12
+},
+{
+"id": "williamsfreshcafe",
+"name": "Williams Fresh Cafe",
+"wikidata": "Q106195633",
+"color": "#c56a3a",
+"count": 12
+},
+{
+"id": "maxbrenner",
+"name": "Max Brenner",
+"wikidata": "Q955687",
+"color": "#3cb44b",
+"count": 12
+},
+{
+"id": "baguette",
+"name": "Baguette",
+"wikidata": "Q82512635",
+"color": "#000075",
+"count": 12
+},
+{
+"id": "steiner",
+"name": "Steiner",
+"wikidata": "Q111728988",
+"color": "#911eb4",
+"count": 12
+},
+{
+"id": "pappert",
+"name": "Pappert",
+"wikidata": "Q28549952",
+"color": "#c56a3a",
+"count": 12
+},
+{
+"id": "notes",
+"name": "Notes",
+"wikidata": "Q111656694",
+"color": "#9a6324",
+"count": 12
+},
+{
+"id": "lagkagehuset",
+"name": "Lagkagehuset",
+"wikidata": "Q12323572",
+"color": "#2f4f4f",
+"count": 11
+},
+{
+"id": "goracopolecam",
+"name": "Gorąco Polecam",
+"wikidata": "Q113228125",
+"color": "#f58231",
+"count": 11
+},
+{
+"id": "colicci",
+"name": "Colicci",
+"wikidata": "Q110057606",
+"color": "#3f88c5",
+"count": 11
+},
+{
+"id": "redemptionroasters",
+"name": "Redemption Roasters",
+"wikidata": "Q111657079",
+"color": "#9a6324",
+"count": 11
+},
+{
+"id": "apadariaportuguesa",
+"name": "A Padaria Portuguesa",
+"wikidata": "Q113951278",
+"color": "#911eb4",
+"count": 10
+},
+{
+"id": "ihle",
+"name": "Ihle",
+"wikidata": "Q1626371",
+"color": "#800000",
+"count": 10
+},
+{
+"id": "backereihapp",
+"name": "Bäckerei Happ",
+"wikidata": "Q60303275",
+"color": "#3f88c5",
+"count": 10
+},
+{
+"id": "tradingpostcoffeeroaster",
+"name": "Trading Post Coffee Roasters",
+"wikidata": "Q125354589",
+"color": "#42d4f4",
+"count": 10
+},
+{
+"id": "chocolatecompany",
+"name": "Chocolate Company",
+"wikidata": "Q108926938",
+"color": "#000075",
+"count": 10
+},
+{
+"id": "steinecke",
+"name": "Steinecke",
+"wikidata": "Q57516278",
+"color": "#800000",
+"count": 10
+},
+{
+"id": "realk",
+"name": "RealK",
+"wikidata": "Q132348496",
+"color": "#911eb4",
+"count": 10
+},
+{
+"id": "donutescoffee",
+"name": "Donutes Coffee",
+"wikidata": "Q132010304",
+"color": "#e6194b",
+"count": 10
+},
+{
+"id": "graoespresso",
+"name": "Grão Espresso",
+"wikidata": "Q119252512",
+"color": "#f032e6",
+"count": 9
+},
+{
+"id": "kfc",
+"name": "KFC",
+"wikidata": "Q524757",
+"color": "#800000",
+"count": 9
+},
+{
+"id": "barbarossabackerei",
+"name": "Barbarossa Bäckerei",
+"wikidata": "Q807766",
+"color": "#c56a3a",
+"count": 9
+},
+{
+"id": "dielohners",
+"name": "Die Lohner's",
+"wikidata": "Q105688772",
+"color": "#3f88c5",
+"count": 9
+},
+{
+"id": "petitpret",
+"name": "Petit Pret",
+"wikidata": "Q111448708",
+"color": "#808000",
+"count": 9
+},
+{
+"id": "kleinsbackstube",
+"name": "Klein's Backstube",
+"wikidata": "Q15859675",
+"color": "#911eb4",
+"count": 9
+},
+{
+"id": "vincent",
+"name": "Vincent",
+"wikidata": "Q113308366",
+"color": "#7d5ba6",
+"count": 9
+},
+{
+"id": "cafedroptop",
+"name": "Cafe Droptop",
+"wikidata": "Q28699799",
+"color": "#000075",
+"count": 9
+},
+{
+"id": "calipress",
+"name": "Cali Press",
+"wikidata": "Q110910956",
+"color": "#1b998b",
+"count": 9
+},
+{
+"id": "grind",
+"name": "Grind",
+"wikidata": "Q113687389",
+"color": "#4363d8",
+"count": 9
+},
+{
+"id": "halfmillion",
+"name": "Half Million",
+"wikidata": "Q108537438",
+"color": "#f58231",
+"count": 8
+},
+{
+"id": "javatime",
+"name": "Java Time",
+"wikidata": "Q12204153",
+"color": "#469990",
+"count": 8
+},
+{
+"id": "shakespearecoffeebistro",
+"name": "Shakespeare Coffee & Bistro",
+"wikidata": "Q119561507",
+"color": "#9a6324",
+"count": 8
+},
+{
+"id": "sipl",
+"name": "Sipl",
+"wikidata": "Q122771409",
+"color": "#4363d8",
+"count": 8
+},
+{
+"id": "gilgens",
+"name": "Gilgen's",
+"wikidata": "Q1524314",
+"color": "#1b998b",
+"count": 8
+},
+{
+"id": "hotelchocolat",
+"name": "Hotel Chocolat",
+"wikidata": "Q5911369",
+"color": "#7d5ba6",
+"count": 8
+},
+{
+"id": "stinges",
+"name": "Stinges",
+"wikidata": "Q60478280",
+"color": "#808000",
+"count": 8
+},
+{
+"id": "dreiig",
+"name": "Dreißig",
+"wikidata": "Q1018923",
+"color": "#3cb44b",
+"count": 8
+},
+{
+"id": "ladonuteria",
+"name": "La Donuteria",
+"wikidata": "Q136734522",
+"color": "#469990",
+"count": 8
+},
+{
+"id": "admiralsportwetten",
+"name": "Admiral Sportwetten",
+"wikidata": "Q359138",
+"color": "#911eb4",
+"count": 8
+},
+{
+"id": "brodsalt",
+"name": "Bröd & Salt",
+"wikidata": "Q131369998",
+"color": "#f58231",
+"count": 8
+},
+{
+"id": "honeymoondessert",
+"name": "Honeymoon Dessert",
+"wikidata": "Q11326608",
+"color": "#f032e6",
+"count": 8
+},
+{
+"id": "pickupcoffee",
+"name": "Pickup Coffee",
+"wikidata": "Q126489285",
+"color": "#f032e6",
+"count": 8
+},
+{
+"id": "sanchurro",
+"name": "San Churro",
+"wikidata": "Q61713899",
+"color": "#1b998b",
+"count": 8
+},
+{
+"id": "fcbcoffee",
+"name": "FCB Coffee",
+"wikidata": "Q114677883",
+"color": "#42d4f4",
+"count": 8
+},
+{
+"id": "theflourpotbakery",
+"name": "The Flour Pot Bakery",
+"wikidata": "Q133894343",
+"color": "#b8336a",
+"count": 8
+},
+{
+"id": "castano",
+"name": "Castaño",
+"wikidata": "Q5049629",
+"color": "#4363d8",
+"count": 7
+},
+{
+"id": "pasteleriaartesanalmanol",
+"name": "Pastelería Artesanal Manolo",
+"wikidata": "Q131742395",
+"color": "#911eb4",
+"count": 7
+},
+{
+"id": "mrsfields",
+"name": "Mrs. Fields",
+"wikidata": "Q3866841",
+"color": "#000075",
+"count": 7
+},
+{
+"id": "patisserievalerie",
+"name": "Patisserie Valerie",
+"wikidata": "Q22101966",
+"color": "#000075",
+"count": 7
+},
+{
+"id": "coffeestar",
+"name": "Coffee-star",
+"wikidata": "Q128149124",
+"color": "#6b8e23",
+"count": 7
+},
+{
+"id": "anker",
+"name": "Anker",
+"wikidata": "Q557116",
+"color": "#469990",
+"count": 7
+},
+{
+"id": "dalkommcoffee",
+"name": "Dal.komm Coffee",
+"wikidata": "Q120997961",
+"color": "#3f88c5",
+"count": 7
+},
+{
+"id": "thegrumpybaker",
+"name": "The Grumpy Baker",
+"wikidata": "Q117772090",
+"color": "#911eb4",
+"count": 7
+},
+{
+"id": "ciboespresso",
+"name": "Cibo Espresso",
+"wikidata": "Q5119230",
+"color": "#808000",
+"count": 7
+},
+{
+"id": "greggs",
+"name": "Greggs",
+"wikidata": "Q3403981",
+"color": "#f032e6",
+"count": 7
+},
+{
+"id": "hermanoscolombiancoffeer",
+"name": "Hermanos Colombian Coffee Roasters",
+"wikidata": "Q110408643",
+"color": "#d7263d",
+"count": 7
+},
+{
+"id": "duckbillcookiescoffee",
+"name": "DuckBill Cookies & Coffee",
+"wikidata": "Q110015928",
+"color": "#1b998b",
+"count": 6
+},
+{
+"id": "nicola",
+"name": "Nicola",
+"wikidata": "Q26794407",
+"color": "#7d5ba6",
+"count": 6
+},
+{
+"id": "leonidas",
+"name": "Leonidas",
+"wikidata": "Q80335",
+"color": "#f032e6",
+"count": 6
+},
+{
+"id": "drcafe",
+"name": "dr-cafe",
+"wikidata": "Q105714225",
+"color": "#c56a3a",
+"count": 6
+},
+{
+"id": "simitcidunyas",
+"name": "Simitçi Dünyası",
+"wikidata": "Q130348829",
+"color": "#1b998b",
+"count": 6
+},
+{
+"id": "diroma",
+"name": "Di Roma",
+"wikidata": "Q131469959",
+"color": "#42d4f4",
+"count": 6
+},
+{
+"id": "boheme",
+"name": "Boheme",
+"wikidata": "Q140089658",
+"color": "#911eb4",
+"count": 6
+},
+{
+"id": "derbackerruetz",
+"name": "Der Bäcker Ruetz",
+"wikidata": "Q108266694",
+"color": "#6b8e23",
+"count": 6
+},
+{
+"id": "backwerk",
+"name": "BackWerk",
+"wikidata": "Q798298",
+"color": "#808000",
+"count": 6
+},
+{
+"id": "backerhausveit",
+"name": "Bäckerhaus Veit",
+"wikidata": "Q140459859",
+"color": "#c56a3a",
+"count": 6
+},
+{
+"id": "deedeesfamilycafe",
+"name": "Dee Dee's Family Café",
+"wikidata": "Q120645741",
+"color": "#b8336a",
+"count": 6
+},
+{
+"id": "steiskal",
+"name": "Steiskal",
+"wikidata": "Q111686819",
+"color": "#808000",
+"count": 6
+},
+{
+"id": "vonallworden",
+"name": "von Allwörden",
+"wikidata": "Q60411349",
+"color": "#f032e6",
+"count": 6
+},
+{
+"id": "brammibalsdonuts",
+"name": "Brammibal’s Donuts",
+"wikidata": "Q109229060",
+"color": "#7d5ba6",
+"count": 6
+},
+{
+"id": "hosselmann",
+"name": "Hosselmann",
+"wikidata": "Q107203160",
+"color": "#3f88c5",
+"count": 6
+},
+{
+"id": "dobbe",
+"name": "Döbbe",
+"wikidata": "Q107406829",
+"color": "#d7263d",
+"count": 6
+},
+{
+"id": "kamps",
+"name": "Kamps",
+"wikidata": "Q1723381",
+"color": "#4363d8",
+"count": 6
+},
+{
+"id": "backereischneider",
+"name": "Bäckerei Schneider",
+"wikidata": "Q107985229",
+"color": "#2f4f4f",
+"count": 6
+},
+{
+"id": "blikle",
+"name": "Blikle",
+"wikidata": "Q9174325",
+"color": "#b8336a",
+"count": 6
+},
+{
+"id": "tanker",
+"name": "Tanker",
+"wikidata": "Q132157518",
+"color": "#e6194b",
+"count": 6
+},
+{
+"id": "abc",
+"name": "ABC",
+"wikidata": "Q10397504",
+"color": "#000075",
+"count": 6
+},
+{
+"id": "q12624133",
+"name": "빽다방",
+"wikidata": "Q12624133",
+"color": "#4363d8",
+"count": 6
+},
+{
+"id": "hollywoodbakery",
+"name": "Hollywood Bakery",
+"wikidata": "Q118464724",
+"color": "#e6194b",
+"count": 6
+},
+{
+"id": "woolworths",
+"name": "Woolworths",
+"wikidata": "Q8033997",
+"color": "#b8336a",
+"count": 6
+},
+{
+"id": "nuhealthfood",
+"name": "Nü Health Food",
+"wikidata": "Q130400175",
+"color": "#800000",
+"count": 6
+},
+{
+"id": "torrador",
+"name": "Torrador",
+"wikidata": "Q116645762",
+"color": "#3f88c5",
+"count": 6
+},
+{
+"id": "costaexpress",
+"name": "Costa Express",
+"wikidata": "Q113556385",
+"color": "#911eb4",
+"count": 6
+},
+{
+"id": "esquires",
+"name": "Esquires",
+"wikidata": "Q17069332",
+"color": "#9a6324",
+"count": 6
+},
+{
+"id": "attendant",
+"name": "Attendant",
+"wikidata": "Q113990151",
+"color": "#f58231",
+"count": 6
+},
+{
+"id": "caravan",
+"name": "Caravan",
+"wikidata": "Q114771226",
+"color": "#f58231",
+"count": 6
+},
+{
+"id": "pellini",
+"name": "Pellini",
+"wikidata": "Q119560268",
+"color": "#d7263d",
+"count": 5
+},
+{
+"id": "q106776278",
+"name": "Βενέτη",
+"wikidata": "Q106776278",
+"color": "#f58231",
+"count": 5
+},
+{
+"id": "enilive",
+"name": "Enilive",
+"wikidata": "Q125246327",
+"color": "#e6194b",
+"count": 5
+},
+{
+"id": "kaisersgutebackstube",
+"name": "Kaisers Gute Backstube",
+"wikidata": "Q15116031",
+"color": "#000075",
+"count": 5
+},
+{
+"id": "emilreimann",
+"name": "Emil Reimann",
+"wikidata": "Q15110332",
+"color": "#9a6324",
+"count": 5
+},
+{
+"id": "schafers",
+"name": "Schäfer's",
+"wikidata": "Q1464562",
+"color": "#b8336a",
+"count": 5
+},
+{
+"id": "wienerfeinbackerheberer",
+"name": "Wiener Feinbäcker Heberer",
+"wikidata": "Q15854357",
+"color": "#3cb44b",
+"count": 5
+},
+{
+"id": "schaferdeinbacker",
+"name": "Schäfer Dein Bäcker",
+"wikidata": "Q127417068",
+"color": "#d7263d",
+"count": 5
+},
+{
+"id": "busch",
+"name": "Büsch",
+"wikidata": "Q106823554",
+"color": "#469990",
+"count": 5
+},
+{
+"id": "schwalmerbrotladen",
+"name": "Schwälmer Brotladen",
+"wikidata": "Q133461373",
+"color": "#c56a3a",
+"count": 5
+},
+{
+"id": "globus",
+"name": "Globus",
+"wikidata": "Q457503",
+"color": "#3f88c5",
+"count": 5
+},
+{
+"id": "bachmeier",
+"name": "Bachmeier",
+"wikidata": "Q106823498",
+"color": "#000075",
+"count": 5
+},
+{
+"id": "movenpickcafe",
+"name": "Mövenpick Café",
+"wikidata": "Q126369437",
+"color": "#42d4f4",
+"count": 5
+},
+{
+"id": "mrbrowncafe",
+"name": "Mr. Brown Café",
+"wikidata": "Q21016949",
+"color": "#3f88c5",
+"count": 5
+},
+{
+"id": "yolk",
+"name": "Yolk",
+"wikidata": "Q118611156",
+"color": "#2f4f4f",
+"count": 5
+},
+{
+"id": "saintespresso",
+"name": "Saint Espresso",
+"wikidata": "Q111430035",
+"color": "#e6194b",
+"count": 5
+},
+{
+"id": "rosslyn",
+"name": "Rosslyn",
+"wikidata": "Q132950967",
+"color": "#800000",
+"count": 5
+},
+{
+"id": "bluetokaicoffeeroastersw",
+"name": "Blue Tokai Coffee Roasters",
+"wikidata": "Q124374362",
+"color": "#42d4f4",
+"count": 4
+},
+{
+"id": "baristi",
+"name": "Baristi",
+"wikidata": "Q99959844",
+"color": "#6b8e23",
+"count": 4
+},
+{
+"id": "servicestoredb",
+"name": "ServiceStore DB",
+"wikidata": "Q84482517",
+"color": "#469990",
+"count": 4
+},
+{
+"id": "kaspas",
+"name": "Kaspa's",
+"wikidata": "Q24439133",
+"color": "#800000",
+"count": 4
+},
+{
+"id": "datbackhus",
+"name": "Dat Backhus",
+"wikidata": "Q62093175",
+"color": "#4363d8",
+"count": 4
+},
+{
+"id": "backereigoing",
+"name": "Bäckerei Göing",
+"wikidata": "Q141322738",
+"color": "#7d5ba6",
+"count": 4
+},
+{
+"id": "briochedoree",
+"name": "Brioche Dorée",
+"wikidata": "Q2925606",
+"color": "#d7263d",
+"count": 4
+},
+{
+"id": "rischart",
+"name": "Rischart",
+"wikidata": "Q2154631",
+"color": "#42d4f4",
+"count": 4
+},
+{
+"id": "dermann",
+"name": "Der Mann",
+"wikidata": "Q74356398",
+"color": "#f032e6",
+"count": 4
+},
+{
+"id": "cafecappuccino",
+"name": "Café Cappuccino",
+"wikidata": "Q117317760",
+"color": "#2f4f4f",
+"count": 4
+},
+{
+"id": "ezitismigla",
+"name": "Ezītis miglā",
+"wikidata": "Q138819298",
+"color": "#f032e6",
+"count": 4
+},
+{
+"id": "q4455593",
+"name": "Теремок",
+"wikidata": "Q4455593",
+"color": "#b8336a",
+"count": 4
+},
+{
+"id": "foamcoffee",
+"name": "Foam Coffee",
+"wikidata": "Q141592639",
+"color": "#f032e6",
+"count": 4
+},
+{
+"id": "doro",
+"name": "D'Oro",
+"wikidata": "Q119134832",
+"color": "#1b998b",
+"count": 4
+},
+{
+"id": "rotio",
+"name": "Roti'O",
+"wikidata": "Q124354233",
+"color": "#e6194b",
+"count": 4
+},
+{
+"id": "pretamanger",
+"name": "Pret A Manger",
+"wikidata": "Q2109109",
+"color": "#6b8e23",
+"count": 4
+},
+{
+"id": "cornishbakery",
+"name": "Cornish Bakery",
+"wikidata": "Q124030035",
+"color": "#c56a3a",
+"count": 4
+},
+{
+"id": "changeplease",
+"name": "Change Please",
+"wikidata": "Q111964713",
+"color": "#1b998b",
+"count": 4
+},
+{
+"id": "storestreetespresso",
+"name": "Store Street Espresso",
+"wikidata": "Q114008554",
+"color": "#7d5ba6",
+"count": 4
+},
+{
+"id": "panishop",
+"name": "Panishop",
+"wikidata": "Q108472015",
+"color": "#c56a3a",
+"count": 3
+},
+{
+"id": "huilaushan",
+"name": "Hui Lau Shan",
+"wikidata": "Q5934913",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "panpaya",
+"name": "Pan Pa' Ya!",
+"wikidata": "Q131744932",
+"color": "#800000",
+"count": 3
+},
+{
+"id": "7eleven",
+"name": "7-Eleven",
+"wikidata": "Q259340",
+"color": "#1b998b",
+"count": 3
+},
+{
+"id": "q118347431",
+"name": "Տաշիր Պիցցա",
+"wikidata": "Q118347431",
+"color": "#42d4f4",
+"count": 3
+},
+{
+"id": "viena",
+"name": "Viena",
+"wikidata": "Q11954717",
+"color": "#3f88c5",
+"count": 3
+},
+{
+"id": "keim",
+"name": "Keim",
+"wikidata": "Q134360343",
+"color": "#3cb44b",
+"count": 3
+},
+{
+"id": "backhaushackner",
+"name": "Backhaus Hackner",
+"wikidata": "Q122761485",
+"color": "#f032e6",
+"count": 3
+},
+{
+"id": "dblounge",
+"name": "DB Lounge",
+"wikidata": "Q1152059",
+"color": "#9a6324",
+"count": 3
+},
+{
+"id": "hinnerbacker",
+"name": "Hinnerbäcker",
+"wikidata": "Q107985183",
+"color": "#800000",
+"count": 3
+},
+{
+"id": "backhausnahrstedt",
+"name": "Backhaus Nahrstedt",
+"wikidata": "Q798438",
+"color": "#3f88c5",
+"count": 3
+},
+{
+"id": "derbackereifler",
+"name": "Der Bäcker Eifler",
+"wikidata": "Q130551734",
+"color": "#800000",
+"count": 3
+},
+{
+"id": "perkyblenders",
+"name": "Perky Blenders",
+"wikidata": "Q123003976",
+"color": "#b8336a",
+"count": 3
+},
+{
+"id": "odinfoodcafe",
+"name": "Odin Foodcafé",
+"wikidata": "Q133457369",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "flocafe",
+"name": "Flocafé",
+"wikidata": "Q5459945",
+"color": "#7d5ba6",
+"count": 3
+},
+{
+"id": "biltema",
+"name": "Biltema",
+"wikidata": "Q3355552",
+"color": "#9a6324",
+"count": 3
+},
+{
+"id": "backhaushennig",
+"name": "Backhaus Hennig",
+"wikidata": "Q112186151",
+"color": "#1b998b",
+"count": 3
+},
+{
+"id": "lindt",
+"name": "Lindt",
+"wikidata": "Q152822",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "wienerroither",
+"name": "Wienerroither",
+"wikidata": "Q110474658",
+"color": "#6b8e23",
+"count": 3
+},
+{
+"id": "lipotipekseg",
+"name": "Lipóti Pékség",
+"wikidata": "Q128245525",
+"color": "#d7263d",
+"count": 3
+},
+{
+"id": "robertscoffee",
+"name": "Robert's Coffee",
+"wikidata": "Q1445337",
+"color": "#f58231",
+"count": 3
+},
+{
+"id": "neste",
+"name": "Neste",
+"wikidata": "Q616376",
+"color": "#b8336a",
+"count": 3
+},
+{
+"id": "brodsaltw",
+"name": "Bröd & Salt",
+"wikidata": "Q124048835",
+"color": "#f032e6",
+"count": 3
+},
+{
+"id": "q96323645",
+"name": "味多美",
+"wikidata": "Q96323645",
+"color": "#4363d8",
+"count": 3
+},
+{
+"id": "banjosbakerycafe",
+"name": "Banjo's Bakery Cafe",
+"wikidata": "Q105904686",
+"color": "#c56a3a",
+"count": 3
+},
+{
+"id": "cacaushow",
+"name": "Cacau Show",
+"wikidata": "Q9671713",
+"color": "#3cb44b",
+"count": 3
+},
+{
+"id": "cooplands",
+"name": "Cooplands",
+"wikidata": "Q5167971",
+"color": "#6b8e23",
+"count": 3
+},
+{
+"id": "frequencycoffee",
+"name": "Frequency Coffee",
+"wikidata": "Q133307331",
+"color": "#3f88c5",
+"count": 3
+},
+{
+"id": "lantana",
+"name": "Lantana",
+"wikidata": "Q119812680",
+"color": "#911eb4",
+"count": 3
+},
+{
+"id": "hoppercoffee",
+"name": "Hopper Coffee",
+"wikidata": "Q130711093",
+"color": "#6b8e23",
+"count": 3
+},
+{
+"id": "17grams",
+"name": "17 Grams",
+"wikidata": "Q136439071",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "pelicanocoffeeco",
+"name": "Pelicano coffee co.",
+"wikidata": "Q120653251",
+"color": "#f032e6",
+"count": 3
+}
+]

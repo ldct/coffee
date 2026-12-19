@@ -354,7 +354,7 @@
 "id": "aromaespressobar",
 "name": "Aroma Espresso Bar",
 "wikidata": "Q2909872",
-"color": "#e6194b",
+"color": "#5e35b1",
 "count": 23
 },
 {
@@ -393,7 +393,7 @@
 "id": "gloriajeans",
 "name": "Gloria Jean's",
 "wikidata": "Q2666365",
-"color": "#ffd8b1",
+"color": "#7b1f23",
 "count": 19,
 "logo": "/logos/gloriajeans.png"
 },
@@ -463,7 +463,7 @@
 "id": "barista",
 "name": "Barista",
 "wikidata": "Q644735",
-"color": "#800000",
+"color": "#4b2e83",
 "count": 17,
 "logo": "/logos/barista.png"
 },
@@ -756,7 +756,7 @@
 "id": "secondcup",
 "name": "Second Cup",
 "wikidata": "Q862180",
-"color": "#f032e6",
+"color": "#7b3f00",
 "count": 11
 },
 {
@@ -847,7 +847,7 @@
 "id": "caffebene",
 "name": "caffé bene",
 "wikidata": "Q5017149",
-"color": "#3cb44b",
+"color": "#6d1b7b",
 "count": 10
 },
 {
@@ -2422,7 +2422,7 @@
 "id": "juanvaldezcafe",
 "name": "Juan Valdez Café",
 "wikidata": "Q6301102",
-"color": "#2f4f4f",
+"color": "#a6192e",
 "count": 5
 },
 {
@@ -3388,7 +3388,7 @@
 "id": "costa",
 "name": "Costa",
 "wikidata": "Q608845",
-"color": "#4363d8",
+"color": "#6d1f37",
 "count": 4
 },
 {
@@ -3410,7 +3410,7 @@
 "id": "coffeeshopcompany",
 "name": "Coffeeshop Company",
 "wikidata": "Q873767",
-"color": "#808000",
+"color": "#8d6e63",
 "count": 4
 },
 {

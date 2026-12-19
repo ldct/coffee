@@ -79,6 +79,38 @@
   "Q5893524": [
    "honeydew",
    "#f2a900"
+  ],
+  "Q2909872": [
+   "aromaespressobar",
+   "#5e35b1"
+  ],
+  "Q2666365": [
+   "gloriajeans",
+   "#7b1f23"
+  ],
+  "Q644735": [
+   "barista",
+   "#4b2e83"
+  ],
+  "Q862180": [
+   "secondcup",
+   "#7b3f00"
+  ],
+  "Q5017149": [
+   "caffebene",
+   "#6d1b7b"
+  ],
+  "Q6301102": [
+   "juanvaldezcafe",
+   "#a6192e"
+  ],
+  "Q608845": [
+   "costa",
+   "#6d1f37"
+  ],
+  "Q873767": [
+   "coffeeshopcompany",
+   "#8d6e63"
   ]
  },
  "exclude_re": "smoothie|juice|cookie|crumbl|insomnia|mango mango|clean eatz|panera|einstein|hteao|7 leaves|hui lau shan|broken egg|toastique|south block|acai|creamery|ice cream|frozen yogurt|gelato|tropical smoothie",
