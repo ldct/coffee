@@ -1,0 +1,1131 @@
+[
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#6d1f37",
+"count": 2408,
+"logo": "/logos/costa.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 1290,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "caffenero",
+"name": "Caffè Nero",
+"wikidata": "Q675808",
+"color": "#1d3f72",
+"count": 601,
+"logo": "/logos/caffenero.png"
+},
+{
+"id": "pretamanger",
+"name": "Pret A Manger",
+"wikidata": "Q2109109",
+"color": "#862633",
+"count": 471,
+"logo": "/logos/pretamanger.png"
+},
+{
+"id": "coffee1",
+"name": "Coffee#1",
+"wikidata": "Q22032058",
+"color": "#e4002b",
+"count": 123,
+"logo": "/logos/coffee1.png"
+},
+{
+"id": "blacksheepcoffee",
+"name": "Black Sheep Coffee",
+"wikidata": "Q109745011",
+"color": "#111111",
+"count": 108,
+"logo": "/logos/blacksheepcoffee.png"
+},
+{
+"id": "joejuice",
+"name": "Joe & The Juice",
+"wikidata": "Q26221514",
+"color": "#e2007a",
+"count": 76,
+"logo": "/logos/joejuice.png"
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 69,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "esquires",
+"name": "Esquires",
+"wikidata": "Q17069332",
+"color": "#5b2c1a",
+"count": 68,
+"logo": "/logos/esquires.png"
+},
+{
+"id": "cafelocal",
+"name": "Café Local / Pumpkin",
+"wikidata": "Q27825961",
+"color": "#00857c",
+"count": 59
+},
+{
+"id": "muffinbreak",
+"name": "Muffin Break",
+"wikidata": "Q16964876",
+"color": "#f58025",
+"count": 55,
+"logo": "/logos/muffinbreak.png"
+},
+{
+"id": "gailsbakery",
+"name": "GAIL's Bakery",
+"wikidata": "Q110662562",
+"color": "#2b2b6b",
+"count": 53,
+"logo": "/logos/gailsbakery.png"
+},
+{
+"id": "urbanbaristas",
+"name": "Urban Baristas",
+"wikidata": "Q111262189",
+"color": "#9a6324",
+"count": 46,
+"logo": "/logos/urbanbaristas.png"
+},
+{
+"id": "blankstreetcoffee",
+"name": "Blank Street Coffee",
+"wikidata": "Q114792509",
+"color": "#4a7c59",
+"count": 42,
+"logo": "/logos/blankstreetcoffee.png"
+},
+{
+"id": "puccinos",
+"name": "Puccino's",
+"wikidata": "Q134366319",
+"color": "#9a6324",
+"count": 36,
+"logo": "/logos/puccinos.png"
+},
+{
+"id": "bakersbaristas",
+"name": "Bakers + Baristas",
+"wikidata": "Q85199581",
+"color": "#c56a3a",
+"count": 31,
+"logo": "/logos/bakersbaristas.png"
+},
+{
+"id": "lounges",
+"name": "Lounges",
+"wikidata": "Q114313933",
+"color": "#a9a9a9",
+"count": 27,
+"logo": "/logos/lounges.png"
+},
+{
+"id": "harrishoole",
+"name": "Harris + Hoole",
+"wikidata": "Q19903306",
+"color": "#a9a9a9",
+"count": 27,
+"logo": "/logos/harrishoole.png"
+},
+{
+"id": "bostonteaparty",
+"name": "Boston Tea Party",
+"wikidata": "Q23461358",
+"color": "#aaffc3",
+"count": 27,
+"logo": "/logos/bostonteaparty.png"
+},
+{
+"id": "lgbtoast",
+"name": "Toast",
+"color": "#d4a017",
+"count": 24,
+"logo": "/logos/lgbtoast.png"
+},
+{
+"id": "watchhouse",
+"name": "WatchHouse",
+"wikidata": "Q121339538",
+"color": "#bfef45",
+"count": 23,
+"logo": "/logos/watchhouse.png"
+},
+{
+"id": "lgbpoppins",
+"name": "Poppins",
+"color": "#c2185b",
+"count": 22,
+"logo": "/logos/lgbpoppins.png"
+},
+{
+"id": "lgbsohocoffeeco",
+"name": "Soho Coffee Co.",
+"color": "#e30613",
+"count": 22
+},
+{
+"id": "bobandberts",
+"name": "Bob & Berts",
+"wikidata": "Q113494662",
+"color": "#3cb44b",
+"count": 18,
+"logo": "/logos/bobandberts.png"
+},
+{
+"id": "200degreescoffee",
+"name": "200 Degrees Coffee",
+"wikidata": "Q140248241",
+"color": "#ffd8b1",
+"count": 18,
+"logo": "/logos/200degreescoffee.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 18,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "lgbboswells",
+"name": "Boswells",
+"color": "#6b8e23",
+"local": true,
+"count": 17
+},
+{
+"id": "saintespresso",
+"name": "Saint Espresso",
+"wikidata": "Q111430035",
+"color": "#000075",
+"count": 16,
+"logo": "/logos/saintespresso.png"
+},
+{
+"id": "jamaicablue",
+"name": "Jamaica Blue",
+"wikidata": "Q24965819",
+"color": "#2f4f4f",
+"count": 16,
+"logo": "/logos/jamaicablue.png"
+},
+{
+"id": "lgbgourmetcoffeebar",
+"name": "Gourmet Coffee Bar & Kitchen",
+"color": "#1f3d2b",
+"count": 15,
+"logo": "/logos/lgbgourmetcoffeebar.png"
+},
+{
+"id": "caffeconcerto",
+"name": "Caffè Concerto",
+"wikidata": "Q28035391",
+"color": "#911eb4",
+"count": 15,
+"logo": "/logos/caffeconcerto.png"
+},
+{
+"id": "colicci",
+"name": "Colicci",
+"wikidata": "Q110057606",
+"color": "#2f4f4f",
+"count": 13,
+"logo": "/logos/colicci.png"
+},
+{
+"id": "patisserievalerie",
+"name": "Patisserie Valerie",
+"wikidata": "Q22101966",
+"color": "#800000",
+"count": 13,
+"logo": "/logos/patisserievalerie.png"
+},
+{
+"id": "amtcoffee",
+"name": "AMT Coffee",
+"wikidata": "Q80229",
+"color": "#800000",
+"count": 13,
+"logo": "/logos/amtcoffee.png"
+},
+{
+"id": "lgbcoffilab",
+"name": "Coffi Lab",
+"color": "#e6194b",
+"local": true,
+"count": 12
+},
+{
+"id": "notes",
+"name": "Notes",
+"wikidata": "Q111656694",
+"color": "#6b8e23",
+"count": 12,
+"logo": "/logos/notes.png"
+},
+{
+"id": "redemptionroasters",
+"name": "Redemption Roasters",
+"wikidata": "Q111657079",
+"color": "#aaffc3",
+"count": 12,
+"logo": "/logos/redemptionroasters.png"
+},
+{
+"id": "cornishbakery",
+"name": "Cornish Bakery",
+"wikidata": "Q124030035",
+"color": "#bfef45",
+"count": 12
+},
+{
+"id": "lgbhagen",
+"name": "Hagen",
+"color": "#455a64",
+"count": 11,
+"logo": "/logos/lgbhagen.png"
+},
+{
+"id": "lgbbenugo",
+"name": "Benugo",
+"color": "#4363d8",
+"local": true,
+"count": 11,
+"logo": "/logos/lgbbenugo.png"
+},
+{
+"id": "lgbtaylors",
+"name": "Taylors",
+"color": "#f58231",
+"local": true,
+"count": 11,
+"logo": "/logos/lgbtaylors.png"
+},
+{
+"id": "tradingpostcoffeeroaster",
+"name": "Trading Post Coffee Roasters",
+"wikidata": "Q125354589",
+"color": "#a9a9a9",
+"count": 11,
+"logo": "/logos/tradingpostcoffeeroaster.png"
+},
+{
+"id": "lgbtwomagpiesbakery",
+"name": "Two Magpies Bakery",
+"color": "#3cb44b",
+"local": true,
+"count": 10,
+"logo": "/logos/lgbtwomagpiesbakery.png"
+},
+{
+"id": "elandn",
+"name": "EL&N",
+"wikidata": "Q131470289",
+"color": "#9a6324",
+"count": 10,
+"logo": "/logos/elandn.png"
+},
+{
+"id": "insomnia",
+"name": "Insomnia",
+"wikidata": "Q6038271",
+"color": "#c4122f",
+"count": 10,
+"logo": "/logos/insomnia.png"
+},
+{
+"id": "lgb92degrees",
+"name": "92 Degrees",
+"color": "#e6beff",
+"local": true,
+"count": 9,
+"logo": "/logos/lgb92degrees.png"
+},
+{
+"id": "flyinghorsecoffee",
+"name": "Flying Horse Coffee",
+"wikidata": "Q123578208",
+"color": "#4363d8",
+"count": 9,
+"logo": "/logos/flyinghorsecoffee.png"
+},
+{
+"id": "lgbbradleyscoffee",
+"name": "Bradleys Coffee",
+"color": "#fabed4",
+"local": true,
+"count": 8,
+"logo": "/logos/lgbbradleyscoffee.png"
+},
+{
+"id": "lgbcoffico",
+"name": "Coffi Co",
+"color": "#aaffc3",
+"local": true,
+"count": 8,
+"logo": "/logos/lgbcoffico.png"
+},
+{
+"id": "lgbkissthehippo",
+"name": "Kiss the Hippo",
+"color": "#808000",
+"local": true,
+"count": 8,
+"logo": "/logos/lgbkissthehippo.png"
+},
+{
+"id": "lgbnotjustcoffee",
+"name": "Not Just Coffee",
+"color": "#c56a3a",
+"local": true,
+"count": 8,
+"logo": "/logos/lgbnotjustcoffee.png"
+},
+{
+"id": "lgbpeartreecafe",
+"name": "Pear Tree Cafe",
+"color": "#bfef45",
+"local": true,
+"count": 8,
+"logo": "/logos/lgbpeartreecafe.png"
+},
+{
+"id": "lgbsocietycafe",
+"name": "Society Cafe",
+"color": "#f032e6",
+"local": true,
+"count": 8,
+"logo": "/logos/lgbsocietycafe.png"
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#f032e6",
+"count": 8,
+"logo": "/logos/arabica.png"
+},
+{
+"id": "grind",
+"name": "Grind",
+"wikidata": "Q113687389",
+"color": "#000075",
+"count": 8,
+"logo": "/logos/grind.png"
+},
+{
+"id": "fcbcoffee",
+"name": "FCB Coffee",
+"wikidata": "Q114677883",
+"color": "#3cb44b",
+"count": 8,
+"logo": "/logos/fcbcoffee.png"
+},
+{
+"id": "caravan",
+"name": "Caravan",
+"wikidata": "Q114771226",
+"color": "#469990",
+"count": 8,
+"logo": "/logos/caravan.png"
+},
+{
+"id": "theflourpotbakery",
+"name": "The Flour Pot Bakery",
+"wikidata": "Q133894343",
+"color": "#fabed4",
+"count": 8
+},
+{
+"id": "lgbrhodeisland",
+"name": "Rhode Island Coffee",
+"color": "#0d47a1",
+"count": 7,
+"logo": "/logos/lgbrhodeisland.png"
+},
+{
+"id": "lgbcoffeelink",
+"name": "Coffee Link",
+"color": "#800000",
+"local": true,
+"count": 7,
+"logo": "/logos/lgbcoffeelink.png"
+},
+{
+"id": "lgbdnisi",
+"name": "Dnisi",
+"color": "#9a6324",
+"local": true,
+"count": 7,
+"logo": "/logos/lgbdnisi.png"
+},
+{
+"id": "lgbmegans",
+"name": "Megan's",
+"color": "#2f4f4f",
+"local": true,
+"count": 7,
+"logo": "/logos/lgbmegans.png"
+},
+{
+"id": "lgbmoosecoffee",
+"name": "Moose Coffee",
+"color": "#ffd8b1",
+"local": true,
+"count": 7,
+"logo": "/logos/lgbmoosecoffee.png"
+},
+{
+"id": "lgbnkora",
+"name": "Nkora",
+"color": "#fabed4",
+"local": true,
+"count": 7,
+"logo": "/logos/lgbnkora.png"
+},
+{
+"id": "lgbwaterlootea",
+"name": "Waterloo Tea",
+"color": "#a9a9a9",
+"local": true,
+"count": 7,
+"logo": "/logos/lgbwaterlootea.png"
+},
+{
+"id": "hermanoscolombiancoffeer",
+"name": "Hermanos Colombian Coffee Roasters",
+"wikidata": "Q110408643",
+"color": "#aaffc3",
+"count": 7,
+"logo": "/logos/hermanoscolombiancoffeer.png"
+},
+{
+"id": "deedeesfamilycafe",
+"name": "Dee Dee's Family Café",
+"wikidata": "Q120645741",
+"color": "#a9a9a9",
+"count": 7
+},
+{
+"id": "lepainquotidien",
+"name": "Le Pain Quotidien",
+"wikidata": "Q2046903",
+"color": "#c56a3a",
+"count": 7,
+"logo": "/logos/lepainquotidien.png"
+},
+{
+"id": "coffeerepublic",
+"name": "Coffee Republic",
+"wikidata": "Q5140923",
+"color": "#000075",
+"count": 7,
+"logo": "/logos/coffeerepublic.png"
+},
+{
+"id": "lgbpaddyscotts",
+"name": "Paddy & Scott's",
+"color": "#f9a825",
+"count": 6,
+"logo": "/logos/lgbpaddyscotts.png"
+},
+{
+"id": "lgbbear",
+"name": "Bear",
+"color": "#a9a9a9",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbbear.png"
+},
+{
+"id": "lgbcentenarycoffeeandco",
+"name": "Centenary Coffee & Co",
+"color": "#bfef45",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbcentenarycoffeeandco.png"
+},
+{
+"id": "lgbexchangecoffeeco",
+"name": "Exchange Coffee Co.",
+"color": "#ffd8b1",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbexchangecoffeeco.png"
+},
+{
+"id": "lgbfego",
+"name": "Fego",
+"color": "#4363d8",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbfego.png"
+},
+{
+"id": "lgbmimisbakehouse",
+"name": "Mimi's Bakehouse",
+"color": "#e6194b",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbmimisbakehouse.png"
+},
+{
+"id": "lgbmokoko",
+"name": "Mokoko",
+"color": "#808000",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbmokoko.png"
+},
+{
+"id": "lgbthecolombiancompany",
+"name": "The Colombian Company",
+"color": "#c56a3a",
+"local": true,
+"count": 6,
+"logo": "/logos/lgbthecolombiancompany.png"
+},
+{
+"id": "coffeelab",
+"name": "Coffee Lab",
+"wikidata": "Q109568497",
+"color": "#2f4f4f",
+"count": 6,
+"logo": "/logos/coffeelab.png"
+},
+{
+"id": "attendant",
+"name": "Attendant",
+"wikidata": "Q113990151",
+"color": "#f58231",
+"count": 6,
+"logo": "/logos/attendant.png"
+},
+{
+"id": "oleandsteen",
+"name": "Ole & Steen",
+"wikidata": "Q12323572",
+"color": "#42d4f4",
+"count": 6,
+"logo": "/logos/oleandsteen.png"
+},
+{
+"id": "frequencycoffee",
+"name": "Frequency Coffee",
+"wikidata": "Q133307331",
+"color": "#f032e6",
+"count": 6
+},
+{
+"id": "lgbalma",
+"name": "Alma",
+"color": "#bfef45",
+"local": true,
+"count": 5
+},
+{
+"id": "lgbbeam",
+"name": "Beam",
+"color": "#a9a9a9",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbbeam.png"
+},
+{
+"id": "lgbbrownlanedeli",
+"name": "Brown Lane Deli",
+"color": "#ffd8b1",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbbrownlanedeli.png"
+},
+{
+"id": "lgbcafeambio",
+"name": "Cafe Ambio",
+"color": "#bfef45",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbcafeambio.png"
+},
+{
+"id": "lgbhuffkins",
+"name": "Huffkins",
+"color": "#dcbeff",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbhuffkins.png"
+},
+{
+"id": "lgbjoeyscafe",
+"name": "Joey's Cafe",
+"color": "#9a6324",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbjoeyscafe.png"
+},
+{
+"id": "lgbleto",
+"name": "L'Eto",
+"color": "#aaffc3",
+"local": true,
+"count": 5
+},
+{
+"id": "lgborigin",
+"name": "Origin",
+"color": "#f032e6",
+"local": true,
+"count": 5,
+"logo": "/logos/lgborigin.png"
+},
+{
+"id": "lgbpistachiosinthepark",
+"name": "Pistachios In The Park",
+"color": "#ffd8b1",
+"local": true,
+"count": 5
+},
+{
+"id": "lgbsoderberg",
+"name": "Söderberg",
+"color": "#911eb4",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbsoderberg.png"
+},
+{
+"id": "lgbspitfireespresso",
+"name": "Spitfire Espresso",
+"color": "#c56a3a",
+"local": true,
+"count": 5
+},
+{
+"id": "lgbthemissingbean",
+"name": "The Missing Bean",
+"color": "#6b8e23",
+"local": true,
+"count": 5,
+"logo": "/logos/lgbthemissingbean.png"
+},
+{
+"id": "yolk",
+"name": "Yolk",
+"wikidata": "Q118611156",
+"color": "#f58231",
+"count": 5,
+"logo": "/logos/yolk.png"
+},
+{
+"id": "lantana",
+"name": "Lantana",
+"wikidata": "Q119812680",
+"color": "#000075",
+"count": 5,
+"logo": "/logos/lantana.png"
+},
+{
+"id": "hoppercoffee",
+"name": "Hopper Coffee",
+"wikidata": "Q130711093",
+"color": "#911eb4",
+"count": 5
+},
+{
+"id": "rosslyn",
+"name": "Rosslyn",
+"wikidata": "Q132950967",
+"color": "#e6beff",
+"count": 5
+},
+{
+"id": "obriens",
+"name": "O'Briens",
+"wikidata": "Q7071686",
+"color": "#00843d",
+"count": 5,
+"logo": "/logos/obriens.png"
+},
+{
+"id": "lgbboldstreetcoffee",
+"name": "Bold Street Coffee",
+"color": "#4363d8",
+"local": true,
+"count": 4,
+"logo": "/logos/lgbboldstreetcoffee.png"
+},
+{
+"id": "lgbdoppiocoffee",
+"name": "Doppio Coffee",
+"color": "#469990",
+"local": true,
+"count": 4
+},
+{
+"id": "lgbfuckoffee",
+"name": "Fuckoffee",
+"color": "#fabed4",
+"local": true,
+"count": 4
+},
+{
+"id": "lgbkatsute100",
+"name": "Katsute100",
+"color": "#42d4f4",
+"local": true,
+"count": 4,
+"logo": "/logos/lgbkatsute100.png"
+},
+{
+"id": "lgblockdownbakehouse",
+"name": "Lockdown Bakehouse",
+"color": "#e6beff",
+"local": true,
+"count": 4,
+"logo": "/logos/lgblockdownbakehouse.png"
+},
+{
+"id": "lgbmonmouthcoffeecompany",
+"name": "Monmouth Coffee Company",
+"color": "#3cb44b",
+"local": true,
+"count": 4,
+"logo": "/logos/lgbmonmouthcoffeecompany.png"
+},
+{
+"id": "lgbozonecoffeeroasters",
+"name": "Ozone Coffee Roasters",
+"color": "#e6194b",
+"local": true,
+"count": 4,
+"logo": "/logos/lgbozonecoffeeroasters.png"
+},
+{
+"id": "lgbpeggys",
+"name": "Peggy's",
+"color": "#4363d8",
+"local": true,
+"count": 4,
+"logo": "/logos/lgbpeggys.png"
+},
+{
+"id": "lgbstir",
+"name": "Stir",
+"color": "#e6beff",
+"local": true,
+"count": 4,
+"logo": "/logos/lgbstir.png"
+},
+{
+"id": "changeplease",
+"name": "Change Please",
+"wikidata": "Q111964713",
+"color": "#e6beff",
+"count": 4,
+"logo": "/logos/changeplease.png"
+},
+{
+"id": "storestreetespresso",
+"name": "Store Street Espresso",
+"wikidata": "Q114008554",
+"color": "#3cb44b",
+"count": 4
+},
+{
+"id": "wolfoxorganiccoffeeroast",
+"name": "Wolfox Organic Coffee Roasters",
+"wikidata": "Q118180579",
+"color": "#e6beff",
+"count": 4,
+"logo": "/logos/wolfoxorganiccoffeeroast.png"
+},
+{
+"id": "pelicanocoffeeco",
+"name": "Pelicano coffee co.",
+"wikidata": "Q120653251",
+"color": "#4363d8",
+"count": 4,
+"logo": "/logos/pelicanocoffeeco.png"
+},
+{
+"id": "perkyblenders",
+"name": "Perky Blenders",
+"wikidata": "Q123003976",
+"color": "#9a6324",
+"count": 4
+},
+{
+"id": "lgbdepartmentofcoffee",
+"name": "Department of Coffee and Social Affairs",
+"color": "#212121",
+"count": 3,
+"logo": "/logos/lgbdepartmentofcoffee.png"
+},
+{
+"id": "lgb1901caffebistro",
+"name": "1901 Caffe Bistro",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/lgb1901caffebistro.png"
+},
+{
+"id": "lgballpressespressobar",
+"name": "Allpress Espresso Bar",
+"color": "#ffd8b1",
+"local": true,
+"count": 3,
+"logo": "/logos/lgballpressespressobar.png"
+},
+{
+"id": "lgbaromi",
+"name": "Aromi",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbaromi.png"
+},
+{
+"id": "lgbbeencoffee",
+"name": "Been Coffee",
+"color": "#bfef45",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbbeencoffee.png"
+},
+{
+"id": "lgbblended",
+"name": "Blended",
+"color": "#f58231",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbblended.png"
+},
+{
+"id": "lgbcairngorm",
+"name": "Cairngorm",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbcairngorm.png"
+},
+{
+"id": "lgbcoffeeisland",
+"name": "Coffee Island",
+"color": "#3cb44b",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbcoffeeisland.png"
+},
+{
+"id": "lgbcolombiacoffeeroasters",
+"name": "Colombia Coffee Roasters",
+"color": "#911eb4",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbcolombiacoffeeroasters.png"
+},
+{
+"id": "lgbdiggles",
+"name": "Diggles",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lgbeliane",
+"name": "Eliane",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbeliane.png"
+},
+{
+"id": "lgbfiltr",
+"name": "Filtr",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbfiltr.png"
+},
+{
+"id": "lgbfitzbillies",
+"name": "Fitzbillies",
+"color": "#800000",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbfitzbillies.png"
+},
+{
+"id": "lgbfrenchfranks",
+"name": "French Franks",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "lgbfusion",
+"name": "Fusion",
+"color": "#f58231",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbfusion.png"
+},
+{
+"id": "lgbfwdcoffee",
+"name": "FWD:Coffee",
+"color": "#bfef45",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbfwdcoffee.png"
+},
+{
+"id": "lgbgaragecoffee",
+"name": "Garage Coffee",
+"color": "#e6beff",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbgaragecoffee.png"
+},
+{
+"id": "lgbhotnumbers",
+"name": "Hot Numbers",
+"color": "#aaffc3",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbhotnumbers.png"
+},
+{
+"id": "lgbkaffeine",
+"name": "Kaffeine",
+"color": "#e6194b",
+"local": true,
+"count": 3
+},
+{
+"id": "lgbkickbackcoffee",
+"name": "Kickback Coffee",
+"color": "#469990",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbkickbackcoffee.png"
+},
+{
+"id": "lgbkinilk",
+"name": "KIN+ILK",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbkinilk.png"
+},
+{
+"id": "lgbkofra",
+"name": "Kofra",
+"color": "#f58231",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbkofra.png"
+},
+{
+"id": "lgblabottegamilanese",
+"name": "La Bottega Milanese",
+"color": "#000075",
+"local": true,
+"count": 3
+},
+{
+"id": "lgbmissingbean",
+"name": "Missing Bean",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbmissingbean.png"
+},
+{
+"id": "lgbpapercup",
+"name": "Papercup",
+"color": "#ffd8b1",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbpapercup.png"
+},
+{
+"id": "lgbrisingcafe",
+"name": "Rising Cafe",
+"color": "#6b8e23",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbrisingcafe.png"
+},
+{
+"id": "lgbstorycoffee",
+"name": "Story Coffee",
+"color": "#808000",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbstorycoffee.png"
+},
+{
+"id": "lgbstrangerscoffeecompany",
+"name": "Strangers Coffee Company",
+"color": "#911eb4",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbstrangerscoffeecompany.png"
+},
+{
+"id": "lgbteignbean",
+"name": "Teign Bean",
+"color": "#800000",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbteignbean.png"
+},
+{
+"id": "lgbtheblackpenny",
+"name": "The Black Penny",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbtheblackpenny.png"
+},
+{
+"id": "lgbthesteamhouse",
+"name": "The Steamhouse",
+"color": "#911eb4",
+"local": true,
+"count": 3,
+"logo": "/logos/lgbthesteamhouse.png"
+},
+{
+"id": "lgbwhitemulberries",
+"name": "White Mulberries",
+"color": "#c56a3a",
+"local": true,
+"count": 3
+},
+{
+"id": "17grams",
+"name": "17 Grams",
+"wikidata": "Q136439071",
+"color": "#c56a3a",
+"count": 3,
+"logo": "/logos/17grams.png"
+}
+]

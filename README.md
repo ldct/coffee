@@ -1,27 +1,30 @@
 # Coffee chain maps
 
-Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the coffee map colours each region (US county, Canadian census division, Mexican municipio, Japanese municipality, French département) by its most common chain, and at world zoom each whole country. Every other country in the world is coloured too, but only at the country level (no regions or shops).
+Maps of coffee and boba shops from OpenStreetMap, with a bar showing what share of the shops in view belong to each chain. At low zoom the coffee map colours each region (US county, Canadian census division, Mexican municipio, Japanese municipality, French département, UK local authority district, Irish local authority) by its most common chain, and at world zoom each whole country. Every other country in the world is coloured too, but only at the country level (no regions or shops).
 
-There are two maps: coffee in the US, Canada, Mexico, Japan and France on one map (`/coffee/`, starting on the US, with buttons to jump between countries), and boba in Singapore. The per-country URLs (`/coffee-us/`, `/coffee-ca/`, `/coffee-mx/`, `/coffee-jp/`, `/coffee-fr/`) redirect to `/coffee/` centred on that country.
+There are two maps: coffee in the US, Canada, Mexico, Japan, France, the UK and Ireland on one map (`/coffee/`, starting on the US, with buttons to jump between countries), and boba in Singapore. The per-country URLs (`/coffee-us/`, `/coffee-ca/`, `/coffee-mx/`, `/coffee-jp/`, `/coffee-fr/`, `/coffee-gb/`, `/coffee-ie/`) redirect to `/coffee/` centred on that country.
 
 ## Data
 
-The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest. It's spatially sorted into 514 row groups, so a region only needs a few of them. The scripts read just those row groups (and only the columns they need) with HTTP range requests rather than downloading the whole file or querying Overpass. The US is 96 row groups (about 213 MB), Japan 29 (79 MB) and France 104 (255 MB). Canada's 44 row groups are all shared with the US, and Mexico needs only 4 more than the US (10 MB); `extract_rowgroups.py` hard-links row groups another country already has.
+The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest. It's spatially sorted into 514 row groups, so a region only needs a few of them. The scripts read just those row groups (and only the columns they need) with HTTP range requests rather than downloading the whole file or querying Overpass. The US is 96 row groups (about 213 MB), Japan 29 (79 MB), France 104 (255 MB) and the UK 34 (13 shared with France, 49 MB for the rest); Ireland's 9 are all shared with the UK. Canada's 44 row groups are all shared with the US, and Mexico needs only 4 more than the US (10 MB); `extract_rowgroups.py` hard-links row groups another country already has.
 
 `data/pois_meta.parquet` holds the file's footer metadata (bounding box and byte size of each row group), which is enough to work out what a region will cost before fetching anything.
 
 ## Building the coffee maps
 
-Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `ca`, `mx`, `jp` or `fr`. Per-country settings (bounding boxes, boundary files, what counts as a coffee shop, jump button and zoom) are in `countries.py`, whose order is the order of the combined map; hand fixes go in `maps/coffee-CC.overrides.json`. Adding a country means a `countries.py` entry plus its `maps/coffee-CC.*` files; the combine, world and page scripts read the list from there.
+Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `ca`, `mx`, `jp`, `fr`, `gb` or `ie`. Per-country settings (bounding boxes, boundary files, what counts as a coffee shop, jump button and zoom) are in `countries.py`, whose order is the order of the combined map; hand fixes go in `maps/coffee-CC.overrides.json`. Adding a country means a `countries.py` entry plus its `maps/coffee-CC.*` files; the combine, world and page scripts read the list from there.
 
 ```sh
 # 1. fetch every row group touching the country -> data/rg_CC/
 python extract_rowgroups.py us "-125,24.4,-66.9,49.4" "-170,51,-129.9,71.5" "-160.3,18.9,-154.8,22.3"
 python extract_rowgroups.py jp "128.5,30.9,146,45.6" "122.9,24,131.4,30.9" "141,24,142.4,27.8"
 python extract_rowgroups.py fr "-5.3,41.3,9.7,51.2"
+python extract_rowgroups.py gb "-8.7,49.8,1.8,61"
+python extract_rowgroups.py ie "-10.7,51.3,-5.9,55.5"
 python extract_rowgroups.py ca "-141.1,41.6,-52.5,83.2"
 python extract_rowgroups.py mx "-118.5,14.5,-86.7,32.8"
 python prep_ca_boundary.py    # Canada's census divisions -> WGS84 GeoJSON clipped to land (needs pyogrio, pyproj)
+python prep_gb_ie_boundary.py # UK districts and Irish local authorities from the ONS / Tailte Éireann ArcGIS services -> data/boundary/
 
 # 2. clip to the country -> data/CC.duckdb
 python build_db.py CC
@@ -31,7 +34,7 @@ python build_db.py CC
 python build_coffee.py CC
 python build_regions.py CC
 
-# 4. once all five countries are built: merge them into web/coffee/ (chains joined by id, regions renumbered,
+# 4. once all the countries are built: merge them into web/coffee/ (chains joined by id, regions renumbered,
 #    country outlines for the world view) and data/coffee-all.ndjson, then the vector tiles
 python build_combined.py
 # 4b. every other country, country level only -> data/rg_world/ (~350 MB fetched, under a minute), web/coffee/world.json
@@ -55,8 +58,10 @@ Files needed in `data/` (not in git):
 - `data/boundary/` for Canada: `census_division_2016_en.gdb` (unzipped) from Statistics Canada via https://ftp.maps.canada.ca/pub/statcan_statcan/Census_Recensement/census-division-2016_division-recensement-2016/ (the 2021 files on statcan.gc.ca block scripted downloads). `prep_ca_boundary.py` turns it into `statcan-CAN-CD2016.geojson`, clipped to Natural Earth's land outline because the digital boundaries extend out to sea.
 - `data/boundary/` for Mexico: `geoBoundaries-MEX-ADM2.geojson` (municipios) from geoBoundaries, plus Natural Earth's admin-1 file for state names
 - `data/boundary/` for France: `geoBoundaries-FRA-ADM2.geojson` (départements, from IGN) from geoBoundaries. The outline of metropolitan France is the union of the départements.
+- `data/boundary/` for the UK: `ons-UK-LAD2024.geojson`, written by `prep_gb_ie_boundary.py` from the ONS [Local Authority Districts (December 2024) Boundaries UK BUC](https://geoportal.statistics.gov.uk/) feature service (361 districts, ultra generalised and clipped to the coastline; https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BUC/FeatureServer/0). Labels are "district, nation".
+- `data/boundary/` for Ireland: `tailte-IE-LA2024.geojson`, written by `prep_gb_ie_boundary.py` from Tailte Éireann's [Local Authorities – National Statutory Boundaries – Ungeneralised 2024](https://data-osi.opendata.arcgis.com/) feature service (https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/LocalAuthorities_NationalStatutoryBoundaries_Ungeneralised_2024/FeatureServer/0), generalised to ~30 m by the server: the 31 local authorities (26 counties, with Dublin in four and Cork and Galway each split into city and county). Northern Ireland is part of the UK map.
 
-Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index (brands listed for that country or its region), by hand-written regex rules (`maps/coffee-curated.chains.json` for the US, mostly Pittsburgh independents; `maps/coffee-{ca,mx,jp,fr}.curated.json` for regional chains with no Wikidata item, e.g. Caffenio, Cielito Querido and D'Volada in Mexico, Presse Café and Van Houtte in Canada), and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). The name clustering is approximate and gets some cases wrong.
+Chains are identified, in order, by the OSM `brand:wikidata` tag, by matching names against the Name Suggestion Index (brands listed for that country or its region), by hand-written regex rules (`maps/coffee-curated.chains.json` for the US, mostly Pittsburgh independents; `maps/coffee-{ca,mx,jp,fr,gb,ie}.curated.json` for regional chains with no Wikidata item, e.g. Caffenio, Cielito Querido and D'Volada in Mexico, Presse Café and Van Houtte in Canada, Café Sol and Butlers in Ireland), and finally by finding names that repeat at least three times close together (to catch regional chains nobody has tagged). The name clustering is approximate and gets some cases wrong.
 
 How the countries differ:
 
@@ -66,12 +71,13 @@ How the countries differ:
 - **Canada** and **Mexico**: the same selection as the US, with their own coffee chains for fast-food places (Second Cup, Country Style, Coffee Time…; The Italian Coffee Company, Caffenio…). Mexico also drops ice-cream parlours (Santa Clara), bakeries, juice bars and churrerías.
 - **Japan**: names are mostly Japanese, so they're normalised without folding to ASCII (NFKC, branch suffixes like "渋谷店" dropped). There are no spaces between words, so chains are matched by the longest known prefix ("スターバックスコーヒー渋谷" → Starbucks). Brand names that are also ordinary words (珈琲館, "coffee house") only match exactly (`exact_only`). Old-style kissaten names like ひまわり or フレンド repeat all over the country, so a name cluster only becomes a local chain if it looks like a coffee brand (`local_require_re`, e.g. "…珈琲") and has at least four places. Manga/internet cafés, maid cafés, animal cafés, bubble tea and tea houses are left out.
 - **France**: most `amenity=cafe` are bars, bistros and bar-tabacs, so a place only counts if it's clearly a coffee shop: "coffee", "torréfacteur", "brûlerie" etc. in the name, `shop=coffee`, or `cuisine=coffee_shop` with no sign of being a bar or restaurant (bar words in the name, "Café de la Gare"-style names, beer or wine served, restaurant cuisines, open past 23:00). Untagged branches of chains that are mostly coffee shops (e.g. Columbus Café) are kept too. This turns about 17,000 cafés into about 2,600 coffee shops.
+- **UK** and **Ireland**: the US selection (`amenity=cafe` is mostly coffee shops, tea rooms and greasy spoons), plus Pret A Manger and O'Briens, which are tagged as fast food but are among the main high-street coffee sellers. Left out: cafés inside supermarkets, department stores, bookshops, garden centres, IKEA and petrol stations (Asda, Tesco, M&S, Waterstones' Café W, Dunelm's Pausa, Wild Bean, Applegreen's Bakewell, Frank and Honest…), bakeries (Greggs), Costa Express machines, bubble tea, chai, dessert, juice and board-game cafés. Names like "Sam's Cafe" or "The Coffee Pot" repeat all over Britain, so a name cluster only becomes a local chain if at least two of its places (and a fifth of them) share a brand tag or website domain (`local_require_shared`); real regional chains that don't (Soho Coffee Co., Poppins, Toast…) are in the curated files.
 
-`fetch_logos.py maps/coffee-CC.chains.json data/coffee-CC.ndjson` downloads logos into `web/logos/` once, from Wikidata/Wikimedia Commons, Wikipedia, or the chain's own site; run `build_coffee.py` again afterwards so `chains.json` picks them up. `contact_sheet.py` puts them on one image so bad ones are easy to spot. Local name clusters outside the US get ids starting `lca`/`lmx`/`ljp`/`lfr`, so their logos can't clash with US ones.
+`fetch_logos.py maps/coffee-CC.chains.json data/coffee-CC.ndjson` downloads logos into `web/logos/` once, from Wikidata/Wikimedia Commons, Wikipedia, or the chain's own site; run `build_coffee.py` again afterwards so `chains.json` picks them up. `contact_sheet.py` puts them on one image so bad ones are easy to spot. Local name clusters outside the US get ids starting `lca`/`lmx`/`ljp`/`lfr`/`lgb`/`lie`, so their logos can't clash with US ones.
 
 The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.sql` find boba shops worldwide using only a few columns, `pass2.py` fetches the Singapore ones, and `assign_chains.py` produces `web/boba-singapore/data.geojson` and `chains.json`.
 
-`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `countries.py`: 5 for the US, 5.5 for Canada, 6.5 for Mexico, 7 for Japan, 6.5 for France); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
+`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `countries.py`: 5 for the US, 5.5 for Canada, 6.5 for Mexico, 7 for Japan, 6.5 for France and the UK, 7 for Ireland); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
 
 ## Credits
 
@@ -81,6 +87,7 @@ The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.s
 - County and national boundaries from the US Census Bureau's cartographic boundary files.
 - Canadian census divisions from Statistics Canada (Open Government Licence – Canada); Mexican municipios from geoBoundaries (CC BY 4.0, World Bank).
 - Japanese municipalities and French départements from [geoBoundaries](https://www.geoboundaries.org/) (CC BY-SA 2.0, from OpenStreetMap, for Japan; Etalab Open Licence 2.0, from IGN, for France). Japanese prefecture names from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- UK local authority districts from the Office for National Statistics (source: Office for National Statistics licensed under the Open Government Licence v3.0; contains OS data © Crown copyright and database right 2024). Irish local authorities from Tailte Éireann (CC BY 4.0).
 - Basemap from [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/).
 - Built with [MapLibre GL JS](https://maplibre.org/), [PMTiles](https://github.com/protomaps/PMTiles), [tippecanoe](https://github.com/felt/tippecanoe) and [DuckDB](https://duckdb.org/).
 

@@ -1,0 +1,275 @@
+[
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#6d1f37",
+"count": 127,
+"logo": "/logos/costa.png"
+},
+{
+"id": "insomnia",
+"name": "Insomnia",
+"wikidata": "Q6038271",
+"color": "#c4122f",
+"count": 90,
+"logo": "/logos/insomnia.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 70,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "obriens",
+"name": "O'Briens",
+"wikidata": "Q7071686",
+"color": "#00843d",
+"count": 38,
+"logo": "/logos/obriens.png"
+},
+{
+"id": "butlerschocolatecafe",
+"name": "Butlers Chocolate Café",
+"color": "#4e2a1e",
+"count": 19,
+"logo": "/logos/butlerschocolatecafe.png"
+},
+{
+"id": "caffenero",
+"name": "Caffè Nero",
+"wikidata": "Q675808",
+"color": "#1d3f72",
+"count": 19,
+"logo": "/logos/caffenero.png"
+},
+{
+"id": "esquires",
+"name": "Esquires",
+"wikidata": "Q17069332",
+"color": "#5b2c1a",
+"count": 16,
+"logo": "/logos/esquires.png"
+},
+{
+"id": "liecafesol",
+"name": "Café Sol",
+"color": "#f39200",
+"count": 14,
+"logo": "/logos/liecafesol.png"
+},
+{
+"id": "liebrambles",
+"name": "Brambles",
+"color": "#7b1fa2",
+"count": 10
+},
+{
+"id": "lieartofcoffee",
+"name": "The Art of Coffee",
+"color": "#2e2e2e",
+"count": 9,
+"logo": "/logos/lieartofcoffee.png"
+},
+{
+"id": "liebewleys",
+"name": "Bewley's",
+"color": "#8b0000",
+"count": 9,
+"logo": "/logos/liebewleys.png"
+},
+{
+"id": "lieredbean",
+"name": "Red Bean Roastery",
+"color": "#b71c1c",
+"count": 9,
+"logo": "/logos/lieredbean.png"
+},
+{
+"id": "lie3fe",
+"name": "3FE",
+"color": "#000000",
+"count": 8,
+"logo": "/logos/lie3fe.png"
+},
+{
+"id": "liemochabeans",
+"name": "Mocha Beans",
+"color": "#795548",
+"count": 8,
+"logo": "/logos/liemochabeans.png"
+},
+{
+"id": "liepriorycoffee",
+"name": "Priory Coffee Co.",
+"color": "#37474f",
+"count": 8,
+"logo": "/logos/liepriorycoffee.png"
+},
+{
+"id": "liebeanandleaf",
+"name": "Bean and Leaf",
+"color": "#558b2f",
+"count": 7,
+"logo": "/logos/liebeanandleaf.png"
+},
+{
+"id": "liebearmarket",
+"name": "Bear Market",
+"color": "#3e2723",
+"count": 7,
+"logo": "/logos/liebearmarket.png"
+},
+{
+"id": "liequigleys",
+"name": "Quigleys",
+"color": "#c62828",
+"count": 7
+},
+{
+"id": "pretamanger",
+"name": "Pret A Manger",
+"wikidata": "Q2109109",
+"color": "#862633",
+"count": 7,
+"logo": "/logos/pretamanger.png"
+},
+{
+"id": "liegourmettart",
+"name": "Gourmet Tart Co.",
+"color": "#ad8a56",
+"count": 6
+},
+{
+"id": "liecoffeeangel",
+"name": "Coffee Angel",
+"color": "#6a1b9a",
+"count": 5,
+"logo": "/logos/liecoffeeangel.png"
+},
+{
+"id": "liegroundandco",
+"name": "Ground & Co.",
+"color": "#5d4037",
+"count": 5,
+"logo": "/logos/liegroundandco.png"
+},
+{
+"id": "liemistermagpie",
+"name": "Mister Magpie",
+"color": "#469990",
+"local": true,
+"count": 5
+},
+{
+"id": "lieblackfriars",
+"name": "Blackfriars Coffee",
+"color": "#263238",
+"count": 4
+},
+{
+"id": "liehookandladder",
+"name": "Hook & Ladder",
+"color": "#1565c0",
+"count": 4,
+"logo": "/logos/liehookandladder.png"
+},
+{
+"id": "liecoolhandcoffeeroasters",
+"name": "Cool Hand Coffee Roasters",
+"color": "#42d4f4",
+"local": true,
+"count": 4,
+"logo": "/logos/liecoolhandcoffeeroasters.png"
+},
+{
+"id": "liehappyout",
+"name": "Happy Out",
+"color": "#e6194b",
+"local": true,
+"count": 4,
+"logo": "/logos/liehappyout.png"
+},
+{
+"id": "liethetramcafe",
+"name": "The Tram Cafe",
+"color": "#2f4f4f",
+"local": true,
+"count": 4,
+"logo": "/logos/liethetramcafe.png"
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#f032e6",
+"count": 4,
+"logo": "/logos/arabica.png"
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 4,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "liebbscoffeeandmuffins",
+"name": "BBs Coffee & Muffins",
+"color": "#ffd8b1",
+"local": true,
+"count": 3
+},
+{
+"id": "liecafegusto",
+"name": "Cafe Gusto",
+"color": "#42d4f4",
+"local": true,
+"count": 3,
+"logo": "/logos/liecafegusto.png"
+},
+{
+"id": "liecatalyst",
+"name": "Catalyst",
+"color": "#aaffc3",
+"local": true,
+"count": 3,
+"logo": "/logos/liecatalyst.png"
+},
+{
+"id": "lielookmamnohands",
+"name": "Look Mam No Hands",
+"color": "#911eb4",
+"local": true,
+"count": 3,
+"logo": "/logos/lielookmamnohands.png"
+},
+{
+"id": "lieshoelanecoffee",
+"name": "Shoe Lane Coffee",
+"color": "#bfef45",
+"local": true,
+"count": 3,
+"logo": "/logos/lieshoelanecoffee.png"
+},
+{
+"id": "puccinos",
+"name": "Puccino's",
+"wikidata": "Q134366319",
+"color": "#9a6324",
+"count": 3,
+"logo": "/logos/puccinos.png"
+},
+{
+"id": "bakersbaristas",
+"name": "Bakers + Baristas",
+"wikidata": "Q85199581",
+"color": "#c56a3a",
+"count": 3,
+"logo": "/logos/bakersbaristas.png"
+}
+]

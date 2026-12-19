@@ -1,0 +1,56 @@
+[
+ {
+  "id": "lgbsohocoffeeco",
+  "name": "Soho Coffee Co.",
+  "re": "^soho coffee",
+  "color": "#e30613"
+ },
+ {
+  "id": "lgbgourmetcoffeebar",
+  "name": "Gourmet Coffee Bar & Kitchen",
+  "re": "^gourmet coffee bar",
+  "color": "#1f3d2b"
+ },
+ {
+  "id": "lgbpoppins",
+  "name": "Poppins",
+  "re": "^poppins( cafe| café| restaurant)?$",
+  "color": "#c2185b"
+ },
+ {
+  "id": "lgbtoast",
+  "name": "Toast",
+  "re": "^toast( coffee house)?$",
+  "color": "#d4a017"
+ },
+ {
+  "id": "lgbhagen",
+  "name": "Hagen",
+  "re": "^(the )?hagen\\b",
+  "color": "#455a64"
+ },
+ {
+  "id": "lgbrhodeisland",
+  "name": "Rhode Island Coffee",
+  "re": "^rhode island coffee",
+  "color": "#0d47a1"
+ },
+ {
+  "id": "lgbpaddyscotts",
+  "name": "Paddy & Scott's",
+  "re": "^paddy (&|and) scott",
+  "color": "#f9a825"
+ },
+ {
+  "id": "lgbdepartmentofcoffee",
+  "name": "Department of Coffee and Social Affairs",
+  "re": "^department of coffee",
+  "color": "#212121"
+ },
+ {
+  "id": "butlerschocolatecafe",
+  "name": "Butlers Chocolate Café",
+  "re": "^butler'?s( chocolate)? caf",
+  "color": "#4e2a1e"
+ }
+]

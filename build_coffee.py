@@ -122,6 +122,12 @@ local = local[[not set(k.split()) <= GENERIC and (len(k) >= 4 or (UNI and len(k)
 if ov.get("local_require_re"):  # e.g. Japan: only names that look like a coffee brand ("…珈琲"), not kissaten names like "フレンド"
     top_name = rest.groupby("k").name.agg(lambda x: collections.Counter(x).most_common(1)[0][0])
     local = local[[bool(re.search(ov["local_require_re"], top_name[k], re.I)) for k in local.index]]
+if ov.get("local_require_shared"):  # e.g. UK: "Sam's Cafe" repeats everywhere; a chain needs >= 2 places (and 20%) with the same brand tag or website domain
+    def dom(w): return re.sub(r"^(https?://)?(www\.)?", "", w.lower()).split("/")[0] if isinstance(w, str) and w else None
+    def shared(sub):
+        c = collections.Counter([b.lower() for b in sub.brand if isinstance(b, str)] + [d for d in map(dom, sub.website) if d])
+        return bool(c) and c.most_common(1)[0][1] >= max(2, 0.2 * len(sub))
+    local = local[[k not in NOT_CHAINS and shared(rest[rest.k == k]) for k in local.index]]
 df.loc[rest.index, "key"] = rest.k.map(lambda k: "l:" + k if k in local.index else None)
 
 # --- chain table

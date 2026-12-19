@@ -1,0 +1,104 @@
+[
+ {
+  "id": "butlerschocolatecafe",
+  "name": "Butlers Chocolate Café",
+  "re": "^butler'?s( chocolate)? caf",
+  "color": "#4e2a1e"
+ },
+ {
+  "id": "lieartofcoffee",
+  "name": "The Art of Coffee",
+  "re": "^the art of coffee",
+  "color": "#2e2e2e"
+ },
+ {
+  "id": "liecafesol",
+  "name": "Café Sol",
+  "re": "^caf[eé] sol\\b",
+  "color": "#f39200"
+ },
+ {
+  "id": "liebewleys",
+  "name": "Bewley's",
+  "re": "^bewley",
+  "color": "#8b0000"
+ },
+ {
+  "id": "liecoffeeangel",
+  "name": "Coffee Angel",
+  "re": "^coffee angel",
+  "color": "#6a1b9a"
+ },
+ {
+  "id": "liemochabeans",
+  "name": "Mocha Beans",
+  "re": "^mocha beans",
+  "color": "#795548"
+ },
+ {
+  "id": "lieredbean",
+  "name": "Red Bean Roastery",
+  "re": "^red bean roast",
+  "color": "#b71c1c"
+ },
+ {
+  "id": "liegourmettart",
+  "name": "Gourmet Tart Co.",
+  "re": "^gourmet tart",
+  "color": "#ad8a56"
+ },
+ {
+  "id": "lie3fe",
+  "name": "3FE",
+  "re": "^3fe\\b",
+  "color": "#000000"
+ },
+ {
+  "id": "liegroundandco",
+  "name": "Ground & Co.",
+  "re": "^ground (&|and) co",
+  "color": "#5d4037"
+ },
+ {
+  "id": "liebeanandleaf",
+  "name": "Bean and Leaf",
+  "re": "^bean (&|and) leaf",
+  "color": "#558b2f"
+ },
+ {
+  "id": "liepriorycoffee",
+  "name": "Priory Coffee Co.",
+  "re": "^priory coffee",
+  "color": "#37474f"
+ },
+ {
+  "id": "liebrambles",
+  "name": "Brambles",
+  "re": "^brambles\\b",
+  "color": "#7b1fa2"
+ },
+ {
+  "id": "liequigleys",
+  "name": "Quigleys",
+  "re": "^quigley",
+  "color": "#c62828"
+ },
+ {
+  "id": "liehookandladder",
+  "name": "Hook & Ladder",
+  "re": "^hook (&|and) ladder",
+  "color": "#1565c0"
+ },
+ {
+  "id": "lieblackfriars",
+  "name": "Blackfriars Coffee",
+  "re": "^blackfriars coffee",
+  "color": "#263238"
+ },
+ {
+  "id": "liebearmarket",
+  "name": "Bear Market",
+  "re": "^bear (market|mrkt)",
+  "color": "#3e2723"
+ }
+]

@@ -69,6 +69,11 @@ CA_SELECT = americas_select("coffee|espresso|tim hortons|starbucks|second cup|co
                             "van houtte|caf[eé] d[eé]p[oô]t|presse caf[eé]|balzac|bridgehead|jj bean|good earth|calories|tim horton")
 MX_SELECT = americas_select("coffee|espresso|cafeter[ií]a|starbucks|cielito querido|punta del cielo|italian coffee|tim hortons|juan valdez|"
                             "finca santa veracruz|caffenio|andatti")
+# UK and Ireland: amenity=cafe is mostly coffee shops, tea rooms and greasy spoons, so the US selection, with the local coffee
+# chains for fast-food places. Pret A Manger counts (it is one of the big three or four coffee sellers on the high street);
+# Greggs (a bakery), supermarket, garden-centre, IKEA and pub cafés don't (exclude_re / ignore_qids in the overrides).
+UKIE_SELECT = americas_select("coffee|espresso|costa|starbucks|caff[eè] nero|pret a manger|\\bpret\\b|black sheep|esquires|muffin break|"
+                              "tim hortons|joe & the juice|joe and the juice|insomnia|butlers|bewley|coffee angel|o''briens|puccino")
 
 COUNTRIES = {
     "us": dict(
@@ -130,6 +135,28 @@ COUNTRIES = {
         nsi_include=("001", "fr", "150", "155"),
         curated="maps/coffee-fr.curated.json",
         select=FR_SELECT,
+    ),
+    "gb": dict(
+        name="United Kingdom",
+        a3="GBR", short="UK", center=[-3.0, 54.5], zoom=4.9, aggMaxZoom=6.5, regionNoun="local authority district",
+        boxes=["-8.7,49.8,1.8,61"],
+        outline="regions",           # union of the districts (BUC: clipped to the coastline)
+        # ONS Local Authority Districts (Dec 2024) BUC, label "<district>, <nation>" (prep_gb_ie_boundary.py)
+        regions=dict(file="data/boundary/ons-UK-LAD2024.geojson", label="{label}", simplify=0.004),
+        nsi_include=("001", "gb", "150", "154"),
+        curated="maps/coffee-gb.curated.json",
+        select=UKIE_SELECT,
+    ),
+    "ie": dict(
+        name="Ireland",
+        a3="IRL", short="Ireland", center=[-8.0, 53.4], zoom=6.0, aggMaxZoom=7, regionNoun="local authority",
+        boxes=["-10.7,51.3,-5.9,55.5"],
+        outline="regions",           # union of the local authorities
+        # Tailte Éireann local authorities 2024 (26 counties; Dublin x4, Cork and Galway city/county) (prep_gb_ie_boundary.py)
+        regions=dict(file="data/boundary/tailte-IE-LA2024.geojson", label="{label}", simplify=0.003),
+        nsi_include=("001", "ie", "150", "154"),
+        curated="maps/coffee-ie.curated.json",
+        select=UKIE_SELECT,
     ),
 }
 

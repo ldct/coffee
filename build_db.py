@@ -12,7 +12,7 @@ else: outline = unary_union([shape(f["geometry"]) for f in json.load(open(C["out
 outline = outline.buffer(0.005)
 prepare(outline)
 con = duckdb.connect(f"data/{cc}.duckdb")
-con.execute(f"CREATE OR REPLACE TABLE raw AS SELECT * FROM 'data/rg_{cc}/*.parquet'")
+con.execute(f"CREATE OR REPLACE TABLE raw AS SELECT * FROM read_parquet('data/rg_{cc}/*.parquet', union_by_name=true)")   # France's row groups have two extra columns
 lon, lat = con.execute("SELECT lon, lat FROM raw").fetchnumpy().values()
 con.register("mask", pa.table({"inside": contains_xy(outline, lon, lat)}))
 con.execute("CREATE OR REPLACE TABLE pois AS SELECT raw.* FROM raw POSITIONAL JOIN mask WHERE inside")
