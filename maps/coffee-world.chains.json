@@ -32,7 +32,7 @@
 "name": "Cafe Coffee Day",
 "wikidata": "Q5017235",
 "color": "#d71920",
-"count": 432
+"count": 431
 },
 {
 "id": "onepricecoffee",
@@ -126,13 +126,6 @@
 "count": 209
 },
 {
-"id": "thecoffeeclub",
-"name": "The Coffee Club",
-"wikidata": "Q7726599",
-"color": "#00838f",
-"count": 207
-},
-{
 "id": "cafemartinez",
 "name": "Café Martínez",
 "wikidata": "Q16540032",
@@ -159,13 +152,6 @@
 "wikidata": "Q60632476",
 "color": "#fbc02d",
 "count": 152
-},
-{
-"id": "wildbeancafe",
-"name": "Wild Bean Cafe",
-"wikidata": "Q61804826",
-"color": "#42d4f4",
-"count": 151
 },
 {
 "id": "bonafide",
@@ -221,7 +207,7 @@
 "name": "IKEA",
 "wikidata": "Q54078",
 "color": "#6b8e23",
-"count": 126
+"count": 123
 },
 {
 "id": "aromakava",
@@ -271,6 +257,13 @@
 "wikidata": "Q7085308",
 "color": "#f58231",
 "count": 97
+},
+{
+"id": "wildbeancafe",
+"name": "Wild Bean Cafe",
+"wikidata": "Q61804826",
+"color": "#42d4f4",
+"count": 96
 },
 {
 "id": "pointcoffee",
@@ -364,13 +357,6 @@
 "count": 79
 },
 {
-"id": "pieface",
-"name": "Pie Face",
-"wikidata": "Q18166370",
-"color": "#d7263d",
-"count": 79
-},
-{
 "id": "caffeine",
 "name": "Caffeine",
 "wikidata": "Q115548758",
@@ -431,13 +417,6 @@
 "name": "Drinkit",
 "wikidata": "Q139554667",
 "color": "#808000",
-"count": 66
-},
-{
-"id": "zarraffascoffee",
-"name": "Zarraffa's Coffee",
-"wikidata": "Q8066878",
-"color": "#f032e6",
 "count": 66
 },
 {
@@ -581,13 +560,6 @@
 "count": 46
 },
 {
-"id": "dome",
-"name": "Dôme",
-"wikidata": "Q5289995",
-"color": "#9a6324",
-"count": 46
-},
-{
 "id": "chaipoint",
 "name": "Chai Point",
 "wikidata": "Q28173415",
@@ -620,13 +592,6 @@
 "name": "Kuzina",
 "wikidata": "Q48947300",
 "color": "#d7263d",
-"count": 41
-},
-{
-"id": "soulorigin",
-"name": "Soul Origin",
-"wikidata": "Q110473093",
-"color": "#469990",
 "count": 41
 },
 {
@@ -784,13 +749,6 @@
 "count": 30
 },
 {
-"id": "robertharris",
-"name": "Robert Harris",
-"wikidata": "Q121652432",
-"color": "#f032e6",
-"count": 30
-},
-{
 "id": "paul",
 "name": "Paul",
 "wikidata": "Q3370417",
@@ -859,13 +817,6 @@
 "wikidata": "Q131742432",
 "color": "#3cb44b",
 "count": 27
-},
-{
-"id": "tobysestate",
-"name": "Toby's Estate",
-"wikidata": "Q117006060",
-"color": "#e6194b",
-"count": 26
 },
 {
 "id": "arabicaw",
@@ -1036,13 +987,6 @@
 "count": 20
 },
 {
-"id": "muzzbuzz",
-"name": "Muzz Buzz",
-"wikidata": "Q6944483",
-"color": "#1b998b",
-"count": 20
-},
-{
 "id": "delikana",
 "name": "Delikana",
 "wikidata": "Q130334843",
@@ -1075,20 +1019,6 @@
 "name": "Франс.уа",
 "wikidata": "Q122361953",
 "color": "#9a6324",
-"count": 18
-},
-{
-"id": "hudsonscoffee",
-"name": "Hudsons Coffee",
-"wikidata": "Q5929076",
-"color": "#4363d8",
-"count": 18
-},
-{
-"id": "coffeeculturew",
-"name": "Coffee Culture",
-"wikidata": "Q100272682",
-"color": "#7d5ba6",
 "count": 18
 },
 {
@@ -1253,24 +1183,10 @@
 "count": 13
 },
 {
-"id": "michelspatisserie",
-"name": "Michel's Patisserie",
-"wikidata": "Q6836235",
-"color": "#9a6324",
-"count": 13
-},
-{
 "id": "faborit",
 "name": "Faborit",
 "wikidata": "Q134499716",
 "color": "#f032e6",
-"count": 12
-},
-{
-"id": "maxbrenner",
-"name": "Max Brenner",
-"wikidata": "Q955687",
-"color": "#3cb44b",
 "count": 12
 },
 {
@@ -1400,13 +1316,6 @@
 "count": 9
 },
 {
-"id": "calipress",
-"name": "Cali Press",
-"wikidata": "Q110910956",
-"color": "#1b998b",
-"count": 9
-},
-{
 "id": "halfmillion",
 "name": "Half Million",
 "wikidata": "Q108537438",
@@ -1491,13 +1400,6 @@
 "count": 8
 },
 {
-"id": "sanchurro",
-"name": "San Churro",
-"wikidata": "Q61713899",
-"color": "#1b998b",
-"count": 8
-},
-{
 "id": "castano",
 "name": "Castaño",
 "wikidata": "Q5049629",
@@ -1512,13 +1414,6 @@
 "count": 7
 },
 {
-"id": "mrsfields",
-"name": "Mrs. Fields",
-"wikidata": "Q3866841",
-"color": "#000075",
-"count": 7
-},
-{
 "id": "coffeestar",
 "name": "Coffee-star",
 "wikidata": "Q128149124",
@@ -1530,20 +1425,6 @@
 "name": "Anker",
 "wikidata": "Q557116",
 "color": "#469990",
-"count": 7
-},
-{
-"id": "thegrumpybaker",
-"name": "The Grumpy Baker",
-"wikidata": "Q117772090",
-"color": "#911eb4",
-"count": 7
-},
-{
-"id": "ciboespresso",
-"name": "Cibo Espresso",
-"wikidata": "Q5119230",
-"color": "#808000",
 "count": 7
 },
 {
@@ -1680,13 +1561,6 @@
 "count": 6
 },
 {
-"id": "hollywoodbakery",
-"name": "Hollywood Bakery",
-"wikidata": "Q118464724",
-"color": "#e6194b",
-"count": 6
-},
-{
 "id": "woolworths",
 "name": "Woolworths",
 "wikidata": "Q8033997",
@@ -1726,6 +1600,13 @@
 "name": "Βενέτη",
 "wikidata": "Q106776278",
 "color": "#f58231",
+"count": 5
+},
+{
+"id": "maxbrenner",
+"name": "Max Brenner",
+"wikidata": "Q955687",
+"color": "#3cb44b",
 "count": 5
 },
 {
@@ -2002,13 +1883,6 @@
 "count": 3
 },
 {
-"id": "lindt",
-"name": "Lindt",
-"wikidata": "Q152822",
-"color": "#469990",
-"count": 3
-},
-{
 "id": "wienerroither",
 "name": "Wienerroither",
 "wikidata": "Q110474658",
@@ -2048,13 +1922,6 @@
 "name": "味多美",
 "wikidata": "Q96323645",
 "color": "#4363d8",
-"count": 3
-},
-{
-"id": "banjosbakerycafe",
-"name": "Banjo's Bakery Cafe",
-"wikidata": "Q105904686",
-"color": "#c56a3a",
 "count": 3
 },
 {

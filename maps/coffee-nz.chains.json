@@ -1,0 +1,170 @@
+[
+{
+"id": "thecoffeeclub",
+"name": "The Coffee Club",
+"wikidata": "Q7726599",
+"color": "#00838f",
+"count": 55,
+"logo": "/logos/thecoffeeclub.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 35,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "lnzcolumbuscoffee",
+"name": "Columbus Coffee",
+"color": "#c8102e",
+"count": 32,
+"logo": "/logos/lnzcolumbuscoffee.png"
+},
+{
+"id": "robertharris",
+"name": "Robert Harris",
+"wikidata": "Q121652432",
+"color": "#b5121b",
+"count": 31
+},
+{
+"id": "lnzmojo",
+"name": "Mojo",
+"color": "#1a1a1a",
+"count": 23,
+"logo": "/logos/lnzmojo.png"
+},
+{
+"id": "muffinbreak",
+"name": "Muffin Break",
+"wikidata": "Q16964876",
+"color": "#f58025",
+"count": 20,
+"logo": "/logos/muffinbreak.png"
+},
+{
+"id": "coffeeculturenz",
+"name": "Coffee Culture",
+"wikidata": "Q100272682",
+"color": "#7d5ba6",
+"count": 18,
+"logo": "/logos/coffeeculturenz.png"
+},
+{
+"id": "lnzblackandwhite",
+"name": "Black & White Coffee Cartel",
+"color": "#212121",
+"count": 15,
+"logo": "/logos/lnzblackandwhite.png"
+},
+{
+"id": "lnzsierra",
+"name": "Sierra Cafe",
+"color": "#d84315",
+"count": 15
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 12,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "lnzmelba",
+"name": "Melba",
+"color": "#ad1457",
+"count": 8,
+"logo": "/logos/lnzmelba.png"
+},
+{
+"id": "lnzraglanroast",
+"name": "Raglan Roast",
+"color": "#2e7d32",
+"count": 8,
+"logo": "/logos/lnzraglanroast.png"
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 8,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "lnzcoffix",
+"name": "Coffix",
+"color": "#ffb300",
+"count": 7,
+"logo": "/logos/lnzcoffix.png"
+},
+{
+"id": "lnzstreetwise",
+"name": "Streetwise Coffee",
+"color": "#0277bd",
+"count": 6
+},
+{
+"id": "lnzsublimecoffeeroasters",
+"name": "Sublime Coffee Roasters",
+"color": "#469990",
+"local": true,
+"count": 5
+},
+{
+"id": "esquires",
+"name": "Esquires",
+"wikidata": "Q17069332",
+"color": "#5b2c1a",
+"count": 5,
+"logo": "/logos/esquires.png"
+},
+{
+"id": "jamaicablue",
+"name": "Jamaica Blue",
+"wikidata": "Q24965819",
+"color": "#1f4e9c",
+"count": 5,
+"logo": "/logos/jamaicablue.png"
+},
+{
+"id": "lnzcoffeesupreme",
+"name": "Coffee Supreme",
+"color": "#c62828",
+"count": 4
+},
+{
+"id": "lnzdeardeer",
+"name": "Dear Deer",
+"color": "#4363d8",
+"local": true,
+"count": 4
+},
+{
+"id": "soulorigin",
+"name": "Soul Origin",
+"wikidata": "Q110473093",
+"color": "#6a8d2f",
+"count": 4,
+"logo": "/logos/soulorigin.png"
+},
+{
+"id": "lnzfrankscoffee",
+"name": "Frank's Coffee",
+"color": "#fabed4",
+"local": true,
+"count": 3,
+"logo": "/logos/lnzfrankscoffee.png"
+},
+{
+"id": "lnzgoodnessgracious",
+"name": "Goodness Gracious",
+"color": "#911eb4",
+"local": true,
+"count": 3
+}
+]

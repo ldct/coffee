@@ -1,0 +1,110 @@
+[
+ {
+  "id": "lauthreebeans",
+  "name": "Three Beans",
+  "re": "^three beans",
+  "color": "#6d4c41"
+ },
+ {
+  "id": "laucherrybeans",
+  "name": "Caffe Cherry Beans",
+  "re": "^(caff?e |caf[eé] )?cherry beans",
+  "color": "#b71c1c"
+ },
+ {
+  "id": "laucaffissimo",
+  "name": "Caffissimo",
+  "re": "^caff?iss?imo\\b",
+  "color": "#00695c"
+ },
+ {
+  "id": "laucoffeeemporium",
+  "name": "The Coffee Emporium",
+  "re": "^(the )?coffee emporium",
+  "color": "#3e2723"
+ },
+ {
+  "id": "laumarketlane",
+  "name": "Market Lane Coffee",
+  "re": "^market lane coffee",
+  "color": "#c62828"
+ },
+ {
+  "id": "lauxsespresso",
+  "name": "XS Espresso",
+  "re": "^xs espresso",
+  "color": "#212121"
+ },
+ {
+  "id": "lauzouki",
+  "name": "Zouki",
+  "re": "^zouki|by zouki",
+  "color": "#ef6c00"
+ },
+ {
+  "id": "laucafe63",
+  "name": "Cafe 63",
+  "re": "^caf[eé] ?63\\b",
+  "color": "#d81b60"
+ },
+ {
+  "id": "lauaxil",
+  "name": "Axil Coffee Roasters",
+  "re": "^axil\\b",
+  "color": "#424242"
+ },
+ {
+  "id": "laucampos",
+  "name": "Campos Coffee",
+  "re": "^campos\\b",
+  "color": "#1565c0"
+ },
+ {
+  "id": "laubrunetti",
+  "name": "Brunetti",
+  "re": "^brunetti",
+  "color": "#8d1c1c"
+ },
+ {
+  "id": "laubellissimo",
+  "name": "Bellissimo Coffee",
+  "re": "^bellissimo coffee",
+  "color": "#5d4037"
+ },
+ {
+  "id": "lauhealthfreak",
+  "name": "Health Freak Cafe",
+  "re": "^health freak",
+  "color": "#7cb342"
+ },
+ {
+  "id": "lauespressoroom",
+  "name": "Espresso Room",
+  "re": "^espresso room$",
+  "color": "#795548"
+ },
+ {
+  "id": "lauccoffee",
+  "name": "C Coffee",
+  "re": "^c coffee$",
+  "color": "#e53935"
+ },
+ {
+  "id": "laustitchcoffee",
+  "name": "Stitch Coffee",
+  "re": "^stitch coffee",
+  "color": "#263238"
+ },
+ {
+  "id": "lauonlycoffeeproject",
+  "name": "Only Coffee Project",
+  "re": "^only coffee project",
+  "color": "#455a64"
+ },
+ {
+  "id": "lau9grams",
+  "name": "9 Grams",
+  "re": "^9 grams$",
+  "color": "#8e24aa"
+ }
+]

@@ -82,6 +82,15 @@ KR_SELECT = JP_SELECT.replace("list_contains(cz,'coffee_shop')))\n  AND coalesce
     "(list_contains(cz,'coffee_shop') OR regexp_matches(txt, 'coffee|espresso|커피|starbucks|스타벅스|dunkin|던킨|ediya|이디야|빽다방|투썸|twosome'))))\n  AND coalesce(shop,'')")
 assert KR_SELECT != JP_SELECT
 
+# Australia and New Zealand: amenity=cafe is mostly coffee shops (and brunch cafés), so the US selection, with the local coffee
+# chains for fast-food places. Soul Origin counts (a food-and-coffee chain like Pret). Left out (exclude_re / ignore_qids):
+# petrol-station coffee (7-Eleven, Ampol Foodary, Wild Bean, Z), bakeries (Bakers Delight, Brumby's, Banjo's, Hollywood Bakery),
+# pie shops (Pie Face), doughnuts (Donut King), juice and acai bars (Boost, Cali Press), chocolate cafés (Max Brenner, Lindt),
+# bubble tea and churros.
+AUNZ_SELECT = americas_select("coffee|espresso|starbucks|gloria jean|coffee club|zarraffa|hudsons|michel''s|muffin break|jamaica blue|"
+                              "\\bd[oô]me\\b|cibo|merlo|di bella|muzz buzz|soul origin|columbus|robert harris|esquires|mojo|altezano|"
+                              "coffee culture|cotti|toby''s estate|mccaf[eé]|barista")
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -147,6 +156,28 @@ COUNTRIES = {
         branch_suffix="점|지점|본점",   # "메가MGC커피 강남점" -> "메가MGC커피"
         curated="maps/coffee-kr.curated.json",
         select=KR_SELECT,
+    ),
+    "au": dict(
+        name="Australia",
+        a3="AUS", short="Australia", center=[134.0, -27.5], zoom=3.6, aggMaxZoom=6, regionNoun="local government area",
+        boxes=["112.9,-43.8,153.7,-10.0"],
+        outline="regions",           # union of the LGAs (ABS: already follow the coastline)
+        # ABS ASGS Ed. 3 Local Government Areas 2024, label "<LGA>, <state>" (prep_au_nz_boundary.py)
+        regions=dict(file="data/boundary/abs-AU-LGA2024.geojson", label="{label}", simplify=0.005),
+        nsi_include=("001", "au", "053", "009"),
+        curated="maps/coffee-au.curated.json",
+        select=AUNZ_SELECT,
+    ),
+    "nz": dict(
+        name="New Zealand",
+        a3="NZL", short="New Zealand", center=[172.5, -41.0], zoom=4.8, aggMaxZoom=6.5, regionNoun="territorial authority",
+        boxes=["166.3,-47.4,178.7,-34.3", "-176.9,-44.4,-176.1,-43.6"],     # incl. the Chatham Islands, across the antimeridian
+        outline="regions",           # union of the territorial authorities (clipped to land)
+        # Stats NZ Territorial Authority 2026, clipped to land (prep_au_nz_boundary.py)
+        regions=dict(file="data/boundary/statsnz-NZ-TA2026.geojson", label="{label}", simplify=0.003),
+        nsi_include=("001", "nz", "053", "009"),
+        curated="maps/coffee-nz.curated.json",
+        select=AUNZ_SELECT,
     ),
     "fr": dict(
         name="France",

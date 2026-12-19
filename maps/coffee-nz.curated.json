@@ -1,0 +1,62 @@
+[
+ {
+  "id": "lnzcolumbuscoffee",
+  "name": "Columbus Coffee",
+  "re": "^columbus( coffee)?\\b",
+  "color": "#c8102e"
+ },
+ {
+  "id": "lnzmojo",
+  "name": "Mojo",
+  "re": "^mojo\\b",
+  "color": "#1a1a1a"
+ },
+ {
+  "id": "lnzsierra",
+  "name": "Sierra Cafe",
+  "re": "^sierra( cafe| café| coffee)?\\b",
+  "color": "#d84315"
+ },
+ {
+  "id": "lnzcoffix",
+  "name": "Coffix",
+  "re": "^coffix",
+  "color": "#ffb300"
+ },
+ {
+  "id": "lnzblackandwhite",
+  "name": "Black & White Coffee Cartel",
+  "re": "^black (&|and) white coffee",
+  "color": "#212121"
+ },
+ {
+  "id": "lnzraglanroast",
+  "name": "Raglan Roast",
+  "re": "^raglan roast",
+  "color": "#2e7d32"
+ },
+ {
+  "id": "lnzaltezano",
+  "name": "Altezano Brothers",
+  "re": "^altezano",
+  "color": "#6d4c41"
+ },
+ {
+  "id": "lnzstreetwise",
+  "name": "Streetwise Coffee",
+  "re": "^streetwise coffee",
+  "color": "#0277bd"
+ },
+ {
+  "id": "lnzcoffeesupreme",
+  "name": "Coffee Supreme",
+  "re": "^coffee supreme",
+  "color": "#c62828"
+ },
+ {
+  "id": "lnzmelba",
+  "name": "Melba",
+  "re": "^(little )?melba\\b",
+  "color": "#ad1457"
+ }
+]

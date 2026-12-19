@@ -1,0 +1,475 @@
+[
+{
+"id": "thecoffeeclub",
+"name": "The Coffee Club",
+"wikidata": "Q7726599",
+"color": "#00838f",
+"count": 130,
+"logo": "/logos/thecoffeeclub.png"
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 83,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 76,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "zarraffascoffee",
+"name": "Zarraffa's Coffee",
+"wikidata": "Q8066878",
+"color": "#d22630",
+"count": 73,
+"logo": "/logos/zarraffascoffee.png"
+},
+{
+"id": "muffinbreak",
+"name": "Muffin Break",
+"wikidata": "Q16964876",
+"color": "#f58025",
+"count": 53,
+"logo": "/logos/muffinbreak.png"
+},
+{
+"id": "dome",
+"name": "Dôme",
+"wikidata": "Q5289995",
+"color": "#8b1a1a",
+"count": 48
+},
+{
+"id": "soulorigin",
+"name": "Soul Origin",
+"wikidata": "Q110473093",
+"color": "#6a8d2f",
+"count": 41,
+"logo": "/logos/soulorigin.png"
+},
+{
+"id": "jamaicablue",
+"name": "Jamaica Blue",
+"wikidata": "Q24965819",
+"color": "#1f4e9c",
+"count": 40,
+"logo": "/logos/jamaicablue.png"
+},
+{
+"id": "laucafe63",
+"name": "Cafe 63",
+"color": "#d81b60",
+"count": 28,
+"logo": "/logos/laucafe63.png"
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 23,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "lauleafcafe",
+"name": "Leaf Cafe",
+"color": "#9a6324",
+"local": true,
+"count": 20
+},
+{
+"id": "muzzbuzz",
+"name": "Muzz Buzz",
+"wikidata": "Q6944483",
+"color": "#f5a800",
+"count": 20,
+"logo": "/logos/muzzbuzz.png"
+},
+{
+"id": "laudegani",
+"name": "Degani",
+"color": "#e6beff",
+"local": true,
+"count": 19,
+"logo": "/logos/laudegani.png"
+},
+{
+"id": "lauthreebeans",
+"name": "Three Beans",
+"color": "#6d4c41",
+"count": 17,
+"logo": "/logos/lauthreebeans.png"
+},
+{
+"id": "hudsonscoffee",
+"name": "Hudsons Coffee",
+"wikidata": "Q5929076",
+"color": "#4a2c2a",
+"count": 17,
+"logo": "/logos/hudsonscoffee.png"
+},
+{
+"id": "laucherrybeans",
+"name": "Caffe Cherry Beans",
+"color": "#b71c1c",
+"count": 15,
+"logo": "/logos/laucherrybeans.png"
+},
+{
+"id": "michelspatisserie",
+"name": "Michel's Patisserie",
+"wikidata": "Q6836235",
+"color": "#7a1f3d",
+"count": 15,
+"logo": "/logos/michelspatisserie.png"
+},
+{
+"id": "laubeansqueeze",
+"name": "Bean Squeeze",
+"color": "#fabed4",
+"local": true,
+"count": 14,
+"logo": "/logos/laubeansqueeze.png"
+},
+{
+"id": "cotticoffee",
+"name": "Cotti Coffee",
+"wikidata": "Q123370986",
+"color": "#0033a0",
+"count": 14
+},
+{
+"id": "laumerlocoffee",
+"name": "Merlo Coffee",
+"color": "#808000",
+"local": true,
+"count": 12,
+"logo": "/logos/laumerlocoffee.png"
+},
+{
+"id": "laupiccolome",
+"name": "Piccolo Me",
+"color": "#4363d8",
+"local": true,
+"count": 12,
+"logo": "/logos/laupiccolome.png"
+},
+{
+"id": "laucoffeeguru",
+"name": "Coffee Guru",
+"color": "#3cb44b",
+"local": true,
+"count": 11
+},
+{
+"id": "tobysestate",
+"name": "Toby's Estate",
+"wikidata": "Q117006060",
+"color": "#37474f",
+"count": 11
+},
+{
+"id": "laucaffissimo",
+"name": "Caffissimo",
+"color": "#00695c",
+"count": 10
+},
+{
+"id": "ciboespresso",
+"name": "Cibo Espresso",
+"wikidata": "Q5119230",
+"color": "#e30613",
+"count": 10
+},
+{
+"id": "lauaxil",
+"name": "Axil Coffee Roasters",
+"color": "#424242",
+"count": 9
+},
+{
+"id": "laubrunetti",
+"name": "Brunetti",
+"color": "#8d1c1c",
+"count": 9,
+"logo": "/logos/laubrunetti.png"
+},
+{
+"id": "lauespressoroom",
+"name": "Espresso Room",
+"color": "#795548",
+"count": 9,
+"logo": "/logos/lauespressoroom.png"
+},
+{
+"id": "laucoffeeemporium",
+"name": "The Coffee Emporium",
+"color": "#3e2723",
+"count": 8,
+"logo": "/logos/laucoffeeemporium.png"
+},
+{
+"id": "laulittlesparrow",
+"name": "Little Sparrow",
+"color": "#c56a3a",
+"local": true,
+"count": 8
+},
+{
+"id": "lautwobeforeten",
+"name": "Two Before Ten",
+"color": "#e6beff",
+"local": true,
+"count": 8,
+"logo": "/logos/lautwobeforeten.png"
+},
+{
+"id": "lauccoffee",
+"name": "C Coffee",
+"color": "#e53935",
+"count": 7
+},
+{
+"id": "lauxsespresso",
+"name": "XS Espresso",
+"color": "#212121",
+"count": 7,
+"logo": "/logos/lauxsespresso.png"
+},
+{
+"id": "laufunk",
+"name": "Funk",
+"color": "#6b8e23",
+"local": true,
+"count": 7,
+"logo": "/logos/laufunk.png"
+},
+{
+"id": "laustellarossa",
+"name": "Stellarossa",
+"color": "#800000",
+"local": true,
+"count": 7,
+"logo": "/logos/laustellarossa.png"
+},
+{
+"id": "laucampos",
+"name": "Campos Coffee",
+"color": "#1565c0",
+"count": 6
+},
+{
+"id": "laumarketlane",
+"name": "Market Lane Coffee",
+"color": "#c62828",
+"count": 6,
+"logo": "/logos/laumarketlane.png"
+},
+{
+"id": "laubatchespresso",
+"name": "Batch Espresso",
+"color": "#e6beff",
+"local": true,
+"count": 6,
+"logo": "/logos/laubatchespresso.png"
+},
+{
+"id": "laubellissimo",
+"name": "Bellissimo Coffee",
+"color": "#5d4037",
+"count": 5,
+"logo": "/logos/laubellissimo.png"
+},
+{
+"id": "lauzouki",
+"name": "Zouki",
+"color": "#ef6c00",
+"count": 5
+},
+{
+"id": "laucafenatics",
+"name": "Cafenatics",
+"color": "#c56a3a",
+"local": true,
+"count": 5
+},
+{
+"id": "laucodeblackcoffee",
+"name": "Code Black Coffee",
+"color": "#aaffc3",
+"local": true,
+"count": 5
+},
+{
+"id": "laufrankyandco",
+"name": "Franky & Co.",
+"color": "#911eb4",
+"local": true,
+"count": 5
+},
+{
+"id": "laugirdlers",
+"name": "Girdlers",
+"color": "#9a6324",
+"local": true,
+"count": 5,
+"logo": "/logos/laugirdlers.png"
+},
+{
+"id": "lauindustrybeans",
+"name": "Industry Beans",
+"color": "#6b8e23",
+"local": true,
+"count": 5,
+"logo": "/logos/lauindustrybeans.png"
+},
+{
+"id": "laupeoplescoffee",
+"name": "People's Coffee",
+"color": "#f58231",
+"local": true,
+"count": 5,
+"logo": "/logos/laupeoplescoffee.png"
+},
+{
+"id": "laustalicanteen",
+"name": "St Ali Canteen",
+"color": "#6b8e23",
+"local": true,
+"count": 5,
+"logo": "/logos/laustalicanteen.png"
+},
+{
+"id": "lau9grams",
+"name": "9 Grams",
+"color": "#8e24aa",
+"count": 4
+},
+{
+"id": "lauhealthfreak",
+"name": "Health Freak Cafe",
+"color": "#7cb342",
+"count": 4
+},
+{
+"id": "lauonlycoffeeproject",
+"name": "Only Coffee Project",
+"color": "#455a64",
+"count": 4
+},
+{
+"id": "laustitchcoffee",
+"name": "Stitch Coffee",
+"color": "#263238",
+"count": 4,
+"logo": "/logos/laustitchcoffee.png"
+},
+{
+"id": "laubakebar",
+"name": "Bake Bar",
+"color": "#bfef45",
+"local": true,
+"count": 4,
+"logo": "/logos/laubakebar.png"
+},
+{
+"id": "lauleible",
+"name": "Leible",
+"color": "#469990",
+"local": true,
+"count": 4,
+"logo": "/logos/lauleible.png"
+},
+{
+"id": "laupadrecoffee",
+"name": "Padre Coffee",
+"color": "#aaffc3",
+"local": true,
+"count": 4
+},
+{
+"id": "laushuk",
+"name": "Shuk",
+"color": "#e6beff",
+"local": true,
+"count": 4,
+"logo": "/logos/laushuk.png"
+},
+{
+"id": "laustandingroom",
+"name": "Standing Room",
+"color": "#6b8e23",
+"local": true,
+"count": 4,
+"logo": "/logos/laustandingroom.png"
+},
+{
+"id": "lauwhiterabbit",
+"name": "White Rabbit",
+"color": "#6b8e23",
+"local": true,
+"count": 4,
+"logo": "/logos/lauwhiterabbit.png"
+},
+{
+"id": "laubarrioroastery",
+"name": "Barrio Roastery",
+"color": "#c56a3a",
+"local": true,
+"count": 3,
+"logo": "/logos/laubarrioroastery.png"
+},
+{
+"id": "laulittlebangespresso",
+"name": "Little Bang Espresso",
+"color": "#fabed4",
+"local": true,
+"count": 3
+},
+{
+"id": "laumodus",
+"name": "Modus",
+"color": "#e6beff",
+"local": true,
+"count": 3,
+"logo": "/logos/laumodus.png"
+},
+{
+"id": "laupabloandrustys",
+"name": "Pablo & Rusty's",
+"color": "#469990",
+"local": true,
+"count": 3,
+"logo": "/logos/laupabloandrustys.png"
+},
+{
+"id": "lauromarepublic",
+"name": "Roma Republic",
+"color": "#bfef45",
+"local": true,
+"count": 3,
+"logo": "/logos/lauromarepublic.png"
+},
+{
+"id": "laushenkincafe",
+"name": "Shenkin Cafe",
+"color": "#f58231",
+"local": true,
+"count": 3
+},
+{
+"id": "lauskittlelane",
+"name": "Skittle Lane",
+"color": "#f58231",
+"local": true,
+"count": 3,
+"logo": "/logos/lauskittlelane.png"
+}
+]
