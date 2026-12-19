@@ -1,0 +1,138 @@
+{
+ "colors": {
+  "Q37158": [
+   "starbucks",
+   "#00704a"
+  ],
+  "Q4644852": [
+   "85cbakerycafe",
+   "#d81b4f"
+  ],
+  "Q96390921": [
+   "louisacoffee",
+   "#ef8200"
+  ],
+  "Q11302679": [
+   "komeda",
+   "#c8102e"
+  ],
+  "Q130525295": [
+   "baristacoffee",
+   "#3f88c5"
+  ],
+  "Q21016949": [
+   "mrbrowncafe",
+   "#5b3a1e"
+  ],
+  "Q132010304": [
+   "donutescoffee",
+   "#e8739e"
+  ],
+  "Q5017149": [
+   "caffebene",
+   "#6d1b7b"
+  ],
+  "Q1141384": [
+   "coffeebean",
+   "#5c2d91"
+  ],
+  "Q847743": [
+   "dunkin",
+   "#e11383"
+  ],
+  "Q3114287": [
+   "mccafe",
+   "#a6192e"
+  ]
+ },
+ "names": {
+  "Q4644852": "85°C Bakery Cafe",
+  "Q21016949": "Mr. Brown Café",
+  "Q11302679": "Komeda's Coffee"
+ },
+ "merge": {},
+ "aliases": {
+  "路易莎": "Q96390921",
+  "露易莎": "Q96390921",
+  "louisa": "Q96390921",
+  "路易莎咖啡": "Q96390921",
+  "路易．莎咖啡": "Q96390921",
+  "louisa coffee": "Q96390921",
+  "多那之": "Q132010304",
+  "donutes": "Q132010304",
+  "多那之烘焙坊": "Q132010304",
+  "多那之咖啡": "Q132010304",
+  "伯朗咖啡": "Q21016949",
+  "伯朗咖啡館": "Q21016949",
+  "mr brown": "Q21016949",
+  "mr. brown": "Q21016949",
+  "mr brown coffee": "Q21016949",
+  "星巴客": "Q37158",
+  "starbucks": "Q37158",
+  "85度c": "Q4644852",
+  "85c": "Q4644852",
+  "85度c咖啡": "Q4644852",
+  "caffebene咖啡伴": "Q5017149",
+  "咖啡伴": "Q5017149",
+  "mccafe": "Q3114287",
+  "mccafé": "Q3114287",
+  "麥咖啡": "Q3114287",
+  "客美多": "Q11302679",
+  "komeda": "Q11302679",
+  "西雅圖咖啡": "Q130525295",
+  "barista coffee": "Q130525295",
+  "上島咖啡店": "Q96152143",
+  "上島珈琲店": "Q96152143",
+  "上島咖啡": "Q96152143"
+ },
+ "exclude_re": "50 ?嵐|50 ?lan|coco都可|coco ?fresh|^coco$|\\| ?coco$|迷客夏|milk ?shop|milksha|可不可|kebuke|得正|一沐日|五桐號|wootea|come ?buy|珍煮丹|truedan|白巷子|烏弄|鮮自然|康青龍|叮哥|一芳|yi ?fang|十二韻|上宇林|mr\\.? ?wish|先喝道|八曜|大苑子|麻古|macu|清心福全|ching ?shin|天仁|tenren|春水堂|再睡五分鐘|冰饌|三分春色|丸作|快可立|quickly|快樂檸檬|happy ?lemon|幸福堂|老虎堂|tiger ?sugar|chatime|日出茶太|貢茶|gong ?cha|sharetea|歇腳亭|甲文青|薡茶|許留山|吃茶三千|chicha|龜記|萬波|鶴茶樓|kung ?fu ?tea|功夫|樺達|柚豆|圓石|黑丸|約翰|瑪可|迷克夏|tp ?tea|mixue|蜜雪|美而美|麥味登|弘爺|拉亞|laya|q ?burger|晨間廚房|呷尚寶|早安|7-?eleven|7-?11|統一超商|city ?caf[eé]|caf[eé] ?! ?n|全家|familymart|family ?mart|let'?s ?caf[eé]|萊爾富|hi-?life|ok ?mart|mister ?donut|krispy|網咖|網路|internet|漫畫|manga|comic|寵物|貓咪|貓舍|中途|喵|cat ?caf|dog ?caf|桌遊|board ?game|女僕|maid|檳榔|冰淇淋|ice ?cream|gelato|義式冰|霜淇淋|宜家|ikea|酒吧|卡拉|ktv|小吃|火鍋|鍋貼|水餃|便當|滷味|雞排|鹽酥|godiva|木瓜牛奶|愛玉|酸梅|便利商店|甜甜圏",
+ "generic_tokens": [
+  "咖啡",
+  "咖啡館",
+  "咖啡廳",
+  "咖啡店",
+  "咖啡屋",
+  "咖啡坊",
+  "珈琲",
+  "cafe",
+  "café",
+  "coffee",
+  "caffe",
+  "the",
+  "shop",
+  "house",
+  "and",
+  "co",
+  "roasters",
+  "roastery",
+  "bar",
+  "kitchen",
+  "bistro",
+  "espresso",
+  "自家烘焙",
+  "烘焙",
+  "工作室",
+  "studio",
+  "早午餐",
+  "brunch",
+  "甜點",
+  "精品",
+  "手沖",
+  "小館",
+  "餐廳",
+  "餐館",
+  "食堂",
+  "店",
+  "館",
+  "屋",
+  "café",
+  "lab",
+  "space",
+  "cafe&",
+  "茶館"
+ ],
+ "local_require_re": "咖啡|珈琲|coffee|caf[eé]|caffe|espresso|barista|kaff?ee",
+ "local_min": 4,
+ "not_chains": [],
+ "ignore_qids": []
+}

@@ -97,6 +97,27 @@ AUNZ_SELECT = americas_select("coffee|espresso|starbucks|gloria jean|coffee club
 TH_SELECT = americas_select("coffee|espresso|กาแฟ|คอฟฟี่|starbucks|สตาร์บัคส์|amazon|อเมซอน|punthai|พันธุ์ไทย|black canyon|แบล็คแคนยอน|"
                             "inthanin|อินทนิล|doi chaang|ดอยช้าง|chao doi|ชาวดอย|wawee|วาวี|arabitia|d''oro|coffee club|dunkin|tom n toms|barista")
 
+# Taiwan: amenity=cafe is mostly coffee shops, but also the hand-shaken tea / bubble tea shops that are on every corner (50 Lan,
+# CoCo, Ching Shin…), breakfast shops, shaved-ice and dessert places. Places whose name says tea (茶, "tea"), juice, ice, breakfast
+# etc. are left out unless it also says coffee; tea brands without such a word are in exclude_re. amenity=cafe + shop=beverages
+# (drink stands) only counts if it says coffee. Fast food, restaurants and bakeries count if they say coffee or are a coffee chain
+# (85°C, a bakery-café chain, is one of the big three coffee sellers). Convenience-store coffee (7-Eleven's CITY CAFE / Café!N,
+# FamilyMart's Let's Café) is left out, like petrol-station coffee elsewhere.
+TW_COFFEE = "咖啡|珈琲|coffee|caf[eé]|espresso|kaff?ee|barista|starbucks|星巴克|85度|85°|louisa|路易莎|cama|伯朗|mr\\.? ?brown|丹堤|dante|怡客|ikari|西雅圖|客美多|komeda|多那之|donutes"
+TW_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{TW_COFFEE}') coffee FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (coffee OR (NOT list_has_any(cz, ['bubble_tea','tea','ice_cream','juice','breakfast','dessert','shaved_ice'])
+                                         AND coalesce(shop,'') NOT IN ('beverages','tea')
+                                         AND NOT regexp_matches(txt, '茶|\\btea\\b|tea$|bubble|boba|珍珠|手搖|飲料|飲品|果汁|juice|冰|早餐|breakfast|漢堡|豆花|芋圓|仙草|甜湯|鬆餅|甜甜圈|donut|doughnut'))))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND (list_contains(cz,'coffee_shop') OR coffee))
+    OR (coalesce(shop,'') IN ('bakery','pastry') AND regexp_matches(txt, '85度|85°|85c|多那之|donutes')))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -162,6 +183,21 @@ COUNTRIES = {
         branch_suffix="점|지점|본점",   # "메가MGC커피 강남점" -> "메가MGC커피"
         curated="maps/coffee-kr.curated.json",
         select=KR_SELECT,
+    ),
+    "tw": dict(
+        name="Taiwan",
+        a3="TWN", short="Taiwan", center=[120.9, 23.7], zoom=6.3, aggMaxZoom=7, regionNoun="township/district",
+        boxes=["119.2,21.8,122.1,25.4", "118.1,24.3,118.6,24.6", "119.8,25.9,120.6,26.4", "116.6,20.6,116.8,20.8"],   # + Kinmen, Matsu, Pratas
+        outline="regions",           # union of the townships (clipped to the coastline)
+        # geoBoundaries gbOpen TWN ADM2 (OSM) shapes with MOI English names: "Da'an District, Taipei" (prep_tw_boundary.py)
+        regions=dict(file="data/boundary/tw-townships.geojson", label="{label}", simplify=0.001),
+        nsi_include=("001", "tw", "142", "030"),
+        nsi_extra_names=("name:en", "brand:en", "name:zh", "brand:zh", "name:zh-Hant"),
+        prefer_en=True,
+        unicode_names=True,          # keep Chinese characters; no spaces between words, so longest-prefix matching like Japan
+        branch_suffix="店|門市|分店|門巿|旗艦店|概念店",   # "路易莎咖啡 台北民生店" -> "路易莎咖啡", "星巴克 信義門市" -> "星巴克"
+        curated="maps/coffee-tw.curated.json",
+        select=TW_SELECT,
     ),
     "au": dict(
         name="Australia",

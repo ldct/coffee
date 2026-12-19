@@ -1,0 +1,241 @@
+[
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 470,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "85cbakerycafe",
+"name": "85°C Bakery Cafe",
+"wikidata": "Q4644852",
+"color": "#d81b4f",
+"count": 337,
+"logo": "/logos/85cbakerycafe.png"
+},
+{
+"id": "louisacoffee",
+"name": "Louisa Coffee",
+"wikidata": "Q96390921",
+"color": "#ef8200",
+"count": 322,
+"logo": "/logos/louisacoffee.png"
+},
+{
+"id": "camacafe",
+"name": "cama café",
+"color": "#c9a227",
+"count": 66,
+"logo": "/logos/camacafe.png"
+},
+{
+"id": "donutescoffee",
+"name": "Donutes Coffee",
+"wikidata": "Q132010304",
+"color": "#e8739e",
+"count": 40
+},
+{
+"id": "dantecoffee",
+"name": "Dante Coffee",
+"color": "#1f7a3f",
+"count": 25
+},
+{
+"id": "hwccoffee",
+"name": "HWC Coffee",
+"color": "#222222",
+"count": 21
+},
+{
+"id": "komeda",
+"name": "Komeda's Coffee",
+"wikidata": "Q11302679",
+"color": "#c8102e",
+"count": 20,
+"logo": "/logos/komeda.png"
+},
+{
+"id": "ikaricoffee",
+"name": "Ikari Coffee",
+"color": "#0a3d91",
+"count": 19,
+"logo": "/logos/ikaricoffee.png"
+},
+{
+"id": "baristacoffee",
+"name": "Barista Coffee",
+"wikidata": "Q130525295",
+"color": "#3f88c5",
+"count": 18,
+"logo": "/logos/baristacoffee.png"
+},
+{
+"id": "yicoffee",
+"name": "壹咖啡",
+"color": "#e9c46a",
+"count": 17
+},
+{
+"id": "mrbrowncafe",
+"name": "Mr. Brown Café",
+"wikidata": "Q21016949",
+"color": "#5b3a1e",
+"count": 13,
+"logo": "/logos/mrbrowncafe.png"
+},
+{
+"id": "peterbettercafe",
+"name": "Peter Better Café",
+"color": "#2e86ab",
+"count": 12,
+"logo": "/logos/peterbettercafe.png"
+},
+{
+"id": "yujincoffee",
+"name": "Yujin Coffee",
+"color": "#9c6644",
+"count": 11,
+"logo": "/logos/yujincoffee.png"
+},
+{
+"id": "ezkon",
+"name": "Ezkon Café",
+"color": "#8e7dbe",
+"count": 9
+},
+{
+"id": "oklaocoffee",
+"name": "OKLAO Coffee",
+"color": "#6a994e",
+"count": 9
+},
+{
+"id": "caffaina",
+"name": "Caffaina",
+"color": "#7b2cbf",
+"count": 8
+},
+{
+"id": "cupandgo",
+"name": "Cup&Go",
+"color": "#ef476f",
+"count": 7
+},
+{
+"id": "ltwaefa475e",
+"name": "雪球咖啡",
+"color": "#f58231",
+"local": true,
+"count": 7
+},
+{
+"id": "ltwb8bc84e8",
+"name": "品皇咖啡",
+"color": "#bfef45",
+"local": true,
+"count": 6
+},
+{
+"id": "ltw39644b8d",
+"name": "金礦咖啡",
+"color": "#6b8e23",
+"local": true,
+"count": 6
+},
+{
+"id": "coffeealley",
+"name": "Coffee Alley",
+"color": "#a47148",
+"count": 5,
+"logo": "/logos/coffeealley.png"
+},
+{
+"id": "jiyangcoffee",
+"name": "季洋咖啡",
+"color": "#bc6c25",
+"count": 5
+},
+{
+"id": "ltwdreamerscoffee",
+"name": "Dreamers Coffee",
+"color": "#a9a9a9",
+"local": true,
+"count": 5,
+"logo": "/logos/ltwdreamerscoffee.png"
+},
+{
+"id": "ltwb2ee9149",
+"name": "老窩咖啡",
+"color": "#e6194b",
+"local": true,
+"count": 5
+},
+{
+"id": "movenpickcafe",
+"name": "Mövenpick Café",
+"wikidata": "Q126369437",
+"color": "#c56a3a",
+"count": 5
+},
+{
+"id": "chengzhencoffee",
+"name": "Chengzhen Coffee",
+"color": "#264653",
+"count": 4,
+"logo": "/logos/chengzhencoffee.png"
+},
+{
+"id": "helencoffee",
+"name": "Helen Coffee",
+"color": "#118ab2",
+"count": 4,
+"logo": "/logos/helencoffee.png"
+},
+{
+"id": "ltwcampuscafe",
+"name": "Campus Cafe",
+"color": "#f032e6",
+"local": true,
+"count": 4
+},
+{
+"id": "ltw699f4df3",
+"name": "布納咖啡館",
+"color": "#ffd8b1",
+"local": true,
+"count": 4
+},
+{
+"id": "ltwaa634432",
+"name": "海岸咖啡",
+"color": "#bfef45",
+"local": true,
+"count": 4
+},
+{
+"id": "ltw91276b50",
+"name": "羅伯咖啡",
+"color": "#f58231",
+"local": true,
+"count": 4
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 3,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "ueshimacoffeehouse",
+"name": "Ueshima Coffee House",
+"wikidata": "Q96152143",
+"color": "#2f4f4f",
+"count": 3,
+"logo": "/logos/ueshimacoffeehouse.png"
+}
+]

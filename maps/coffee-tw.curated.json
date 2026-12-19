@@ -1,0 +1,104 @@
+[
+ {
+  "id": "85cbakerycafe",
+  "name": "85°C Bakery Cafe",
+  "re": "^\\s*85\\s*(度|°|℃|c\\b)",
+  "color": "#d81b4f"
+ },
+ {
+  "id": "camacafe",
+  "name": "cama café",
+  "re": "^\\s*cama\\b|cama\\s*caf[eé]|cama\\s*咖啡",
+  "color": "#c9a227"
+ },
+ {
+  "id": "dantecoffee",
+  "name": "Dante Coffee",
+  "re": "丹堤|丹提咖啡|dante\\s*coffee",
+  "color": "#1f7a3f"
+ },
+ {
+  "id": "ikaricoffee",
+  "name": "Ikari Coffee",
+  "re": "怡客|ikari",
+  "color": "#0a3d91"
+ },
+ {
+  "id": "hwccoffee",
+  "name": "HWC Coffee",
+  "re": "黑沃|^hwc\\b",
+  "color": "#222222"
+ },
+ {
+  "id": "peterbettercafe",
+  "name": "Peter Better Café",
+  "re": "彼得好|peter\\s*better",
+  "color": "#2e86ab"
+ },
+ {
+  "id": "oklaocoffee",
+  "name": "OKLAO Coffee",
+  "re": "歐客佬|oklao",
+  "color": "#6a994e"
+ },
+ {
+  "id": "yicoffee",
+  "name": "壹咖啡",
+  "re": "^\\s*壹咖啡|^\\s*1\\s*coffee",
+  "color": "#e9c46a"
+ },
+ {
+  "id": "chengzhencoffee",
+  "name": "Chengzhen Coffee",
+  "re": "成真咖啡",
+  "color": "#264653"
+ },
+ {
+  "id": "yujincoffee",
+  "name": "Yujin Coffee",
+  "re": "玉津咖啡|y\\.?j\\.?\\s*coffee",
+  "color": "#9c6644"
+ },
+ {
+  "id": "caffaina",
+  "name": "Caffaina",
+  "re": "卡啡那|caffaina",
+  "color": "#7b2cbf"
+ },
+ {
+  "id": "mrbrowncafe",
+  "name": "Mr. Brown Café",
+  "re": "伯朗",
+  "color": "#5b3a1e"
+ },
+ {
+  "id": "ezkon",
+  "name": "Ezkon Café",
+  "re": "異人館|ezkon",
+  "color": "#8e7dbe"
+ },
+ {
+  "id": "jiyangcoffee",
+  "name": "季洋咖啡",
+  "re": "季洋",
+  "color": "#bc6c25"
+ },
+ {
+  "id": "cupandgo",
+  "name": "Cup&Go",
+  "re": "來速咖啡|cup\\s*(&|and)\\s*go",
+  "color": "#ef476f"
+ },
+ {
+  "id": "coffeealley",
+  "name": "Coffee Alley",
+  "re": "^\\s*咖啡弄|coffee\\s*alley",
+  "color": "#a47148"
+ },
+ {
+  "id": "helencoffee",
+  "name": "Helen Coffee",
+  "re": "海倫咖啡|helen\\s*coffee",
+  "color": "#118ab2"
+ }
+]
