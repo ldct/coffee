@@ -5,7 +5,7 @@ const log = (...a) => console.log(`[load ${(performance.now() / 1000).toFixed(2)
 log('app.js running');
 // fetch() that logs when the response has fully arrived, with its size
 const fetchLogged = (url, kind) => { log('fetch', url); return fetch(url).then(r => r[kind]()).then(v => {
-  log('got', url, v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB` : Array.isArray(v) ? `${v.length} items` : ''); return v; }); };
+  log('got', url, v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB` : Array.isArray(v) ? `${v.length} items` : v.features ? `${v.features.length} features` : ''); return v; }); };
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
 const TOP_K = 8;
 const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, points.bin + names.json for the live tally + list
@@ -96,12 +96,17 @@ async function makePill(c) {
 }
 
 async function initMap() {
-  const cup = new Image(64, 64); cup.src = CFG.icon; await cup.decode(); map.addImage('generic', cup);
-  const withLogo = Object.values(chains).filter(c => c.logo);
-  log(`loading ${withLogo.length} logo badges`);
-  await Promise.all(withLogo.map(async c => map.addImage('chain-' + c.id, await makeBadge(c), {pixelRatio: 2})));
-  log('logo badges done');
+  const cup = new Image(64, 64); cup.src = CFG.icon;
+  try { await cup.decode(); map.addImage('generic', cup); } catch (err) { console.warn('icon failed:', CFG.icon); }
+  // Logo badges load in the background: they only show from zoom 12.5, so nothing waits for them. A logo that fails to load
+  // (e.g. a 502 from the proxy) falls back to the initials badge instead of breaking the map.
   map.on('styleimagemissing', e => { const c = chains[e.id.replace(/^chain-/, '')]; if (c && !map.hasImage(e.id)) map.addImage(e.id, textBadge(c), {pixelRatio: 2}); });
+  const withLogo = Object.values(chains).filter(c => c.logo);
+  log(`loading ${withLogo.length} logo badges in the background`);
+  Promise.all(withLogo.map(async c => {
+    let img; try { img = await makeBadge(c); } catch (err) { console.warn('logo failed, using initials:', c.logo); img = textBadge(c); }
+    const id = 'chain-' + c.id; if (map.hasImage(id)) map.removeImage(id); map.addImage(id, img, {pixelRatio: 2});
+  })).then(() => log('logo badges done'));
   const SL = TILES ? {'source-layer': CFG.layer} : {};
   if (TILES) {
     const proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', proto.tile);

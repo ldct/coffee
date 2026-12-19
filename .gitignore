@@ -8,3 +8,4 @@ data/coffee-*.ndjson
 data/fetch_us.log
 data/boundary/
 data/nsi/
+serve/coffeeserve

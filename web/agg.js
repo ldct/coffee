@@ -12,6 +12,9 @@ const AGG = (() => {
   let cidx, county, counties, countryOf, lastKey = '', topSet = new Set(), regionLeader = [], countryLeader = [];
   const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
+  // start downloading the region shapes straight away, alongside points.bin/names.json, instead of after the map has loaded
+  const PRE = CFG.counties ? Promise.all([fetchLogged(CFG.counties, 'json'), fetchLogged('county.bin', 'arrayBuffer'),
+    CFG.countriesGeo ? fetchLogged(CFG.countriesGeo, 'json') : null]) : null;
   const included = i => !q.value.trim() || matchesText(data.features[i]);   // text filter applies; selection = share colouring
 
   function paintOf(cnt, n) {
@@ -93,8 +96,7 @@ const AGG = (() => {
   async function init() {
     if (!CFG.counties) return;
     cidx = data.features.map(chainOf);
-    const [gj, buf, cgj] = await Promise.all([fetchLogged(CFG.counties, 'json'), fetchLogged('county.bin', 'arrayBuffer'),
-      CFG.countriesGeo ? fetchLogged(CFG.countriesGeo, 'json') : null]);
+    const [gj, buf, cgj] = await PRE;
     counties = gj.features; county = new Uint16Array(buf);
     map.addSource('agg-county', {type: 'geojson', data: gj});
     const onData = e => { if (e.sourceId === 'agg-county' && map.isSourceLoaded('agg-county')) { map.off('sourcedata', onData); log('region shapes processed by map'); } };
