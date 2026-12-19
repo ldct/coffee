@@ -1,0 +1,235 @@
+# Country notes
+
+The exact selection rules for each country are in the main README ("How the countries differ") and in
+`countries.py`. This file is the background: where the boundaries came from and what went wrong getting them,
+the calls that could reasonably have gone the other way, and the problems we know about but left alone.
+
+Shop and chain counts are from the December 2026 build.
+
+## Rules that apply everywhere
+
+These were settled early on, and the later countries followed them. Keep them consistent: the share bar adds
+countries together, so one country counting petrol stations would distort the totals.
+
+- Petrol-station, supermarket, convenience-store, department-store and IKEA coffee doesn't count. The exception
+  is a real coffee chain that happens to sit in petrol stations (Café Amazon in Thailand, Richiamo in Malaysia).
+- Dunkin' counts. So do other doughnut-and-coffee chains that call themselves coffee shops (J.CO, Big Apple).
+  Krispy Kreme and Mister Donut don't.
+- Bakeries don't count, unless the brand is mainly a coffee chain (85°C in Taiwan, Donutes).
+- Food-and-coffee chains count if coffee is a big part of the business: Pret (UK), Soul Origin (Australia),
+  Haferkater (Germany).
+- McCafé counts where it's mapped as its own café. McDonald's restaurants don't.
+- Bubble tea, tea houses, ice cream, juice bars, Nespresso boutiques, and internet/cat/board-game/kids' cafés
+  are out everywhere.
+- A chain's colour on the combined map comes from the first country (in `countries.py` order) that defines it.
+  Setting a different colour for Starbucks in a later country does nothing.
+- Chains are joined across countries by id. Two different chains with the same name need different ids, or
+  they get merged: New Zealand's Columbus Coffee is `lnzcolumbuscoffee` so it doesn't merge with France's
+  Columbus Café, and NZ's Coffee Culture is `coffeeculturenz` for the same reason with Canada's.
+
+### Generic names turning into fake chains
+
+The local-chain finder groups repeated names that sit close together. In the US that finds real regional
+chains. In the UK it found 810 "chains" like "Sam's Cafe" and "The Coffee Pot". The fix
+(`local_require_shared` in the overrides file, used by gb, ie, au, nz and de) only accepts a group if at least two of its places, and a
+fifth of them, share a brand tag or website domain. Real regional chains that fail that test go in the
+country's `curated.json` by hand. Expect to do this for any English-speaking country.
+
+Japan, Korea and Taiwan use a different guard: a group needs four or more places and a name that looks like a
+coffee brand ("…珈琲", "…커피", "…咖啡").
+
+### Generic words matching foreign chains
+
+Several times a common phrase matched an unrelated chain's Name Suggestion Index entry: "Coffee Time" kept
+matching the Canadian chain (in Thailand and Malaysia), "black" matched Black Canyon, and "Aroma", "Coffee
+House", "The Larder" and "Barista" matched other chains in the UK. When a chain shows up in a country it has
+never operated in, check it against `ignore_qids` and `generic_tokens` first.
+
+---
+
+## United States
+
+Counties from the Census Bureau's cartographic boundary files (`cb_2023_us_county_20m`). The selection is the
+original one and the template for most other countries: `amenity=cafe`, `shop=coffee`, and fast food that
+serves coffee. `maps/coffee-curated.chains.json` is mostly Pittsburgh independents, from when this was a
+Pittsburgh map.
+
+## Canada
+
+Regions are the 293 census divisions. Two traps:
+
+- geoBoundaries' Canada "ADM2" is 76 economic regions, not census divisions. Always check the unit count.
+- Statistics Canada's 2021 boundary files refuse downloads that don't look like a browser, so we use the 2016
+  files from the federal FTP mirror (`ftp.maps.canada.ca`). They're FileGDB in a Lambert projection and are
+  the *digital* boundaries, which extend out over the sea and cover the Arctic Ocean up to the pole.
+  `prep_ca_boundary.py` reprojects them and clips them to Natural Earth's land outline.
+
+Tim Hortons leads almost everywhere except around Vancouver (Starbucks). 253 shops fall just outside the
+clipped outline and are snapped to the nearest division; that's normal for coastal shops.
+
+## Mexico
+
+2,457 municipios from geoBoundaries (2012, World Bank). The raw file is 149 MB, so it's simplified on load.
+State names come from Natural Earth; one Natural Earth feature has an empty name and has to be skipped, and
+"Distrito Federal" is renamed to "Ciudad de México".
+
+Mexico is sparse in OpenStreetMap: about 5,700 shops across 2,457 municipios, so most of the country shows no
+colour. That's the data, not a bug.
+
+Many Mexican chains have no Wikidata item and appear under several spellings, so they're curated: Caffenio,
+Cielito Querido, D'Volada, La Flor de Córdoba, Tierra Garat, Bola de Oro. "Italian Coffee", "The Italian
+Coffee Company" and so on are merged with aliases. Santa Clara is an ice-cream chain with cafés and is left
+out; it would otherwise rank third.
+
+## Japan
+
+Municipalities from geoBoundaries, prefecture names from Natural Earth. This is where the non-Latin name
+handling started (`unicode_names`, longest-prefix matching, branch suffixes like "渋谷店"). Korea, Taiwan and
+Thailand reuse it, so changes to `norm()` need Japan rebuilt and compared.
+
+Old-style kissaten names (ひまわり, フレンド) repeat all over the country and aren't chains, hence the
+stricter local-chain rule. 珈琲館 is both a chain and the generic word for "coffee house", so it only matches
+exactly (`exact_only`).
+
+## South Korea
+
+250 si/gun/gu from KOSTAT (2018), via the southkorea/southkorea-maps repository. geoBoundaries KOR ADM2 was
+not usable: it has 228 units, is missing Yeonggwang-gun entirely, and Natural Earth puts about a dozen units in
+the wrong province. KOSTAT's English names are run together and sometimes wrong, so `prep_kr_boundary.py`
+borrows English names from the geoBoundaries polygon that overlaps most. Gunwi-gun is put in Daegu (moved
+there in 2023).
+
+The most chain-heavy country on the map: about a third of shops are in chains (Starbucks, Mega, Ediya,
+Twosome, Compose, Paik's). Starbucks leads 98 regions, Ediya 33.
+
+Restaurants only count if they say coffee or are a coffee chain; "카페" on its own isn't enough because snack
+restaurants (분식카페) use it too. Joseon Dabang (12 places, all in Yeosu) is curated but might just be an
+old-style 다방 name rather than a chain. Local chains are shown under their Hangul names because OSM has no
+English names for them.
+
+## Taiwan
+
+368 townships and districts from geoBoundaries (which is that level, despite being "ADM2"), including Penghu,
+Kinmen, Matsu and Pratas. English names come from the Ministry of the Interior township file; the ministry's
+server timed out, so we use the copy in the taiwan-atlas package. `simplify` is low (0.001) so Taipei's
+districts keep their shape.
+
+Bubble tea is the main problem. Tea shops are on every corner and many are tagged as cafés, so any café whose
+name says tea, juice, shaved ice or breakfast is dropped unless it also says coffee, and about 40 tea brands
+without such a word are excluded by name. That removes over a thousand places. Convenience-store coffee
+(CITY CAFE, Café!N, Let's Café) is out, like petrol-station coffee elsewhere.
+
+85°C (a bakery-café chain known for sea-salt coffee) counts and leads more townships (91) than Starbucks (80).
+
+Several small local chains only have Chinese names (雪球咖啡, 品皇咖啡, 金礦咖啡…); some may not be real
+chains. Brand colours for 85°C, Louisa, cama and Dante were guessed.
+
+## Australia
+
+544 Local Government Areas (2024) from the ABS online map service. Islands outside the mainland and Tasmania
+(Christmas, Cocos, Norfolk) are left out. The ACT has no councils, so it's one region, "Canberra, ACT".
+
+93% of shops are independent. Leaders are split: Gloria Jean's and The Coffee Club lead 23 LGAs each, Dôme leads
+Perth, Zarraffa's parts of Queensland.
+
+The one big judgement call is **Donut King**, left out as a doughnut shop. It sells plenty of coffee and
+including it would add about 74 shops. If Dunkin' counts, there's an argument for Donut King too.
+
+## New Zealand
+
+67 territorial authorities (2026) from Stats NZ. Like Canada's, Stats NZ's standard boundaries run out to sea;
+a separate Stats NZ layer already clipped to land is used to cut them back. The Chatham Islands are across the
+antimeridian and need their own bounding box.
+
+Auckland is a single region holding about a third of the country's shops. Stats NZ has a version split into 21
+local boards (87 regions in total), which would show more detail if anyone cares.
+
+## Thailand
+
+928 amphoe from geoBoundaries (Royal Thai Survey Department via OCHA). Bangkok's 50 khet are separate. The raw
+file is 266 MB.
+
+Café Amazon (PTT petrol stations) is the national coffee chain and is counted despite the petrol-station rule;
+so is Inthanin (Bangchak stations). All Café (7-Eleven) isn't. Café Amazon leads almost everywhere except
+central Bangkok and Phuket (Starbucks).
+
+Thai script needed two code changes: branch names come *after* "สาขา" ("branch"), so there's a
+`branch_prefix` setting that drops that word and everything after it; and the punctuation stripper had been
+deleting Thai vowel and tone marks.
+
+Known loose ends: the Doi Chaang rule had to be tightened so it doesn't match the resort and other businesses
+named after the mountain. "Delicafe" (~9 places, spread out) might be a chain; nobody checked. Inthanin's
+logo is a red flower and is probably right.
+
+## Philippines
+
+1,647 cities and municipalities from geoBoundaries PHL ADM3, with the City of Manila split into its 14
+districts because that's how the file comes. ADM2 is the 87 provinces and is only used for labels. Raw files
+are about 500 MB each; only the prepared `ph-municipalities.geojson` is needed for builds.
+
+Dunkin' (472) narrowly beats Starbucks (445) and leads 99 municipalities. Milk tea shops are excluded the same
+way as in Taiwan, including Big Brew and Black Scoop, though Wikipedia calls Black Scoop a coffee chain. Some
+Dunkin' branches carry a Mister Donut brand tag by mistake and are put back under Dunkin'.
+
+Two stray matches are left in: "Highlands de Busay Cafe" counts as Highlands Coffee and "Gloria Cafe" as
+Gloria Jean's.
+
+## Malaysia
+
+160 districts from geoBoundaries (citypopulation.de). Putrajaya isn't separate in that file, so it's cut out of
+Sepang using the state-level shape. Kulaijaya is renamed Kulai.
+
+Kopitiams were the hard part. "Kopitiam" literally means "coffee shop", and traditional ones are hawker-style
+eateries. Cafés with kopitiam / kedai kopi / 茶室 in the name count, and kopitiam chains (OldTown, Hometown
+Hainan) count wherever they're mapped. The ~660 kopitiams tagged as restaurants don't, unless the name says
+coffee. Eatery words (restoran, warung, nasi, mee…) drop a café unless it also says coffee.
+
+Secret Recipe is out as a cake-and-meals chain; it would add about 180 shops and be the fourth-biggest chain.
+`name_prefix` strips "Restoran", "Kedai Kopi" etc. from the front of names so "Restoran OldTown White Coffee"
+matches OldTown. The ZUS logo on Commons is white-on-transparent, so it was re-rendered on navy.
+
+## France
+
+Départements from geoBoundaries (IGN), and the outline of metropolitan France is their union. Overseas
+départements are counted at country level as "France (overseas)".
+
+Most French `amenity=cafe` are bars, bistros and bar-tabacs. The `strict` filter in `countries.py` keeps only
+places that clearly are coffee shops, plus untagged branches of chains that are mostly coffee shops. That turns
+about 17,000 cafés into about 2,600 coffee shops, so France looks empty next to Germany. That's deliberate.
+
+## United Kingdom
+
+361 local authority districts (December 2024) from ONS, the BUC (ultra-generalised, clipped) version. Labels include
+the nation ("Leeds, England", "Cardiff, Wales"), taken from the district code.
+
+Costa leads 309 of 361 districts, so the region view is nearly all one colour. Starbucks leads 44, mostly London
+and the east Midlands, and Pret leads 9 in central London. 637 shops fall just outside the clipped coastline and
+are snapped to the nearest district.
+
+Supplier brands are a trap: ordinary independents get tagged with Lavazza or similar `brand:wikidata` because
+of the sign outside. Those tags are ignored. The same happened in Germany with Lavazza and Julius Meinl.
+
+A few "Toast" cafés in Edinburgh are lumped in with the Essex chain of that name. "Pear Tree Cafe" and "Alma"
+pass the shared-website test without being real chains.
+
+## Ireland
+
+31 local authorities from Tailte Éireann (2024): the 26 counties, with Dublin split into four and Cork and
+Galway into city and county. Northern Ireland is part of the UK entry. Costa leads most counties, Insomnia six.
+
+## Germany
+
+401 Kreise from BKG's VG250, land parts only (coastal waters and Lake Constance removed). geoBoundaries' DEU
+ADM2 is the 38 Regierungsbezirke, and ADM3 has 428 units that don't match, so neither was used. Labels
+keep cities and districts of the same name apart: "München, Bayern" vs "Landkreis München, Bayern".
+
+German cafés are mostly real cafés, unlike France's. The traditional Café-Konditorei (coffee and cake) is kept,
+which is why Germany has 26,881 shops. Bakery chains are detected from the data rather than listed by hand: a
+brand counts as a bakery if at least 30% of its German locations are tagged `shop=bakery`.
+
+**Tchibo is the questionable one.** Its shops are tagged `shop=coffee`, which counts in every country, and most
+have a coffee bar next to the clothes and kitchenware. It leads 137 of 401 Kreise, often with just one or two
+shops. Drop it and Coffee Fellows takes over most of those. Café Extrablatt (a café-bar chain) also counts.
+
+Eiscafés needed a list of the stock Italian names that don't contain "Eis" (Venezia, Cortina, Dolomiti, San
+Remo…). Balzac, Black Sheep and Bonanza barely exist in OSM's German data, so they don't show up.

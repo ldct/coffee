@@ -1,0 +1,117 @@
+# Adding a country
+
+A country is one entry in `countries.py` plus its files in `maps/`. `build_combined.py`, `build_world.py` and
+`make_pages.py` read the country list from `countries.py`, so nothing else needs editing. The order of
+`COUNTRIES` is the order of the jump buttons; keep neighbours together.
+
+The Canada/Mexico commit (`03b3907`) is the smallest complete example. Germany (`3284408`) is the most
+involved one.
+
+## 1. Pick the regions
+
+Aim for something like US counties: a few hundred to a couple of thousand units, each with enough shops to
+have a leader. Start with geoBoundaries:
+
+    https://www.geoboundaries.org/api/current/gbOpen/<ISO3>/ADM2/
+
+The response gives `admUnitCount`, the source and the download URL. **Check the count before using it.** "ADM2"
+means different things in different countries, and it was wrong more often than right:
+
+| Country | geoBoundaries ADM2 | What we used |
+|---|---|---|
+| Canada | 76 economic regions | 293 census divisions (StatCan) |
+| Germany | 38 Regierungsbezirke | 401 Kreise (BKG) |
+| Philippines | 87 provinces | 1,647 municipalities (ADM3) |
+| South Korea | 228 units, one missing | 250 si/gun/gu (KOSTAT) |
+| Taiwan | 368 townships | same |
+
+National statistics or mapping agencies are usually better, but expect friction: StatCan blocks scripted
+downloads, Taiwan's ministry server timed out, and several agencies only offer FileGDB or Shapefiles in a
+national projection (`pyogrio` and `pyproj` are in `.venv` for that).
+
+Also check whether the boundaries stop at the coast. "Digital" boundaries (Canada, New Zealand) extend over
+the sea and look wrong on the map; clip them to land. If labels need a state or province name, either the
+source has a code for it, or Natural Earth admin-1 can supply it by overlap (see `parent` in `countries.py`).
+Natural Earth got about a dozen Korean districts wrong, so check a few.
+
+If preparing the boundaries takes more than a couple of lines, write a `prep_CC_boundary.py` that downloads and
+converts them. Put the result in `data/boundary/` (not in git) and note the source and licence in the README.
+
+## 2. Get the shops
+
+    .venv/bin/python extract_rowgroups.py CC "W,S,E,N" ["W,S,E,N" ...]
+
+It prints how many row groups it needs (about 2.5 MB each) and hard-links any that another country already
+fetched. Canada needed nothing new because the US already had every row group touching it.
+
+## 3. The countries.py entry
+
+Copy the closest existing entry. The fields that need thought:
+
+- `select`: the SQL that decides what counts as a coffee shop. `US_SELECT` works where `amenity=cafe` mostly
+  means coffee shops. Countries where it often means something else need their own: France (bars), Taiwan and
+  the Philippines (tea shops, eateries), Malaysia (kopitiams), Germany (bakeries, ice cream).
+- `nsi_include`: which Name Suggestion Index entries apply. Lower-case ISO2 plus the M49 region codes that
+  cover the country ("001" world, "150" Europe, "142" Asia, "035" South-East Asia, "053" Australia/NZ…).
+- Non-Latin names: see Japan's settings (`unicode_names`, `prefer_en`, `nsi_extra_names`) and the
+  `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia.
+- `aggMaxZoom`: where regions give way to dots. Smaller regions want a higher number (US 5, Japan 7).
+
+## 4. Overrides and curated chains
+
+`maps/coffee-CC.overrides.json` holds colours (keyed by Wikidata id), exclusions, local generic words,
+aliases and merges. Reuse the ids and colours other countries already use for the same chain (`starbucks`,
+`costa`, `mccafe`…), otherwise the chain splits in two on the combined map. Remember the colour comes from
+whichever country is first in `countries.py`.
+
+`maps/coffee-CC.curated.json` is for chains with no Wikidata item: an id, a name, a colour and a regex.
+
+## 5. Build and iterate
+
+    .venv/bin/python build_db.py CC
+    .venv/bin/python build_coffee.py CC
+
+`build_coffee.py` prints the top chains. This is where most of the time goes. Things to look for:
+
+- The same chain under two names (fix with an alias or a curated regex).
+- Chains that aren't coffee: tea, ice cream, bakeries, petrol stations, supermarkets. See the shared rules at
+  the top of [countries.md](countries.md).
+- Foreign chains matched by a generic phrase ("Coffee Time", "Aroma").
+- Dozens of "local chains" with names like "Village Cafe": turn on `local_require_shared` and curate the real
+  ones.
+- The well-known national chains missing.
+
+The country's old row in `web/coffee/world.json` (before you add it) is a useful sanity check for the totals.
+
+## 6. Regions, logos, combine
+
+    .venv/bin/python build_regions.py CC
+    .venv/bin/python fetch_logos.py maps/coffee-CC.chains.json data/coffee-CC.ndjson   # 1-2 minutes
+    .venv/bin/python build_coffee.py CC                                                # picks up the logos
+    .venv/bin/python build_combined.py
+    .venv/bin/python build_world.py                                                    # about a minute
+    .venv/bin/python make_pages.py
+    tippecanoe ...                                                                     # see README
+
+Keep the country's `counties.geojson` under about 2 MB by raising `simplify`; the page loads every country's
+shapes up front (see [performance.md](performance.md)).
+
+Look at the logos for the top 30 chains. `fetch_logos.py` falls back to website favicons, and it has picked up
+Facebook and Instagram icons, a gambling site's favicon, photos of cups, and white-on-transparent wordmarks that
+are invisible on the badge. Delete the bad ones from `web/logos/` and run `build_coffee.py` again.
+
+## 7. Check it
+
+The headless browser on the VM has no WebGL, so it can't render the map. Check that the page loads and the
+jump button appears, then draw the region leaders yourself: for each region in `web/coffee/counties.geojson`,
+take the most common non-zero chain among its points (`county.bin` + `points.bin`) and fill it with that
+chain's colour. A quick PIL drawing is enough to spot a region that's coloured wrong, or a country that's
+all one colour because of a bad match.
+
+If you changed shared code (`build_coffee.py`, `build_db.py`), rebuild the countries it could affect and
+compare their output before committing.
+
+## 8. Commit
+
+Code, README, `maps/coffee-CC.*`, `web/coffee/`, `web/coffee-CC/` and new logos. `data/` and the `.pmtiles`
+file are gitignored.
