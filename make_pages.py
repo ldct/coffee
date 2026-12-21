@@ -18,7 +18,13 @@ T = open("page_template.html").read()
 # cache-buster for the shared scripts and stylesheet (served with max-age=300), so a new page never runs old code
 import hashlib
 V = hashlib.sha1(b"".join(open(f"web/{f}", "rb").read() for f in ("app.js", "agg.js", "style.css"))).hexdigest()[:10]
+import os
+def versioned(slug, f):   # tile archives: ?v= from size and mtime, so a rebuilt archive gets a new URL. Otherwise a browser holding
+    p = f"web/{slug}/{f}"  # ranges of the old file sends If-Range, gets the whole new file back (200), and PMTiles fails
+    if not os.path.exists(p): return f
+    st = os.stat(p); return f"{f}?v={hashlib.sha1(f'{st.st_size}-{st.st_mtime_ns}'.encode()).hexdigest()[:10]}"
 for slug, m in MAPS.items():
+    m = {**m, **{k: versioned(slug, m[k]) for k in ("tiles", "regions") if k in m}}
     html = T
     for k, v in {"SITE": m["site"], "ICON": m["icon"], "NOUN": m["noun"], "PLACEHOLDER": m["placeholder"],
                  "THEME": m["theme"], "V": V, "CONFIG": json.dumps(m, ensure_ascii=False)}.items():

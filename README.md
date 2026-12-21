@@ -47,7 +47,7 @@ tippecanoe -o web/coffee/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
   --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-all.ndjson
 
 # 5. pages, precompressed copies (FILE.br, FILE.gz; ~1 minute), then serve web/ with anything that supports range requests
-python make_pages.py
+python make_pages.py   # after tippecanoe: the page links the .pmtiles files with ?v= (size + mtime), so a rebuilt archive gets a new URL
 python compress.py
 (cd serve && go build -o coffeeserve .) && serve/coffeeserve -addr :8000 -dir web   # keep-alive, Range, sends .br/.gz
 ```
