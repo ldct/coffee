@@ -1,0 +1,254 @@
+[
+ {
+  "id": "excelso",
+  "name": "Excelso",
+  "color": "#7a1f1f",
+  "re": "\\bexcelso\\b"
+ },
+ {
+  "id": "kopinako",
+  "name": "Kopi Nako",
+  "color": "#2f6b4f",
+  "re": "\\bkopi nako\\b"
+ },
+ {
+  "id": "kopituku",
+  "name": "Toko Kopi Tuku",
+  "color": "#1d4e89",
+  "re": "\\b(kopi )?tuku( |$)(?!dimsum)"
+ },
+ {
+  "id": "anomalicoffee",
+  "name": "Anomali Coffee",
+  "color": "#4a2c2a",
+  "re": "\\banomali\\b"
+ },
+ {
+  "id": "coffeetoffee",
+  "name": "Coffee Toffee",
+  "color": "#e07b00",
+  "re": "cof+ee? tof+ee"
+ },
+ {
+  "id": "kopidarihati",
+  "name": "Kopi Dari Hati",
+  "color": "#c2185b",
+  "re": "kopi dari hati"
+ },
+ {
+  "id": "kopilainhati",
+  "name": "Kopi Lain Hati",
+  "color": "#8e24aa",
+  "re": "lain hati"
+ },
+ {
+  "id": "belikopi",
+  "name": "Belikopi",
+  "color": "#f4511e",
+  "re": "\\bbeli ?kopi\\b"
+ },
+ {
+  "id": "kopiketje",
+  "name": "Kopi Ketje",
+  "color": "#00838f",
+  "re": "kopi ketje"
+ },
+ {
+  "id": "kopikulo",
+  "name": "Kedai Kopi Kulo",
+  "color": "#37474f",
+  "re": "kopi kulo|^kulo$"
+ },
+ {
+  "id": "kopitokodjawa",
+  "name": "Kopi Toko Djawa",
+  "color": "#5d4037",
+  "re": "toko djawa"
+ },
+ {
+  "id": "djournalcoffee",
+  "name": "Djournal Coffee",
+  "color": "#263238",
+  "re": "\\bdjournal\\b"
+ },
+ {
+  "id": "tanameracoffee",
+  "name": "Tanamera Coffee",
+  "color": "#3e2723",
+  "re": "tanamera"
+ },
+ {
+  "id": "kopioey",
+  "name": "Kopi Oey",
+  "color": "#b71c1c",
+  "re": "kopi(tiam)? oey"
+ },
+ {
+  "id": "amingcoffee",
+  "name": "Aming Coffee",
+  "color": "#ad1457",
+  "re": "\\baming\\b"
+ },
+ {
+  "id": "jabaranocoffee",
+  "name": "Jabarano Coffee",
+  "color": "#6d4c41",
+  "re": "jabarano"
+ },
+ {
+  "id": "upnormalcoffee",
+  "name": "Upnormal Coffee",
+  "color": "#fb8c00",
+  "re": "^(warunk )?upnormal( |$)"
+ },
+ {
+  "id": "kopisoe",
+  "name": "Kopi Soe",
+  "color": "#9e9d24",
+  "re": "(kopi|coffee) soe\\b"
+ },
+ {
+  "id": "foresthree",
+  "name": "Foresthree",
+  "color": "#33691e",
+  "re": "foresthree"
+ },
+ {
+  "id": "fortunatecoffee",
+  "name": "Fortunate Coffee",
+  "color": "#558b2f",
+  "re": "fortunate coffee"
+ },
+ {
+  "id": "elscoffee",
+  "name": "El's Coffee",
+  "color": "#4e342e",
+  "re": "\\bel['’]?s coffee"
+ },
+ {
+  "id": "mykopio",
+  "name": "My Kopi-O!",
+  "color": "#d84315",
+  "re": "my kopi[ '’-]*o\\b"
+ },
+ {
+  "id": "bangikopitiam",
+  "name": "Bangi Kopitiam",
+  "color": "#827717",
+  "re": "bangi kopi"
+ },
+ {
+  "id": "sedulurtunggalkopi",
+  "name": "Sedulur Tunggal Kopi",
+  "color": "#455a64",
+  "re": "sedulur tunggal|\\bstk\\b"
+ },
+ {
+  "id": "killiney",
+  "name": "Killiney",
+  "color": "#1b5e20",
+  "re": "^kill?iney"
+ },
+ {
+  "id": "lokocafe",
+  "name": "Loko Cafe",
+  "color": "#ef6c00",
+  "re": "^loko( |$)"
+ },
+ {
+  "id": "dimattina",
+  "name": "Dimattina Coffee",
+  "color": "#a1887f",
+  "re": "^dimattina"
+ },
+ {
+  "id": "doppiocafe",
+  "name": "Doppio Café",
+  "color": "#00695c",
+  "re": "^doppio"
+ },
+ {
+  "id": "ngopidoeloe",
+  "name": "Ngopi Doeloe",
+  "color": "#6a1b9a",
+  "re": "^ngopi doeloe"
+ },
+ {
+  "id": "coldnbrew",
+  "name": "Cold 'N Brew",
+  "color": "#0277bd",
+  "re": "^cold .?n.? brew"
+ },
+ {
+  "id": "dialogcafe",
+  "name": "Dialog Cafe",
+  "color": "#283593",
+  "re": "^dialog cafe"
+ },
+ {
+  "id": "kopibatman",
+  "name": "Kedai Kopi Batman",
+  "color": "#212121",
+  "re": "kopi batman"
+ },
+ {
+  "id": "kopitagram",
+  "name": "Kopitagram",
+  "color": "#ec407a",
+  "re": "^kopitagram"
+ },
+ {
+  "id": "nujucoffee",
+  "name": "Nuju Coffee",
+  "color": "#00897b",
+  "re": "^nuju coffee"
+ },
+ {
+  "id": "pisoncoffee",
+  "name": "Pison Coffee",
+  "color": "#546e7a",
+  "re": "^pison\\b"
+ },
+ {
+  "id": "socialaffair",
+  "name": "Social Affair",
+  "color": "#7cb342",
+  "re": "^social affair"
+ },
+ {
+  "id": "titiktemu",
+  "name": "Titik Temu",
+  "color": "#c62828",
+  "re": "^titik temu( cof|$)"
+ },
+ {
+  "id": "warkopdgsija",
+  "name": "Warkop Dg Sija",
+  "color": "#4527a0",
+  "re": "dg\\.? sija"
+ },
+ {
+  "id": "calfcoffee",
+  "name": "Calf Coffee",
+  "color": "#8d6e63",
+  "re": "^calf( cof|$)"
+ },
+ {
+  "id": "wheelscoffee",
+  "name": "Wheels Coffee Roasters",
+  "color": "#303f9f",
+  "re": "^wheel.?s( cof|$)"
+ },
+ {
+  "id": "yumajucoffee",
+  "name": "Yumaju Coffee",
+  "color": "#5e35b1",
+  "re": "^yumaju"
+ },
+ {
+  "id": "bagikopi",
+  "name": "Bagi Kopi",
+  "color": "#1565c0",
+  "re": "\\bbagi ?kopi\\b"
+ }
+]

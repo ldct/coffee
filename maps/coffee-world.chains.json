@@ -7,18 +7,18 @@
 "count": 1027
 },
 {
-"id": "cafecoffeeday",
-"name": "Cafe Coffee Day",
-"wikidata": "Q5017235",
-"color": "#d71920",
-"count": 431
-},
-{
 "id": "onepricecoffee",
 "name": "One Price Coffee",
 "wikidata": "Q108215010",
 "color": "#3cb44b",
 "count": 430
+},
+{
+"id": "cafecoffeeday",
+"name": "Cafe Coffee Day",
+"wikidata": "Q5017235",
+"color": "#d71920",
+"count": 424
 },
 {
 "id": "cofix",
@@ -166,13 +166,6 @@
 "wikidata": "Q61804826",
 "color": "#42d4f4",
 "count": 96
-},
-{
-"id": "pointcoffee",
-"name": "Point Coffee",
-"wikidata": "Q124651558",
-"color": "#4363d8",
-"count": 95
 },
 {
 "id": "thecoffeehouse",
@@ -420,13 +413,6 @@
 "count": 46
 },
 {
-"id": "janjijiwa",
-"name": "Janji Jiwa",
-"wikidata": "Q124030785",
-"color": "#000075",
-"count": 45
-},
-{
 "id": "chaipoint",
 "name": "Chai Point",
 "wikidata": "Q28173415",
@@ -644,18 +630,18 @@
 "count": 26
 },
 {
-"id": "paul",
-"name": "Paul",
-"wikidata": "Q3370417",
-"color": "#808000",
-"count": 25
-},
-{
 "id": "baristacafe",
 "name": "Barista Cafe",
 "wikidata": "Q136549678",
 "color": "#3cb44b",
 "count": 25
+},
+{
+"id": "paul",
+"name": "Paul",
+"wikidata": "Q3370417",
+"color": "#808000",
+"count": 24
 },
 {
 "id": "mais1cafe",
@@ -882,13 +868,6 @@
 "count": 14
 },
 {
-"id": "maxxcoffee",
-"name": "Maxx Coffee",
-"wikidata": "Q124651563",
-"color": "#6b8e23",
-"count": 14
-},
-{
 "id": "cukierniasowa",
 "name": "Cukiernia Sowa",
 "wikidata": "Q113232449",
@@ -959,13 +938,6 @@
 "count": 9
 },
 {
-"id": "kfc",
-"name": "KFC",
-"wikidata": "Q524757",
-"color": "#800000",
-"count": 9
-},
-{
 "id": "vincent",
 "name": "Vincent",
 "wikidata": "Q113308366",
@@ -984,6 +956,13 @@
 "name": "Honeymoon Dessert",
 "wikidata": "Q11326608",
 "color": "#f032e6",
+"count": 8
+},
+{
+"id": "kfc",
+"name": "KFC",
+"wikidata": "Q524757",
+"color": "#800000",
 "count": 8
 },
 {
@@ -1211,13 +1190,6 @@
 "count": 4
 },
 {
-"id": "rotio",
-"name": "Roti'O",
-"wikidata": "Q124354233",
-"color": "#e6194b",
-"count": 4
-},
-{
 "id": "bluetokaicoffeeroastersw",
 "name": "Blue Tokai Coffee Roasters",
 "wikidata": "Q124374362",
@@ -1316,17 +1288,17 @@
 "count": 3
 },
 {
-"id": "flocafe",
-"name": "Flocafé",
-"wikidata": "Q5459945",
-"color": "#7d5ba6",
-"count": 3
-},
-{
 "id": "odinfoodcafe",
 "name": "Odin Foodcafé",
 "wikidata": "Q133457369",
 "color": "#469990",
+"count": 3
+},
+{
+"id": "flocafe",
+"name": "Flocafé",
+"wikidata": "Q5459945",
+"color": "#7d5ba6",
 "count": 3
 },
 {

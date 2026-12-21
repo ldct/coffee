@@ -164,6 +164,24 @@ SG_COFFEE = MY_COFFEE + "|ya ?kun|toast ?box|killiney|fun ?toast|heavenly wang|k
 SG_KOPITIAM = MY_KOPITIAM + "|coffee ?house"
 SG_SELECT = MY_SELECT.replace(MY_COFFEE, SG_COFFEE).replace(MY_KOPITIAM, SG_KOPITIAM)
 
+# Indonesia: like Malaysia. A warkop (warung kopi), kedai kopi or kopitiam is a coffee stall or coffee shop, so a café with such a name counts
+# (one mapped as a restaurant or fast food only if the name also says coffee beyond that). "Kedai" alone is just "little shop" and
+# "cafe & resto" just a café, so they don't count against a place; a warung without kopi, an angkringan / wedangan (rice-and-snack cart),
+# burjo / warmindo (instant-noodle stall), rumah makan, bakso, seblak etc. is an eatery, and es / jus / susu / jamu / wedang drinks stalls
+# aren't coffee either. Point Coffee (the counter inside Indomaret) and Bean Spot (Alfamart's) are convenience-store coffee, left out
+# via exclude_re like CITY CAFE in Taiwan; so are Warunk Upnormal (noodles) and internet cafés (warnet).
+ID_KOPITIAM = MY_KOPITIAM + "|warkop|waroeng kopi|warung kupi|kedai kupi|kede kopi"
+ID_COFFEE = MY_COFFEE + "|\\bcof+e+\\b|\\bcof+ie|kof+ie|\\bkup[iy]\\b|ko+pie?\\b|roastery|janji jiwa|kenangan|excelso|biggby|maxx cof|black canyon|djournal"
+ID_EATERY = MY_EATERY + "|wa+r(u|oe)n[gk]|angkring|wedang|burjo|warmindo|indomie|mie\\b|rumah makan|rm\\b|lalap|bakso|baso\\b|bakmi|soto\\b|sop\\b|" \
+            "seblak|geprek|pecel|penyet|gado|rujak|rawon|gudeg|pempek|siomay|batagor|martabak|terang bulan|ketoprak|pujasera|bebek|lele\\b|sambal|tahu\\b|" \
+            "gorengan|pisang|donat|roti\\b|kue\\b|es\\b|jus\\b|susu\\b|bandrek|jamu\\b|jahe\\b|kelapa muda|degan\\b|dawet|duren|sarapan|jajanan|kuliner|" \
+            "kebab|sosis|dim ?sum|steak|shabu|katering|catering|toko\\b|sembako|tempat umum|pancong"
+ID_SELECT = MY_SELECT.replace(MY_COFFEE, ID_COFFEE).replace(MY_KOPITIAM, ID_KOPITIAM).replace(MY_EATERY, ID_EATERY) \
+    .replace("['malaysian',", "['indonesian','javanese','sundanese','balinese','padang','daerahregional','friture','fish','noodles','steak_house','malaysian',") \
+    .replace('brand, "brand:wikidata" AS qid', "CASE WHEN wrong_tag THEN NULL ELSE brand END AS brand, CASE WHEN wrong_tag THEN NULL ELSE \"brand:wikidata\" END AS qid") \
+    .replace("kopitiam FROM r)", "kopitiam, regexp_matches(txt, 'kedai maccina|pace papua') wrong_tag FROM r)")   # independents tagged as Coffee Bean
+assert all(x in ID_SELECT for x in (ID_COFFEE, ID_KOPITIAM, ID_EATERY, "'indonesian'", "wrong_tag THEN", "wrong_tag FROM"))
+
 # Taiwan: amenity=cafe is mostly coffee shops, but also the hand-shaken tea / bubble tea shops that are on every corner (50 Lan,
 # CoCo, Ching Shin…), breakfast shops, shaved-ice and dessert places. Places whose name says tea (茶, "tea"), juice, ice, breakfast
 # etc. are left out unless it also says coffee; tea brands without such a word are in exclude_re. amenity=cafe + shop=beverages
@@ -377,6 +395,17 @@ COUNTRIES = {
         nsi_include=("001", "sg", "142", "035"),
         curated="maps/coffee-sg.curated.json",
         select=SG_SELECT,
+    ),
+    "id": dict(
+        name="Indonesia",
+        a3="IDN", short="Indonesia", center=[117.5, -2.3], zoom=4.2, aggMaxZoom=7, regionNoun="regency/city",
+        outline="regions",           # union of the regencies and cities (they follow the coastline)
+        # geoBoundaries gbOpen IDN ADM2 (BPS via OCHA, 2020): 416 kabupaten and 98 kota, lakes left out; labels "Badung, Bali",
+        # "Kota Bogor, Jawa Barat", "Kabupaten Bogor, Jawa Barat" (prep_id_boundary.py)
+        regions=dict(file="data/boundary/id-regencies.geojson", label="{label}", simplify=0.004),
+        nsi_include=("001", "id", "142", "035"),
+        curated="maps/coffee-id.curated.json",
+        select=ID_SELECT,
     ),
     "fr": dict(
         name="France",

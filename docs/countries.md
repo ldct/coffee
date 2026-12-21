@@ -216,6 +216,39 @@ the name.
 Johor Bahru and Woodlands are kept apart by the two countries' own outlines, which don't overlap. No Malaysian shop
 moved. The boba map at `/boba-singapore/` is separate and has its own data.
 
+## Indonesia
+
+The 416 kabupaten and 98 kota from geoBoundaries ADM2 (BPS, 2020). The file has 519 units: four are lakes and
+reservoirs, left out, and one is a forest on Mount Ungaran, added to Semarang regency. The names needed care. 26
+kabupaten share their name with a kota next door ("Kota Bogor", "Kabupaten Bogor"), while "Kota Baru" in Kalimantan
+Selatan is a kabupaten (Kotabaru). Four units have their new names (Toba, Pasangkayu, Kepulauan Tanimbar, Mahakam Ulu).
+Natural Earth still has the 33 provinces of 2012, so Kalimantan Utara and the four Papuan provinces of 2022 are listed in
+`prep_id_boundary.py`, which checks the number of regions per province. The reclaimed islands off north Jakarta (PIK) are
+newer than the shapes and are added as two rough boxes; without them the cafés there would be lost.
+
+8,595 shops, 13% in chains; the old world view had about 9,800 and 9%. The difference is warungs, noodle stalls, bubble
+tea and Point Coffee. Starbucks (304) leads 48 regions and Kopi Kenangan (137) 17. In 236 regions there are only
+independents, and 154, mostly in Papua, Maluku and inland Kalimantan, have no coffee shop mapped.
+
+**Point Coffee doesn't count.** It would be the third-biggest chain (about 95 shops). It is the coffee counter inside
+Indomaret, run by the same company, and 87 of the 97 places are mapped within 60 m of an Indomaret, so it is
+convenience-store coffee like CITY CAFE in Taiwan. The same goes for Bean Spot in Alfamart (45).
+
+**Warkop count**, about 700 of them: the word is short for warung kopi, coffee stall, though many sell instant noodles
+too. Without kopi, a warung is an eatery and is out, as are angkringan and warmindo. "Kedai" just means a small shop and
+is as often a third-wave coffee bar as a food stall, so it doesn't decide anything.
+
+Dropped as restaurants rather than coffee chains: The People's Cafe and Warunk Upnormal (branches that say coffee, or
+just "Upnormal", stay). Biggby really does have a few shops in Jakarta. Cafe Coffee Day (7, scattered) has never traded in
+Indonesia as far as we know, so its tag is ignored and the shops count as independents. Two independents tagged as Coffee
+Bean are untagged in `ID_SELECT`. Janji Jiwa, TOMORO, Fore and Tuku are below the 100 shops a chain needs for its own
+colour in the region view, so the regions they lead are grey ("Other chain").
+
+BPS's borders with Malaysia, Timor-Leste and Papua New Guinea are better than Natural Earth's: 34 places, mostly schools, markets
+and border posts with Indonesian names, moved from Timor-Leste to Indonesia. No coffee shop in Malaysia moved, and Batam
+is in Indonesia. About 3,000 places on small islands and the coast (Gili, Bunaken, Nusa Lembongan) that Natural Earth put
+in the open sea are now in Indonesia.
+
 ## France
 
 Départements from geoBoundaries (IGN), and the outline of metropolitan France is their union. Overseas
