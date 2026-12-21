@@ -1,7 +1,7 @@
 // Region view for low zooms (big maps only): each region (US county, Japanese municipality, French département) coloured by its most common chain,
 // or by the share of the chain selected in the bar. Dots/badges take over from MAXZ.
 // Combined map (CFG.countries): each country has its own MAXZ, and below CFG.worldMaxZoom whole countries are coloured instead of regions.
-// Uses app.js globals: map, data, chains, selected, INDIE, chainOf, matchesText, q, CFG, CCS, DOTS, esc, badgeHTML.
+// Uses app.js globals: map, STORES, CH, chains, selected, INDIE, q, CFG, CCS, DOTS, esc, badgeHTML.
 const AGG = (() => {
   const MAXZ = CFG.aggMaxZoom || 5;     // regions below this zoom, dots above
   const WORLDZ = CCS ? CFG.worldMaxZoom || 0 : 0;   // whole countries below this zoom
@@ -12,13 +12,12 @@ const AGG = (() => {
   const NATIONAL = 100;                 // chains with >= this many places get their own colour as "leader"
   const OTHER = {id: 'otherchains', name: 'Other chain', color: '#9a948e'};
   const SOLO = {id: 'indieonly', name: 'Only independents', color: CFG.indieRegionColor || '#a48bbf'};   // distinct from the beige basemap
-  let cidx, county, counties, countryOf, world, worldBox = [], lastKey = '', topSet = new Set(), regionLeader = [], countryLeader = [], worldLeader = [];
+  let county, counties, world, worldBox = [], lastKey = '', topSet = new Set(), regionLeader = [], countryLeader = [], worldLeader = [];
   const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
   // start downloading the region shapes straight away, alongside points.bin/names.json, instead of after the map has loaded
   const PRE = CFG.counties ? Promise.all([fetchLogged(CFG.counties, 'json'), fetchLogged('county.bin', 'arrayBuffer'),
     CFG.countriesGeo ? fetchLogged(CFG.countriesGeo, 'json') : null, CFG.world ? fetchLogged(CFG.world, 'json') : null]) : null;
-  const included = i => !q.value.trim() || matchesText(data.features[i]);   // text filter applies; selection = share colouring
 
   function paintOf(cnt, n, countryLevel) {   // country level: any chain can lead (no NATIONAL threshold), if it has >= WORLD_MIN shops
     if (!n) return {color: 'rgba(0,0,0,0)', op: 0};
@@ -45,11 +44,15 @@ const AGG = (() => {
   function paintAll() {
     const cnts = counties.map(() => new Map()), ns = new Uint32Array(counties.length);
     const ccnts = CCS ? CCS.map(() => new Map()) : [], cns = new Uint32Array(ccnts.length);
-    for (let i = 0; i < cidx.length; i++) {
-      if (!included(i)) continue;
-      if (CCS) { const k = countryOf[i]; cns[k]++; ccnts[k].set(cidx[i], (ccnts[k].get(cidx[i]) || 0) + 1); }
-      const c = county[i]; if (c === 65535) continue;
-      ns[c]++; cnts[c].set(cidx[i], (cnts[c].get(cidx[i]) || 0) + 1);
+    for (const st of STORES) {   // the text filter applies (st.mask); the selection only changes the colouring
+      const {ci, mask, start, k} = st, cnt = CCS ? ccnts[k] : null;
+      for (let i = 0; i < st.n; i++) {
+        if (mask && !mask[i]) continue;
+        const ch = CH[ci[i]];
+        if (CCS) { cns[k]++; cnt.set(ch, (cnt.get(ch) || 0) + 1); }
+        const c = county[start + i]; if (c === 65535) continue;
+        ns[c]++; cnts[c].set(ch, (cnts[c].get(ch) || 0) + 1);
+      }
     }
     regionLeader = paintUnits('agg-county', cnts, ns);
     if (CCS) countryLeader = paintUnits('agg-country', ccnts, cns, true);
@@ -119,7 +122,6 @@ const AGG = (() => {
 
   async function init() {
     if (!CFG.counties) return;
-    cidx = data.features.map(chainOf);
     const [gj, buf, cgj, wj] = await PRE;
     if (wj) {
       for (const c of wj.chains) if (!chains[c.id]) chains[c.id] = c;
@@ -139,7 +141,6 @@ const AGG = (() => {
       addUnitLayers('agg-world', 'agg-world', {maxzoom: WORLD_MAXZ}, 5);
     }
     if (CCS) {
-      countryOf = new Uint8Array(cidx.length); CCS.forEach((c, k) => countryOf.fill(k, c.start, c.end));
       map.addSource('agg-country', {type: 'geojson', data: cgj});
       addUnitLayers('agg-country', 'agg-country', {maxzoom: WORLDZ});
       for (const c of CCS) addUnitLayers('agg-county', 'agg-county-' + c.cc, {minzoom: WORLDZ, maxzoom: zOf(c), filter: ['==', ['get', 'cc'], c.cc]});

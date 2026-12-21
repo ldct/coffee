@@ -136,52 +136,134 @@ async function initMap() {
   if (TILES) { await AGG.init(); AGG.ready = true; log('region view ready'); }
 }
 
+// ---------- shops: typed arrays, bucketed into 1° grid cells ----------
+// One store per country on the combined map (one for the whole map otherwise): lon/lat/chain index of every shop, plus names
+// for the list. Counting the shops in view only looks at the grid cells that overlap the view, and inside a cell that lies
+// wholly in view it doesn't test points at all. Chains are referred to by index: CH[0] = independent, CH[i] = chains.json[i-1].
+let CH = [INDIE], CHI = {indie: 0}, STORES = [], counts = new Int32Array(1);
+const CELL = 2 ** 21;   // key = cell * CELL + index (a store holds < 2M shops)
+function makeStore(props, lon, lat, ci, names, feats) {
+  const n = lon.length, key = new Float64Array(n);
+  for (let i = 0; i < n; i++) key[i] = (Math.min(179, Math.floor(lat[i] + 90)) * 360 + Math.min(359, Math.floor(lon[i] + 180))) * CELL + i;
+  key.sort();
+  const order = new Uint32Array(n), cx = [], cy = [], starts = [];
+  for (let j = 0, prev = -1; j < n; j++) {
+    const c = Math.floor(key[j] / CELL); order[j] = key[j] - c * CELL;
+    if (c !== prev) { cx.push(c % 360 - 180); cy.push(Math.floor(c / 360) - 90); starts.push(j); prev = c; }
+  }
+  starts.push(n);
+  return {...props, n, lon, lat, ci, names, feats, order, cx: Int16Array.from(cx), cy: Int16Array.from(cy), starts: Uint32Array.from(starts),
+          mask: null, all: 0, vis: 0};
+}
+// a shop as a GeoJSON-like feature, for popups and the list
+function featureOf(st, i) {
+  if (st.feats) return st.feats[i];
+  const T = {n: 'node', w: 'way', r: 'relation'}, [name, ref] = st.names[i];
+  return {properties: {name: name || undefined, osm: T[ref[0]] + '/' + ref.slice(1), chain: st.ci[i] ? CH[st.ci[i]].id : undefined},
+          geometry: {coordinates: [st.lon[i], st.lat[i]]}};
+}
 // ---------- filters + live share bar + list ----------
 const q = document.getElementById('q');
-const matchesText = f => { const s = q.value.trim().toLowerCase(); return !s || [f.properties.name, f.properties.brand, chainOf(f).name].some(v => v && v.toLowerCase().includes(s)); };
-const matchesChain = f => !selected || chainOf(f).id === selected || (selected === 'otherchains' && f._other);
-let VB = null;   // view bounds, refreshed once per update()
-function inView(f) {
-  if (!VB) return true;
-  const [x, y] = f.geometry.coordinates;
-  return y >= VB.s && y <= VB.n && (VB.w <= VB.e ? x >= VB.w && x <= VB.e : x >= VB.w || x <= VB.e);
+let qText = '', chainText = null;   // chainText[ci] = 1 if the chain's name matches the text filter
+function applyText() {   // on input: per-store mask of shops matching the text (name, brand or chain name); null = no filter
+  qText = q.value.trim().toLowerCase();
+  chainText = qText ? Uint8Array.from(CH, c => c.name.toLowerCase().includes(qText)) : null;
+  for (const st of STORES) {
+    if (!qText) { st.mask = null; continue; }
+    st.lower = st.lower || (st.feats ? st.feats.map(f => [f.properties.name, f.properties.brand].filter(Boolean).join('\n').toLowerCase())
+                                     : st.names.map(([name]) => (name || '').toLowerCase()));
+    const m = st.mask = new Uint8Array(st.n);
+    for (let i = 0; i < st.n; i++) m[i] = chainText[st.ci[i]] || st.lower[i].includes(qText);
+  }
+}
+let VB = null;   // view bounds, refreshed once per update(); null = the whole world
+const ptIn = (x, y) => y >= VB.s && y <= VB.n && (VB.w <= VB.e ? x >= VB.w && x <= VB.e : x >= VB.w || x <= VB.e);
+function cellIn(x0, y0) {   // 0 = outside the view, 1 = partly inside, 2 = wholly inside
+  if (!VB) return 2;
+  if (y0 + 1 < VB.s || y0 > VB.n) return 0;
+  const yin = y0 >= VB.s && y0 + 1 <= VB.n;
+  const xout = VB.w <= VB.e ? x0 + 1 < VB.w || x0 > VB.e : x0 + 1 < VB.w && x0 > VB.e;
+  const xin = VB.w <= VB.e ? x0 >= VB.w && x0 + 1 <= VB.e : x0 >= VB.w || x0 + 1 <= VB.e;
+  return xout ? 0 : xin && yin ? 2 : 1;
+}
+// add the store's shops in view (matching the text filter) to counts[]; st.all = shops in view, st.vis = those matching the text
+function tally(st) {
+  const {lon, lat, ci, order, cx, cy, starts, mask} = st; let all = 0, vis = 0;
+  for (let c = 0; c < cx.length; c++) {
+    const r = cellIn(cx[c], cy[c]); if (!r) continue;
+    for (let j = starts[c], e = starts[c + 1]; j < e; j++) {
+      const i = order[j];
+      if (r === 1 && !ptIn(lon[i], lat[i])) continue;
+      all++; if (mask && !mask[i]) continue;
+      vis++; counts[ci[i]]++;
+    }
+  }
+  st.all = all; st.vis = vis;
+}
+// shops in view that match the text filter and pass ok(chain index), as [store, index] pairs
+function collect(ok) {
+  const out = [];
+  for (const st of STORES) {
+    const {lon, lat, ci, order, cx, cy, starts, mask} = st;
+    for (let c = 0; c < cx.length; c++) {
+      const r = cellIn(cx[c], cy[c]); if (!r) continue;
+      for (let j = starts[c], e = starts[c + 1]; j < e; j++) {
+        const i = order[j];
+        if ((r === 1 && !ptIn(lon[i], lat[i])) || (mask && !mask[i]) || !ok(ci[i])) continue;
+        out.push([st, i]);
+      }
+    }
+  }
+  return out;
 }
 
+let restMask = new Uint8Array(1), lastFilter = '', lastHead = '';
 function update() {
   if (map) { const b = map.getBounds(); VB = {w: ((b.getWest() + 540) % 360) - 180, e: ((b.getEast() + 540) % 360) - 180, s: b.getSouth(), n: b.getNorth()};
              if (b.getEast() - b.getWest() >= 360) VB = null; }
-  const visible = data.features.filter(f => inView(f) && matchesText(f));
+  counts.fill(0);
+  for (const st of STORES) tally(st);
+  let total = 0; for (const st of STORES) total += st.vis;
   if (CCS) {   // which countries are in view (all shops, ignoring the text filter), for the header, the bar title and the region view
-    const n = new Map(); for (const f of data.features) if (inView(f)) n.set(f.cc, (n.get(f.cc) || 0) + 1);
-    window.CC_IN_VIEW = CCS.filter(c => n.has(c.cc));
-    const byCC = new Map(); for (const f of visible) byCC.set(f.cc, (byCC.get(f.cc) || 0) + 1);
-    window.CC_BREAKDOWN = byCC.size > 1 ? CCS.filter(c => byCC.has(c.cc)).map(c => `${c.short} ${byCC.get(c.cc).toLocaleString()}`).join(' · ') : '';
-    document.getElementById('where').textContent = CC_IN_VIEW.length === 1 ? CC_IN_VIEW[0].name : CFG.where;
-    document.querySelectorAll('#jump button').forEach(b => b.classList.toggle('on', CC_IN_VIEW.length === 1 && CC_IN_VIEW[0].cc === b.dataset.cc));
+    window.CC_IN_VIEW = STORES.filter(st => st.all).map(st => st.country);
+    const byCC = STORES.filter(st => st.vis);
+    window.CC_BREAKDOWN = byCC.length > 1 ? byCC.map(st => `${st.country.short} ${st.vis.toLocaleString()}`).join(' · ') : '';
+    const head = CC_IN_VIEW.length === 1 ? CC_IN_VIEW[0].cc : '';
+    if (head !== lastHead) {
+      lastHead = head;
+      document.getElementById('where').textContent = head ? CC_IN_VIEW[0].name : CFG.where;
+      document.querySelectorAll('#jump button').forEach(b => b.classList.toggle('on', b.dataset.cc === head));
+    }
   }
   // tally by chain
-  const counts = new Map();
-  for (const f of visible) { const c = chainOf(f); counts.set(c, (counts.get(c) || 0) + 1); }
-  const ranked = [...counts].filter(([c]) => c !== INDIE).sort((a, b) => b[1] - a[1]);
+  const ranked = [];
+  for (let c = 1; c < counts.length; c++) if (counts[c]) ranked.push([c, counts[c]]);
+  ranked.sort((a, b) => b[1] - a[1]);
   const top = ranked.slice(0, TOP_K), rest = ranked.slice(TOP_K);
-  const restSet = new Set(rest.map(([c]) => c.id));
-  data.features.forEach(f => f._other = restSet.has(f.properties.chain));
-  const segs = top.map(([c, n]) => ({c, n}));
-  if (rest.length) segs.push({c: {id: 'otherchains', name: `${rest.length} other chain${rest.length > 1 ? "s" : ""}`, color: '#9a948e'}, n: rest.reduce((s, [, n]) => s + n, 0)});
-  if (counts.get(INDIE)) segs.push({c: INDIE, n: counts.get(INDIE)});
-  window.BAR_TOP = top.map(([c]) => c.id);
-  renderBar(segs, visible.length);
+  restMask.fill(0); for (const [c] of rest) restMask[c] = 1;
+  const segs = top.map(([c, n]) => ({c: CH[c], n}));
+  const restN = rest.reduce((s, [, n]) => s + n, 0);
+  if (rest.length) segs.push({c: {id: 'otherchains', name: `${rest.length} other chain${rest.length > 1 ? "s" : ""}`, color: '#9a948e'}, n: restN});
+  if (counts[0]) segs.push({c: INDIE, n: counts[0]});
+  window.BAR_TOP = top.map(([c]) => CH[c].id);
+  renderBar(segs, total);
   if (typeof AGG !== 'undefined' && AGG.ready) AGG.refreshSoon();
-  renderList(visible.filter(matchesChain));
-  if (map && map.getLayer('boba-icon')) {
-    const ids = selected === 'otherchains' ? [...restSet] : selected === 'indie' ? null : selected ? [selected] : null;
+  // the list: only when few enough shops pass the chain selection
+  const sel = selected === 'otherchains' ? null : selected ? CHI[selected] : null;
+  const ok = !selected ? () => true : selected === 'otherchains' ? c => restMask[c] === 1 : c => c === sel;
+  const listN = !selected ? total : selected === 'otherchains' ? restN : sel != null ? counts[sel] : 0;
+  renderList(listN <= LIST_MAX ? collect(ok) : listN);
+  // map filters: only when the selection or the text changes
+  const key = [selected, qText, selected === 'otherchains' ? rest.map(([c]) => c).join() : ''].join('|');
+  if (map && map.getLayer('boba-icon') && key !== lastFilter) {
+    lastFilter = key;
     let flt = null;
     if (selected === 'indie') flt = ['!', ['has', 'chain']];
-    else if (ids) flt = ['in', ['get', 'chain'], ['literal', ids]];
-    const s = q.value.trim().toLowerCase();
-    if (s) {
-      const txt = ['any', ...['name', 'brand'].map(k => ['in', s, ['downcase', ['coalesce', ['get', k], '']]]),
-        ['in', ['get', 'chain'], ['literal', Object.values(chains).filter(c => c.name.toLowerCase().includes(s)).map(c => c.id)]]];
+    else if (selected === 'otherchains') flt = ['in', ['get', 'chain'], ['literal', rest.map(([c]) => CH[c].id)]];
+    else if (selected) flt = ['in', ['get', 'chain'], ['literal', [selected]]];
+    if (qText) {
+      const txt = ['any', ...['name', 'brand'].map(k => ['in', qText, ['downcase', ['coalesce', ['get', k], '']]]),
+        ['in', ['get', 'chain'], ['literal', CH.filter((c, i) => i && chainText[i]).map(c => c.id)]]];
       flt = flt ? ['all', flt, txt] : txt;
     }
     for (const L of SHOP_LAYERS) map.setFilter(L.id, L.base && flt ? ['all', L.base, flt] : L.base || flt);
@@ -190,7 +272,11 @@ function update() {
 
 const bar = document.getElementById('bar'), chips = document.getElementById('chips');
 const segEls = new Map();
+let lastBar = '';
 function renderBar(segs, total) {
+  const key = [total, selected, window.CC_BREAKDOWN, bar.clientWidth, ...segs.map(s => s.c.id + ':' + s.n)].join('|');
+  if (key === lastBar) return;   // nothing changed since the last frame
+  lastBar = key;
   document.getElementById('share-n').textContent = total ? `In view: ${total.toLocaleString()} ${CFG.noun}${total > 1 ? 's' : ''}` +
     (window.CC_BREAKDOWN ? ` (${CC_BREAKDOWN})` : '') : `No ${CFG.noun}s in view — pan around!`;
   document.getElementById('share-n').title = window.CC_BREAKDOWN ? 'Each country’s data counts coffee shops a little differently (e.g. France leaves out bars and bar-tabacs), so shares across countries are only roughly comparable.' : '';
@@ -221,13 +307,17 @@ function renderBar(segs, total) {
 }
 
 const list = document.getElementById('list');
-function renderList(feats) {
-  if (feats.length > LIST_MAX) {
-    document.getElementById('listhead').textContent = `${feats.length.toLocaleString()} in view${selected ? ' (filtered)' : ''} · zoom in or filter to list them`;
+let lastList = '';
+function renderList(items) {   // a number (too many to list) or [store, index] pairs
+  const key = typeof items === 'number' ? `n${items}|${selected}` : selected + '|' + items.map(([st, i]) => st.cc + i).join();
+  if (key === lastList) return;
+  lastList = key;
+  if (typeof items === 'number') {
+    document.getElementById('listhead').textContent = `${items.toLocaleString()} in view${selected ? ' (filtered)' : ''} · zoom in or filter to list them`;
     list.replaceChildren(); return;
   }
-  document.getElementById('listhead').textContent = `${feats.length} in view${selected ? ' (filtered)' : ''} · click to zoom`;
-  feats = [...feats].sort((a, b) => (!label(a)) - (!label(b)) || label(a).localeCompare(label(b)));
+  document.getElementById('listhead').textContent = `${items.length} in view${selected ? ' (filtered)' : ''} · click to zoom`;
+  const feats = items.map(([st, i]) => featureOf(st, i)).sort((a, b) => (!label(a)) - (!label(b)) || label(a).localeCompare(label(b)));
   list.replaceChildren(...feats.map(f => {
     const li = document.createElement('li'), c = chainOf(f);
     li.innerHTML = `${badgeHTML(c)}<span>${esc(label(f) || '(unnamed)')}<small>${esc(c !== INDIE ? c.name : (f.properties.cuisine || ''))}</small></span>`;
@@ -242,7 +332,7 @@ function renderList(feats) {
     return li;
   }));
 }
-q.addEventListener('input', update);
+q.addEventListener('input', () => { applyText(); update(); });
 if (CCS) {   // jump buttons: one per country
   const nav = document.getElementById('jump');
   nav.innerHTML = CCS.map(c => `<button data-cc="${c.cc}">${esc(c.short)}</button>`).join('');
@@ -250,20 +340,27 @@ if (CCS) {   // jump buttons: one per country
 }
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };
 
-async function loadPoints(cs) {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u16 chain*n] (chain 0 = independent, i = cs[i-1])
+async function loadPoints() {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u16 chain*n] (chain 0 = independent, i = chains.json[i-1])
   const [buf, names] = await Promise.all([fetchLogged('points.bin', 'arrayBuffer'), fetchLogged('names.json', 'json')]);
   const n = new DataView(buf).getUint32(0, true), lon = new Float32Array(buf, 4, n), lat = new Float32Array(buf, 4 + 4 * n, n);
-  const ci = new Uint16Array(buf, 4 + 8 * n, n), T = {n: 'node', w: 'way', r: 'relation'};
-  const features = new Array(n);
-  for (let i = 0; i < n; i++) features[i] = {properties: {name: names[i][0] || undefined, osm: T[names[i][1][0]] + '/' + names[i][1].slice(1),
-    chain: ci[i] ? cs[ci[i] - 1].id : undefined}, geometry: {coordinates: [lon[i], lat[i]]}};
-  if (CCS) for (const c of CCS) for (let i = c.start; i < c.end; i++) features[i].cc = c.cc;
-  return {features};
+  const ci = new Uint16Array(buf, 4 + 8 * n, n);
+  if (!CCS) return [makeStore({cc: '', start: 0}, lon, lat, ci, names)];
+  return CCS.map((c, k) => makeStore({cc: c.cc, country: c, k, start: c.start}, lon.subarray(c.start, c.end), lat.subarray(c.start, c.end),
+                                     ci.subarray(c.start, c.end), names.slice(c.start, c.end)));
+}
+function geojsonStore(d) {   // small maps: plain GeoJSON with full properties
+  const f = d.features, n = f.length;
+  return makeStore({cc: '', start: 0}, Float32Array.from(f, x => x.geometry.coordinates[0]), Float32Array.from(f, x => x.geometry.coordinates[1]),
+                   Uint16Array.from(f, x => CHI[x.properties.chain] || 0), null, f);
 }
 Promise.all([TILES ? null : fetchLogged('data.geojson', 'json'), fetchLogged('chains.json', 'json')]).then(async ([d, cs]) => {
-  data = TILES ? await loadPoints(cs) : d; cs.forEach(c => chains[c.id] = c);
-  document.getElementById('count').textContent = data.features.length.toLocaleString();
-  update();
-  log(`share bar drawn (${data.features.length} shops); waiting for map style`);
+  cs.forEach((c, i) => { chains[c.id] = c; CH[i + 1] = c; CHI[c.id] = i + 1; });
+  counts = new Int32Array(CH.length); restMask = new Uint8Array(CH.length);
+  data = d;
+  STORES = TILES ? await loadPoints() : [geojsonStore(d)];
+  const n = STORES.reduce((s, st) => s + st.n, 0);
+  document.getElementById('count').textContent = n.toLocaleString();
+  applyText(); update();
+  log(`share bar drawn (${n} shops); waiting for map style`);
   mapReady.then(initMap, () => {});
 });
