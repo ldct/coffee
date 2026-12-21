@@ -93,8 +93,9 @@ The country's old row in `web/coffee/world.json` (before you add it) is a useful
     .venv/bin/python make_pages.py
     tippecanoe ...                                                                     # see README
 
-Keep the country's `counties.geojson` under about 2 MB by raising `simplify`; the page loads every country's
-shapes up front (see [performance.md](performance.md)).
+The page no longer loads every country's shapes up front (region shapes are tiled into `web/coffee/regions.pmtiles`,
+see [performance.md](performance.md)), so `simplify` is about how the borders look rather than download size; still,
+check the biggest tiles if the country has thousands of small regions.
 
 Look at the logos for the top 30 chains. `fetch_logos.py` falls back to website favicons, and it has picked up
 Facebook and Instagram icons, a gambling site's favicon, photos of cups, and white-on-transparent wordmarks that
@@ -102,8 +103,9 @@ are invisible on the badge. Delete the bad ones from `web/logos/` and run `build
 
 ## 7. Check it
 
-The headless browser on the VM has no WebGL, so it can't render the map. Check that the page loads and the
-jump button appears, then draw the region leaders yourself: for each region in `web/coffee/counties.geojson`,
+The browser tool on the VM has no WebGL, so it can't render the map (`~/gltest/shot.js` can: Chrome headless shell with
+SwiftShader, see [performance.md](performance.md)). Check that the page loads and the
+jump button appears, then draw the region leaders yourself: for each region in `web/coffee-CC/counties.geojson`,
 take the most common non-zero chain among its points (`county.bin` + `points.bin`) and fill it with that
 chain's colour. A quick PIL drawing is enough to spot a region that's coloured wrong, or a country that's
 all one colour because of a bad match.
@@ -113,5 +115,5 @@ compare their output before committing.
 
 ## 8. Commit
 
-Code, README, `maps/coffee-CC.*`, `web/coffee/`, `web/coffee-CC/` and new logos. `data/` and the `.pmtiles`
-file are gitignored.
+Code, README, `maps/coffee-CC.*`, `web/coffee/` (including the new `web/coffee/CC/`), `web/coffee-CC/` and new logos.
+`data/`, the `.pmtiles` files and the `.br`/`.gz` copies are gitignored.

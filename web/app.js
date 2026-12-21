@@ -8,7 +8,7 @@ const fetchLogged = (url, kind) => { log('fetch', url); return fetch(url).then(r
   log('got', url, v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB` : Array.isArray(v) ? `${v.length} items` : v.features ? `${v.features.length} features` : ''); return v; }); };
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
 const TOP_K = 8;
-const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, points.bin + names.json for the live tally + list
+const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, per-country points.bin + names.json for the live tally + list
 const LIST_MAX = 400;            // chains shown individually in the bar; the rest become "Other chains"
 let chains = {}, data, map = null, selected = null;   // selected = chain id filter (or null)
 // Combined map: several countries in one view. Each country's dots switch on at its own zoom (below that, its regions are shown).
@@ -137,14 +137,15 @@ async function initMap() {
 }
 
 // ---------- shops: typed arrays, bucketed into 1° grid cells ----------
-// One store per country on the combined map (one for the whole map otherwise): lon/lat/chain index of every shop, plus names
+// A store holds the lon/lat/chain index of every shop of one country (on the combined map; the whole map otherwise), plus names
 // for the list. Counting the shops in view only looks at the grid cells that overlap the view, and inside a cell that lies
 // wholly in view it doesn't test points at all. Chains are referred to by index: CH[0] = independent, CH[i] = chains.json[i-1].
 let CH = [INDIE], CHI = {indie: 0}, STORES = [], counts = new Int32Array(1);
 const CELL = 2 ** 21;   // key = cell * CELL + index (a store holds < 2M shops)
+const cellKey = (x, y) => Math.min(179, Math.floor(y + 90)) * 360 + Math.min(359, Math.floor(x + 180));
 function makeStore(props, lon, lat, ci, names, feats) {
   const n = lon.length, key = new Float64Array(n);
-  for (let i = 0; i < n; i++) key[i] = (Math.min(179, Math.floor(lat[i] + 90)) * 360 + Math.min(359, Math.floor(lon[i] + 180))) * CELL + i;
+  for (let i = 0; i < n; i++) key[i] = cellKey(lon[i], lat[i]) * CELL + i;
   key.sort();
   const order = new Uint32Array(n), cx = [], cy = [], starts = [];
   for (let j = 0, prev = -1; j < n; j++) {
@@ -152,8 +153,10 @@ function makeStore(props, lon, lat, ci, names, feats) {
     if (c !== prev) { cx.push(c % 360 - 180); cy.push(Math.floor(c / 360) - 90); starts.push(j); prev = c; }
   }
   starts.push(n);
-  return {...props, n, lon, lat, ci, names, feats, order, cx: Int16Array.from(cx), cy: Int16Array.from(cy), starts: Uint32Array.from(starts),
-          mask: null, all: 0, vis: 0};
+  const st = {...props, n, lon, lat, ci, names, feats, order, cx: Int16Array.from(cx), cy: Int16Array.from(cy), starts: Uint32Array.from(starts),
+              mask: null, all: 0, vis: 0};
+  maskStore(st);
+  return st;
 }
 // a shop as a GeoJSON-like feature, for popups and the list
 function featureOf(st, i) {
@@ -162,19 +165,64 @@ function featureOf(st, i) {
   return {properties: {name: name || undefined, osm: T[ref[0]] + '/' + ref.slice(1), chain: st.ci[i] ? CH[st.ci[i]].id : undefined},
           geometry: {coordinates: [st.lon[i], st.lat[i]]}};
 }
+
+// ---------- combined map: countries load lazily ----------
+// At the start only chains.json, countries.geojson (outlines, chain totals, the 1° cells that have shops) and world.json are
+// fetched. A country's precomputed region counts (CC/regions.json) load when it is in view from zoom WORLDZ - 0.5, and its shops
+// (CC/points.bin + names.json) shortly before its dots appear. What the share bar counts for a country in view:
+//   zoom >= its aggMaxZoom (dots): the shops in view, text filter on shop and chain names;
+//   zoom >= WORLDZ (regions): the regions whose label point is in view, text filter on chain names only;
+//   below that (whole countries): the country's totals.
+// Until a file has arrived, the next coarser level stands in for it.
+const WORLDZ = CCS ? CFG.worldMaxZoom || 0 : 0;
+function cellsInView(c) { for (let k = 0; k < c.cx.length; k++) if (cellIn(c.cx[k], c.cy[k])) return true; return false; }
+function regionsOf(j) {   // regions.json -> typed arrays: label point, shops, and the [chain, count] pairs of region r in off[r]..off[r+1]
+  const R = j.regions, m = R.length, off = new Uint32Array(m + 1);
+  for (let r = 0; r < m; r++) off[r + 1] = off[r] + R[r][3].length / 2;
+  const lx = new Float32Array(m), ly = new Float32Array(m), n = new Uint32Array(m), pc = new Uint16Array(off[m]), pk = new Uint32Array(off[m]);
+  R.forEach(([x, y, k, p], r) => { lx[r] = x; ly[r] = y; n[r] = k; for (let t = 0; t < p.length; t += 2) { pc[off[r] + t / 2] = p[t]; pk[off[r] + t / 2] = p[t + 1]; } });
+  return {start: j.start, m, lx, ly, n, off, pc, pk};
+}
+const retry = (c, k) => err => { console.error(`loading ${c.cc} ${k} failed`, err); setTimeout(() => { c[k] = null; update(); }, 5000); };
+function ensureLoaded(c, z) {
+  if (!c.regsP && z >= WORLDZ - 0.5)
+    c.regsP = fetchLogged(`${c.cc}/regions.json`, 'json').then(j => {
+      c.regs = regionsOf(j); if (typeof AGG !== 'undefined' && AGG.ready) AGG.paintCountry(c); update(); }).catch(retry(c, 'regsP'));
+  if (!c.storeP && z >= c.aggMaxZoom - 0.75)
+    c.storeP = Promise.all([fetchLogged(`${c.cc}/points.bin`, 'arrayBuffer'), fetchLogged(`${c.cc}/names.json`, 'json')]).then(([buf, names]) => {
+      const n = new DataView(buf).getUint32(0, true);   // [u32 n][f32 lon*n][f32 lat*n][u16 chain*n]
+      c.store = makeStore({cc: c.cc}, new Float32Array(buf, 4, n), new Float32Array(buf, 4 + 4 * n, n), new Uint16Array(buf, 4 + 8 * n, n), names);
+      STORES.push(c.store); update(); }).catch(retry(c, 'storeP'));
+}
+function tallyRegions(c) {   // regions whose label point is in view
+  const {m, lx, ly, n, off, pc, pk} = c.regs; let all = 0, vis = 0;
+  for (let r = 0; r < m; r++) {
+    if (VB && !ptIn(lx[r], ly[r])) continue;
+    all += n[r];
+    for (let t = off[r]; t < off[r + 1]; t++) { if (chainText && !chainText[pc[t]]) continue; counts[pc[t]] += pk[t]; vis += pk[t]; }
+  }
+  c.all = all; c.vis = vis;
+}
+function tallyCountry(c) {
+  let vis = 0;
+  for (let t = 0; t < c.counts.length; t += 2) { const ch = c.counts[t], k = c.counts[t + 1]; if (chainText && !chainText[ch]) continue; counts[ch] += k; vis += k; }
+  c.all = c.n; c.vis = vis;
+}
+
 // ---------- filters + live share bar + list ----------
 const q = document.getElementById('q');
-let qText = '', chainText = null;   // chainText[ci] = 1 if the chain's name matches the text filter
-function applyText() {   // on input: per-store mask of shops matching the text (name, brand or chain name); null = no filter
+let qText = '', chainText = null;   // chainText[ci] = 1 if the chain's name (or a name its shops commonly go by, c.alt) matches the text filter
+function maskStore(st) {   // mask of the store's shops matching the text (name, brand or chain name); null = no filter
+  if (!qText) { st.mask = null; return; }
+  st.lower = st.lower || (st.feats ? st.feats.map(f => [f.properties.name, f.properties.brand].filter(Boolean).join('\n').toLowerCase())
+                                   : st.names.map(([name]) => (name || '').toLowerCase()));
+  const m = st.mask = new Uint8Array(st.n);
+  for (let i = 0; i < st.n; i++) m[i] = chainText[st.ci[i]] || st.lower[i].includes(qText);
+}
+function applyText() {
   qText = q.value.trim().toLowerCase();
-  chainText = qText ? Uint8Array.from(CH, c => c.name.toLowerCase().includes(qText)) : null;
-  for (const st of STORES) {
-    if (!qText) { st.mask = null; continue; }
-    st.lower = st.lower || (st.feats ? st.feats.map(f => [f.properties.name, f.properties.brand].filter(Boolean).join('\n').toLowerCase())
-                                     : st.names.map(([name]) => (name || '').toLowerCase()));
-    const m = st.mask = new Uint8Array(st.n);
-    for (let i = 0; i < st.n; i++) m[i] = chainText[st.ci[i]] || st.lower[i].includes(qText);
-  }
+  chainText = qText ? Uint8Array.from(CH, c => c.name.toLowerCase().includes(qText) || (c.alt || []).some(s => s.includes(qText))) : null;
+  STORES.forEach(maskStore);
 }
 let VB = null;   // view bounds, refreshed once per update(); null = the whole world
 const ptIn = (x, y) => y >= VB.s && y <= VB.n && (VB.w <= VB.e ? x >= VB.w && x <= VB.e : x >= VB.w || x <= VB.e);
@@ -200,10 +248,10 @@ function tally(st) {
   }
   st.all = all; st.vis = vis;
 }
-// shops in view that match the text filter and pass ok(chain index), as [store, index] pairs
-function collect(ok) {
+// shops of the given stores in view that match the text filter and pass ok(chain index), as [store, index] pairs
+function collect(stores, ok) {
   const out = [];
-  for (const st of STORES) {
+  for (const st of stores) {
     const {lon, lat, ci, order, cx, cy, starts, mask} = st;
     for (let c = 0; c < cx.length; c++) {
       const r = cellIn(cx[c], cy[c]); if (!r) continue;
@@ -217,24 +265,43 @@ function collect(ok) {
   return out;
 }
 
-let restMask = new Uint8Array(1), lastFilter = '', lastHead = '';
+let restMask = new Uint8Array(1), lastFilter = '', lastHead = '', lastDots = '';
 function update() {
+  if (CCS && !CCS[0].cx) return;   // countries.geojson not loaded yet
   if (map) { const b = map.getBounds(); VB = {w: ((b.getWest() + 540) % 360) - 180, e: ((b.getEast() + 540) % 360) - 180, s: b.getSouth(), n: b.getNorth()};
              if (b.getEast() - b.getWest() >= 360) VB = null; }
+  const z = map ? map.getZoom() : 99;
   counts.fill(0);
-  for (const st of STORES) tally(st);
-  let total = 0; for (const st of STORES) total += st.vis;
-  if (CCS) {   // which countries are in view (all shops, ignoring the text filter), for the header, the bar title and the region view
-    window.CC_IN_VIEW = STORES.filter(st => st.all).map(st => st.country);
-    const byCC = STORES.filter(st => st.vis);
-    window.CC_BREAKDOWN = byCC.length > 1 ? byCC.map(st => `${st.country.short} ${st.vis.toLocaleString()}`).join(' · ') : '';
+  let total = 0, shops = STORES, listable = true;   // listable: every country in view is counted shop by shop
+  if (CCS) {
+    shops = [];
+    for (const c of CCS) {
+      c.all = c.vis = 0; c.mode = null;
+      if (!cellsInView(c)) continue;
+      ensureLoaded(c, z);
+      if (z >= c.aggMaxZoom && c.store) { tally(c.store); c.all = c.store.all; c.vis = c.store.vis; c.mode = 'shops'; shops.push(c.store); }
+      else if (z >= WORLDZ && c.regs) { tallyRegions(c); c.mode = 'regions'; }
+      else { tallyCountry(c); c.mode = 'country'; }
+      if (c.mode !== 'shops' && c.all) listable = false;
+      total += c.vis;
+    }
+    // a country's dot layer only while it is in view: with one dot layer in its zoom range MapLibre fetches coffee.pmtiles for the
+    // whole view (US dots from zoom 5 would pull in Europe's tiles at zoom 5.5, 1.3 MB, while Europe still shows regions)
+    const dots = CCS.map(c => c.mode ? 1 : 0).join('');
+    if (map && map.getLayer(DOTS[0].id) && dots !== lastDots) {
+      lastDots = dots; CCS.forEach((c, k) => map.setLayoutProperty(DOTS[k].id, 'visibility', c.mode ? 'visible' : 'none'));
+    }
+    // which countries are in view (all shops, ignoring the text filter), for the header, the bar title and the region view
+    window.CC_IN_VIEW = CCS.filter(c => c.all);
+    const byCC = CCS.filter(c => c.vis);
+    window.CC_BREAKDOWN = byCC.length > 1 ? byCC.map(c => `${c.short} ${c.vis.toLocaleString()}`).join(' · ') : '';
     const head = CC_IN_VIEW.length === 1 ? CC_IN_VIEW[0].cc : '';
     if (head !== lastHead) {
       lastHead = head;
       document.getElementById('where').textContent = head ? CC_IN_VIEW[0].name : CFG.where;
       document.querySelectorAll('#jump button').forEach(b => b.classList.toggle('on', b.dataset.cc === head));
     }
-  }
+  } else for (const st of STORES) { tally(st); total += st.vis; }
   // tally by chain
   const ranked = [];
   for (let c = 1; c < counts.length; c++) if (counts[c]) ranked.push([c, counts[c]]);
@@ -248,11 +315,11 @@ function update() {
   window.BAR_TOP = top.map(([c]) => CH[c].id);
   renderBar(segs, total);
   if (typeof AGG !== 'undefined' && AGG.ready) AGG.refreshSoon();
-  // the list: only when few enough shops pass the chain selection
+  // the list: only when every country in view is counted shop by shop, and few enough shops pass the chain selection
   const sel = selected === 'otherchains' ? null : selected ? CHI[selected] : null;
   const ok = !selected ? () => true : selected === 'otherchains' ? c => restMask[c] === 1 : c => c === sel;
   const listN = !selected ? total : selected === 'otherchains' ? restN : sel != null ? counts[sel] : 0;
-  renderList(listN <= LIST_MAX ? collect(ok) : listN);
+  renderList(listable && listN <= LIST_MAX ? collect(shops, ok) : listN, !listable);
   // map filters: only when the selection or the text changes
   const key = [selected, qText, selected === 'otherchains' ? rest.map(([c]) => c).join() : ''].join('|');
   if (map && map.getLayer('boba-icon') && key !== lastFilter) {
@@ -308,12 +375,12 @@ function renderBar(segs, total) {
 
 const list = document.getElementById('list');
 let lastList = '';
-function renderList(items) {   // a number (too many to list) or [store, index] pairs
-  const key = typeof items === 'number' ? `n${items}|${selected}` : selected + '|' + items.map(([st, i]) => st.cc + i).join();
+function renderList(items, zoomIn) {   // a number (too many to list, or zoomIn: some country in view is only counted by region) or [store, index] pairs
+  const key = typeof items === 'number' ? `n${items}|${selected}|${zoomIn}` : selected + '|' + items.map(([st, i]) => st.cc + i).join();
   if (key === lastList) return;
   lastList = key;
   if (typeof items === 'number') {
-    document.getElementById('listhead').textContent = `${items.toLocaleString()} in view${selected ? ' (filtered)' : ''} · zoom in or filter to list them`;
+    document.getElementById('listhead').textContent = `${items.toLocaleString()} in view${selected ? ' (filtered)' : ''} · ${zoomIn ? 'zoom in' : 'zoom in or filter'} to list them`;
     list.replaceChildren(); return;
   }
   document.getElementById('listhead').textContent = `${items.length} in view${selected ? ' (filtered)' : ''} · click to zoom`;
@@ -340,25 +407,26 @@ if (CCS) {   // jump buttons: one per country
 }
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };
 
-async function loadPoints() {   // points.bin: [u32 n][f32 lon*n][f32 lat*n][u16 chain*n] (chain 0 = independent, i = chains.json[i-1])
-  const [buf, names] = await Promise.all([fetchLogged('points.bin', 'arrayBuffer'), fetchLogged('names.json', 'json')]);
-  const n = new DataView(buf).getUint32(0, true), lon = new Float32Array(buf, 4, n), lat = new Float32Array(buf, 4 + 4 * n, n);
-  const ci = new Uint16Array(buf, 4 + 8 * n, n);
-  if (!CCS) return [makeStore({cc: '', start: 0}, lon, lat, ci, names)];
-  return CCS.map((c, k) => makeStore({cc: c.cc, country: c, k, start: c.start}, lon.subarray(c.start, c.end), lat.subarray(c.start, c.end),
-                                     ci.subarray(c.start, c.end), names.slice(c.start, c.end)));
-}
 function geojsonStore(d) {   // small maps: plain GeoJSON with full properties
-  const f = d.features, n = f.length;
-  return makeStore({cc: '', start: 0}, Float32Array.from(f, x => x.geometry.coordinates[0]), Float32Array.from(f, x => x.geometry.coordinates[1]),
+  const f = d.features;
+  return makeStore({cc: ''}, Float32Array.from(f, x => x.geometry.coordinates[0]), Float32Array.from(f, x => x.geometry.coordinates[1]),
                    Uint16Array.from(f, x => CHI[x.properties.chain] || 0), null, f);
 }
-Promise.all([TILES ? null : fetchLogged('data.geojson', 'json'), fetchLogged('chains.json', 'json')]).then(async ([d, cs]) => {
+Promise.all([TILES ? null : fetchLogged('data.geojson', 'json'), fetchLogged('chains.json', 'json'),
+             CCS ? fetchLogged(CFG.countriesGeo, 'json') : null]).then(([d, cs, cgj]) => {
   cs.forEach((c, i) => { chains[c.id] = c; CH[i + 1] = c; CHI[c.id] = i + 1; });
   counts = new Int32Array(CH.length); restMask = new Uint8Array(CH.length);
   data = d;
-  STORES = TILES ? await loadPoints() : [geojsonStore(d)];
-  const n = STORES.reduce((s, st) => s + st.n, 0);
+  let n;
+  if (CCS) {   // countries.geojson: per country the shop total, chain totals, first region id and region count, cells with shops
+    window.COUNTRIES_GJ = cgj;
+    CCS.forEach((c, k) => {
+      const p = cgj.features[k].properties; if (p.cc !== c.cc) throw new Error('countries.geojson out of order');
+      Object.assign(c, {k, n: p.n, counts: p.counts, rstart: p.rstart, rcount: p.rcount,
+                        cx: Int16Array.from(p.cells, v => v % 360 - 180), cy: Int16Array.from(p.cells, v => Math.floor(v / 360) - 90)});
+    });
+    n = CCS.reduce((s, c) => s + c.n, 0);
+  } else { STORES = [geojsonStore(d)]; n = STORES[0].n; }
   document.getElementById('count').textContent = n.toLocaleString();
   applyText(); update();
   log(`share bar drawn (${n} shops); waiting for map style`);

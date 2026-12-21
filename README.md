@@ -50,8 +50,9 @@ python build_db.py CC
 python build_coffee.py CC
 python build_regions.py CC
 
-# 4. once all the countries are built: merge them into web/coffee/ (chains joined by id, regions renumbered,
-#    country outlines for the world view) and data/coffee-all.ndjson, then the vector tiles
+# 4. once all the countries are built: merge them into web/coffee/ (chains joined by id, per-country shops and region
+#    counts in web/coffee/CC/, region shapes as web/coffee/regions.pmtiles via tippecanoe, country outlines and totals
+#    for the world view) and data/coffee-all.ndjson, then the shop vector tiles
 python build_combined.py
 # 4b. every other country, country level only -> data/rg_world/ (~350 MB fetched, under a minute), web/coffee/world.json
 python extract_world.py
@@ -109,7 +110,7 @@ How the countries differ:
 
 The Singapore map is small enough to use plain GeoJSON: `pass1.py` and `select.sql` find boba shops worldwide using only a few columns, `pass2.py` fetches the Singapore ones, and `assign_chains.py` produces `web/boba-singapore/data.geojson` and `chains.json`.
 
-`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `countries.py`: 5 for the US, 5.5 for Canada, 6.5 for Mexico, 7 for Japan, South Korea and Taiwan, 6 for Australia, 6.5 for New Zealand, 7 for Thailand, the Philippines and Malaysia, 6.5 for France, the UK and Germany, 7 for Ireland); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view).
+`make_pages.py` writes each map's `index.html` from `page_template.html`, and the redirect pages for the old per-country URLs. On the combined map each country's shops switch from regions to dots at its own zoom (`aggMaxZoom` in `countries.py`: 5 for the US, 5.5 for Canada, 6.5 for Mexico, 7 for Japan, South Korea and Taiwan, 6 for Australia, 6.5 for New Zealand, 7 for Thailand, the Philippines and Malaysia, 6.5 for France, the UK and Germany, 7 for Ireland); below zoom 2.5 whole countries are coloured. All maps share `web/app.js` (map, share bar, list) and `web/agg.js` (region view). The combined map loads lazily: at the start only the chain list, the country outlines and totals and the world view's counts; a country's region counts once it is in view, and its shops and names just before its dots appear (see [`docs/performance.md`](docs/performance.md)). Below that zoom the text filter matches chains only.
 
 ## Credits
 

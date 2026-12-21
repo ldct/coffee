@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@4.3.0/dist/pmtiles.js"></script>
-<link rel="stylesheet" href="/style.css"><style>:root{--theme:{{THEME}}}</style>
+<link rel="stylesheet" href="/style.css?v={{V}}"><style>:root{--theme:{{THEME}}}</style>
 </head><body><div id="page">
 <header><a href="/" class="home"><img src="{{ICON}}" alt=""><h1>{{SITE}}</h1></a><nav id="jump"></nav><span class="sub"><span id="where">{{WHERE}}</span> · <span id="count"></span> {{NOUN}}s from OpenStreetMap</span></header>
 <div id="wrap">
@@ -22,6 +22,6 @@
   </div>
 </div></div>
 <script>window.MAP = {{CONFIG}};</script>
-<script src="/app.js"></script>
-<script src="/agg.js"></script>
+<script src="/app.js?v={{V}}"></script>
+<script src="/agg.js?v={{V}}"></script>
 </body></html>

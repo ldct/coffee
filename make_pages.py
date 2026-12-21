@@ -2,24 +2,25 @@
 The old per-country coffee pages (/coffee-us/ etc.) become redirects into the combined /coffee/ map."""
 import json
 from countries import COUNTRIES as C
-COUNTRIES = [   # combined coffee map, in countries.py order (point ranges come from countries.geojson)
+COUNTRIES = [   # combined coffee map, in countries.py order (the page gets the data side from countries.geojson)
   {"cc": cc, "name": c["name"], **{k: c[k] for k in ("short", "center", "zoom", "aggMaxZoom", "regionNoun")}} for cc, c in C.items()]
-for c, f in zip(COUNTRIES, json.load(open("web/coffee/countries.geojson"))["features"]):
-    assert f["properties"]["cc"] == c["cc"]; c["start"], c["end"] = f["properties"]["start"], f["properties"]["end"]
 MAPS = {
   "boba-singapore": {"site": "Boba Chain Map", "icon": "/boba.svg", "noun": "boba shop", "where": "Singapore",
                      "center": [103.82, 1.355], "zoom": 11, "placeholder": "Filter (e.g. Gong Cha)…", "theme": "#c99a6b"},
   "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": " · ".join(c["short"] for c in COUNTRIES),
              "center": COUNTRIES[0]["center"], "zoom": COUNTRIES[0]["zoom"], "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37",
-             "tiles": "coffee.pmtiles", "layer": "coffee", "counties": "counties.geojson",
+             "tiles": "coffee.pmtiles", "layer": "coffee", "regions": "regions.pmtiles",
              "countriesGeo": "countries.geojson", "countries": COUNTRIES, "worldMaxZoom": 2.5,
              "world": "world.json"},
 }
 T = open("page_template.html").read()
+# cache-buster for the shared scripts and stylesheet (served with max-age=300), so a new page never runs old code
+import hashlib
+V = hashlib.sha1(b"".join(open(f"web/{f}", "rb").read() for f in ("app.js", "agg.js", "style.css"))).hexdigest()[:10]
 for slug, m in MAPS.items():
     html = T
     for k, v in {"SITE": m["site"], "ICON": m["icon"], "WHERE": m["where"], "NOUN": m["noun"], "PLACEHOLDER": m["placeholder"],
-                 "THEME": m["theme"], "CONFIG": json.dumps(m, ensure_ascii=False)}.items():
+                 "THEME": m["theme"], "V": V, "CONFIG": json.dumps(m, ensure_ascii=False)}.items():
         html = html.replace("{{" + k + "}}", v)
     open(f"web/{slug}/index.html", "w").write(html)
     print("wrote", slug)

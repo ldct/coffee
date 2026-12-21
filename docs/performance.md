@@ -1,107 +1,76 @@
 # Performance
 
-Short version: the first visit to `/coffee/` downloads about 10 MB before the map is fully coloured,
-and panning at low zoom stutters because every frame re-scans all 239k shops. Both got worse as countries were
-added, and both are fixable without changing what the map shows.
+Short version: the page fetches only what the view needs. Opening `/coffee/` on the US downloads about 0.6 MB of map
+data (it was 9.9 MB when every country's shapes, shops and names were fetched up front), and panning costs 1 to 2 ms
+a frame (it was 17 to 40 ms). The design should keep both roughly flat as countries are added.
 
-## What the page downloads at start
+## What the page downloads
 
-Everything below is fetched as soon as the page opens, whatever part of the world you're looking at.
-Sizes are as served by `serve/coffeeserve`, which gzips on the fly at `gzip.BestSpeed`.
+At the start, whatever the view: `chains.json` (1,800 chains, 30 KB sent), `countries.geojson` (outlines, chain totals,
+the 1° cells that have shops; 50 KB) and `world.json` (country-level counts for the rest of the world; 100 KB).
+Then, per country, only once it is in view (a country is in view if one of its cells is):
 
-| File | On disk | Sent | Used for |
-|---|---|---|---|
-| `counties.geojson` | 14.2 MB | 4.2 MB | region shapes for all 15 countries (12,567 regions) |
-| `names.json` | 7.9 MB | 3.4 MB | shop name + OSM id, for the list and the text filter |
-| `points.bin` | 2.4 MB | 1.9 MB | lon/lat/chain of every shop, for the share bar and region colours |
-| `world.json` | 0.46 MB | 0.17 MB | country-level colours for the rest of the world |
-| `countries.geojson` | 0.24 MB | 0.08 MB | outlines of the detailed countries |
-| `county.bin` | 0.48 MB | 0.06 MB | which region each shop is in |
-| `chains.json` | 0.18 MB | 0.04 MB | chain names, colours, logos (1,800 chains) |
-| **Total** | | **9.9 MB** | |
+| What | When | Size (brotli) |
+|---|---|---|
+| region shapes, `regions.pmtiles` | tiles in view, from zoom 2 | up to ~180 KB a tile; ~350 KB for the US view |
+| region counts, `CC/regions.json` | from zoom 2 (`worldMaxZoom` − 0.5) | 4 to 35 KB (US) |
+| shops and names, `CC/points.bin` + `CC/names.json` | from `aggMaxZoom` − 0.75 | US 1.3 MB, most countries 100 to 500 KB |
+| shop dots, `coffee.pmtiles` | tiles in view, from `aggMaxZoom` | ~1 MB for a dense view |
 
-Not counted: the basemap from OpenFreeMap, chain logos (loaded in the background), and `coffee.pmtiles`
-(122 MB on disk, but the browser only fetches the tiles it needs with Range requests, so it isn't a problem).
+Measured with Chrome on the VM (bytes on the wire, without the basemap and logos): US at zoom 3.6 0.61 MB, the
+world at zoom 1.2 0.23 MB, western Europe at zoom 5.5 0.51 MB, the US east coast at zoom 6 (dots) 2.8 MB.
 
-On localhost the whole lot arrives in about a second. Over the network it's bandwidth-bound: roughly 8 s on a
-10 Mbit/s connection, 2 s on 50 Mbit/s.
+Region colours and the share bar at low zoom come from the precomputed counts in `CC/regions.json`, not from the
+shops, so the shops are only needed once dots show. The catch: at low zoom the text filter can only match chains
+(by name, or by the names their shops commonly go by, `alt` in `chains.json`, so ドトール still finds Doutor), not
+individual shops. The share bar counts a region if its label point is in view, so totals at region zoom are a
+little off at the edges of the view; below `worldMaxZoom` a country counts in full if any of its cells is in view.
 
-Repeat visits are cheap. Data files are sent with `Cache-Control: public, max-age=300` and a `Last-Modified`
-header, so after five minutes the browser revalidates and gets a `304`. It's the first visit that hurts.
+Each country's dot layer is hidden while the country is out of view. Otherwise the US dots (from zoom 5) would make
+MapLibre fetch dot tiles for Europe at zoom 5.5, where Europe still shows regions.
 
-### Where the bytes come from, by country
+Data files are precompressed (`compress.py`, see below) and sent with `Cache-Control: public, max-age=300` and
+`Last-Modified`, so repeat visits get `304`s.
 
-Compressed sizes (gzip -6) of each country's share of the two big files:
+### Adding countries
 
-| Country | Regions | Shapes | Names | Shops |
-|---|---|---|---|---|
-| US | 3,222 | 278 KB | 678 KB | 60,041 |
-| UK | 361 | 102 KB | 471 KB | 38,764 |
-| Japan | 1,742 | 355 KB | 398 KB | 29,328 |
-| Germany | 401 | 270 KB | 363 KB | 26,881 |
-| Australia | 544 | 351 KB | 195 KB | 14,904 |
-| South Korea | 250 | 127 KB | 164 KB | 13,874 |
-| Thailand | 928 | 372 KB | 149 KB | 12,771 |
-| Canada | 293 | 223 KB | 131 KB | 11,816 |
-| Philippines | 1,647 | 414 KB | 79 KB | 6,482 |
-| Mexico | 2,457 | 453 KB | 68 KB | 5,669 |
-| Taiwan | 368 | 110 KB | 68 KB | 5,183 |
-| Malaysia | 160 | 70 KB | 49 KB | 4,038 |
-| New Zealand | 67 | 94 KB | 46 KB | 3,666 |
-| Ireland | 31 | 48 KB | 40 KB | 3,202 |
-| France | 96 | 126 KB | 33 KB | 2,634 |
-
-Mexico and the Philippines are the odd ones out: lots of small municipalities and not many shops, so they cost
-more in shapes than in data. Canada and Australia are expensive because of coastline (Arctic islands, the
-Kimberley), not because of the number of regions. Raising `simplify` for those in `countries.py` is the
-cheapest single fix, but check the result at the zoom where regions give way to dots.
+Nothing at the start grows much with more countries: `countries.geojson` gains an outline and its cells (the US has
+880 cells), `chains.json` gains the new chains. Region shapes are vector tiles, so their cost depends on the view,
+not on the number of countries. Region ids are plain feature ids in the tiles (no `u16` limit any more; per country,
+`web/coffee-CC/county.bin` is still `u16`, so up to 65,535 regions in one country).
 
 ## Panning
 
-`update()` in `web/app.js` runs on every animation frame while the map moves. It walks the full list of shops
-several times: once to filter to the view, once to count shops per country, once to tag "other chains". With
-all 239k shops in view, one call takes 40 to 100 ms on this VM (two cores). That's 10 to 25 frames per second
-at best, and a phone will be slower. Zoomed into a city it's much cheaper because the bounding-box test fails
-quickly, but it still touches every shop.
+`update()` in `web/app.js` runs on every animation frame while the map moves. Per country in view it counts
+whichever level is showing: the shops (typed arrays of lon, lat and chain index, bucketed into 1° grid cells when
+they load, so only cells overlapping the view are looked at, and points in cells wholly inside it aren't tested),
+the regions' precomputed counts, or the country's totals. Chains are counted into an `Int32Array` by index. The
+bar, list, header, dot-layer visibility and map filters are only touched when what they show has changed.
 
-The JS heap is about 116 MB after load, most of it the 239k feature objects built from `points.bin` and
-`names.json`.
+Measured with SwiftShader on this VM, `update()` while panning: 0.5 ms at world zoom, 1 to 2 ms on the US or
+Europe, about 6 ms zoomed into a city, where most of it is rebuilding the list. Before: 17 to 40 ms. The JS heap is
+about 140 MB after load, most of it MapLibre and the logo badges.
 
-## What to fix, in order of payoff
+To measure in a real browser on the VM (the browser tool has no WebGL), `~/gltest/` has Chrome headless shell with
+SwiftShader: `node shot.js URL out.png WAIT_MS 'JS expression'` (screenshot, console, result) and
+`node netshot.js URL WAIT_MS` (bytes on the wire per file).
 
-1. **Load countries lazily.** Only fetch a country's region shapes and names when it comes into view (or when
-   you click its button). `countries.geojson` already has each country's point range, so the files can be split
-   per country without changing the build much. Names could wait even longer: they're only needed for the list,
-   which only appears once you zoom in or type a filter. Most visitors look at one or two countries, so this
-   should cut the first load from ~10 MB to 1 to 3 MB.
-2. ~~**Compress better.**~~ Done: `compress.py` writes `.br` (brotli -q 11) and `.gz` (gzip -9) next to each file, and
-   `coffeeserve` sends them when the client accepts them and they're at least as new as the file (otherwise it gzips on
-   the fly as before). Rerun `compress.py` after rebuilding anything. Measured on the files at the time:
+## What's left
 
-   | File | BestSpeed (now) | gzip -9 | brotli -q 11 |
-   |---|---|---|---|
-   | `counties.geojson` | 4.2 MB | 3.4 MB | 2.2 MB |
-   | `names.json` | 3.4 MB | 2.9 MB | 2.3 MB |
-   | `points.bin` | 1.9 MB | 1.4 MB | 1.1 MB |
-
-   Brotli takes the total from ~9.6 MB to ~5.6 MB. Browsers only ask for brotli over HTTPS, so on plain
-   `http://localhost` you get the `.gz` files.
-3. **Stop re-scanning everything on every frame.** Bucket shops into a coarse grid (or per country, using the
-   point ranges) so the view test only looks at cells that overlap the view. Or, cheaper still, update the bar
-   on every frame only when fewer than N shops are in view, and otherwise wait for `moveend`.
-4. **Smaller shapes.** TopoJSON stores each shared border once instead of twice, which matters with 12k
-   adjacent regions. MapLibre can't read TopoJSON directly, so it would need converting in the page (the
-   `topojson-client` library is small). Not measured yet.
+- **Smaller shapes.** TopoJSON stores each shared border once instead of twice. Less important now that shapes are
+  tiled; tippecanoe already simplifies per zoom (`--detect-shared-borders` keeps neighbours' edges identical).
+- **Names before they're needed.** `names.json` (US 0.8 MB) loads with the shops, but is only needed for the list
+  and the text filter. It could wait until either is used.
 
 ## Limits to keep in mind
 
-- Region ids are stored as `u16` in `county.bin`, so the combined map can have at most 65,535 regions. We use
-  12,567. That rules out municipality level in countries like Germany (~11,000 Gemeinden) or France
-  (~35,000 communes).
+- `regions.pmtiles` is built with `--no-feature-limit --no-tile-size-limit`, because every region has to survive to
+  get its colour. The biggest tile is ~180 KB (zoom 3, North America). Adding many small regions in one place
+  (communes, Gemeinden) would grow these; check the sizes, e.g. with the `pmtiles` Python package.
 - `coffee.pmtiles` is built with `--drop-densest-as-needed`, so at low zoom not every shop is drawn. That's
   fine because the regions are shown there instead, but don't be surprised by gaps if you lower `aggMaxZoom`.
-- The share bar and region colours come from `points.bin`, not from the tiles, so they always count every
-  shop regardless of what tippecanoe dropped.
+- The share bar and region colours come from `points.bin` and `regions.json`, not from the tiles, so they always
+  count every shop regardless of what tippecanoe dropped.
 
 ## Build-side costs
 
