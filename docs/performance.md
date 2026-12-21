@@ -20,6 +20,15 @@ Then, per country, only once it is in view (a country is in view if one of its c
 Measured with Chrome on the VM (bytes on the wire, without the basemap and logos): US at zoom 3.6 0.61 MB, the
 world at zoom 1.2 0.23 MB, western Europe at zoom 5.5 0.51 MB, the US east coast at zoom 6 (dots) 2.8 MB.
 
+Logos (`web/logos/`, 554 PNGs of up to 128 px, 2.3 MB in all, about 4 KB each) load only when something shows them:
+the share bar and the list use plain `<img>` tags, and the map's badges are made when the icon layer (zoom 12.5+)
+first asks for a chain's image (`styleimagemissing`): an initials badge at once, replaced by the logo badge once the
+logo has loaded (or kept, if it fails). On the US view that is 2 logos, 13 KB. Until December 2026 every badge was
+built at the start: 539 logo requests, 5.5 MB, nine times everything else on that view. The files are shrunk with
+`optimise_logos.py` (pngquant, then optipng; `fetch_logos.py` runs it on every new logo): 5.6 MB to 2.3 MB, with no
+visible difference on a contact sheet. WebP would be about a quarter smaller again, but it's lossy too and would
+change every logo path.
+
 Region colours and the share bar at low zoom come from the precomputed counts in `CC/regions.json`, not from the
 shops, so the shops are only needed once dots show. The catch: at low zoom the text filter can only match chains
 (by name, or by the names their shops commonly go by, `alt` in `chains.json`, so ドトール still finds Doutor), not
@@ -49,7 +58,7 @@ bar, list, header, dot-layer visibility and map filters are only touched when wh
 
 Measured with SwiftShader on this VM, `update()` while panning: 0.5 ms at world zoom, 1 to 2 ms on the US or
 Europe, about 6 ms zoomed into a city, where most of it is rebuilding the list. Before: 17 to 40 ms. The JS heap is
-about 140 MB after load, most of it MapLibre and the logo badges.
+about 140 MB after load, most of it MapLibre (it was higher while all 539 logo badges were built at the start).
 
 To measure in a real browser on the VM (the browser tool has no WebGL), `~/gltest/` has Chrome headless shell with
 SwiftShader: `node shot.js URL out.png WAIT_MS 'JS expression'` (screenshot, console, result) and

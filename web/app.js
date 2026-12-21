@@ -98,15 +98,19 @@ async function makePill(c) {
 async function initMap() {
   const cup = new Image(64, 64); cup.src = CFG.icon;
   try { await cup.decode(); map.addImage('generic', cup); } catch (err) { console.warn('icon failed:', CFG.icon); }
-  // Logo badges load in the background: they only show from zoom 12.5, so nothing waits for them. A logo that fails to load
-  // (e.g. a 502 from the proxy) falls back to the initials badge instead of breaking the map.
-  map.on('styleimagemissing', e => { const c = chains[e.id.replace(/^chain-/, '')]; if (c && !map.hasImage(e.id)) map.addImage(e.id, textBadge(c), {pixelRatio: 2}); });
-  const withLogo = Object.values(chains).filter(c => c.logo);
-  log(`loading ${withLogo.length} logo badges in the background`);
-  Promise.all(withLogo.map(async c => {
-    let img; try { img = await makeBadge(c); } catch (err) { console.warn('logo failed, using initials:', c.logo); img = textBadge(c); }
-    const id = 'chain-' + c.id; if (map.hasImage(id)) map.removeImage(id); map.addImage(id, img, {pixelRatio: 2});
-  })).then(() => log('logo badges done'));
+  // Badges are made on demand, when the icon layer (zoom 12.5+) first needs a chain's image: the initials badge at once, so
+  // nothing is missing, then the logo badge replaces it once the logo has loaded. Each logo is requested once; one that fails
+  // to load (e.g. a 502 from the proxy) just leaves the initials badge.
+  const logoTried = new Set();
+  map.on('styleimagemissing', e => {
+    const id = e.id, c = chains[id.replace(/^chain-/, '')];
+    if (!c || map.hasImage(id)) return;
+    map.addImage(id, textBadge(c), {pixelRatio: 2});
+    if (!c.logo || logoTried.has(id)) return;
+    logoTried.add(id);
+    makeBadge(c).then(img => { if (map.hasImage(id)) map.removeImage(id); map.addImage(id, img, {pixelRatio: 2}); })
+      .catch(() => console.warn('logo failed, using initials:', c.logo));
+  });
   const SL = TILES ? {'source-layer': CFG.layer} : {};
   if (TILES) {
     const proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', proto.tile);

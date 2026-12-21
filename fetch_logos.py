@@ -1,9 +1,11 @@
-"""Find a logo for each chain without one, download once into web/logos/<id>.png (128px max).
+"""Find a logo for each chain without one, download once into web/logos/<id>.png (128px max,
+shrunk with optimise_logos.py).
 Order: Wikidata P154 (Commons) -> English Wikipedia page image if its filename says 'logo' -> icon from the chain's website
 ('site' in chains.json, else the most common OSM website among its shops).  Usage: fetch_logos.py maps/X.chains.json web/X/data.geojson"""
 import json, re, sys, io, os, time, collections, urllib.request, urllib.parse
 from PIL import Image
 import cairosvg
+from optimise_logos import optimise
 UA = {"User-Agent": "Mozilla/5.0 (boba-map-prototype; xuanji@gmail.com)"}
 def get(url): return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read()
 def api(base, **q): return json.loads(get(base + "?" + urllib.parse.urlencode({**q, "format": "json"})))
@@ -16,7 +18,7 @@ def save(c, data, src):
     im = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=data, output_width=256))) if b"<svg" in data[:1000] else Image.open(io.BytesIO(data))
     im = im.convert("RGBA"); im.thumbnail((128, 128), Image.LANCZOS)
     if im.width < 32: print("  too small", c["id"], im.size); return False
-    im.save(f"web/logos/{c['id']}.png"); c["logo"] = f"/logos/{c['id']}.png"; c["logo_src"] = src
+    im.save(f"web/logos/{c['id']}.png"); optimise(f"web/logos/{c['id']}.png"); c["logo"] = f"/logos/{c['id']}.png"; c["logo_src"] = src
     print("  ok", c["id"], src); return True
 # 0: explicit file override, e.g. "logo_file": "enwiki:Foo.svg" or "commons:Foo.svg"
 for c in todo:
