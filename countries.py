@@ -5,9 +5,12 @@ and make_pages.py pick it up from this file.
 a3: Natural Earth ADM0_A3 code (the country is left out of the country-level world view).
 short/center/zoom/aggMaxZoom/regionNoun: jump button label, where it flies to, zoom at which regions give way to dots,
         and what a region is called in the legend. Everything else is derived from the country code CC:
-  data/rg_CC/ (row groups), data/CC.duckdb, maps/coffee-CC.overrides.json, maps/coffee-CC.chains.json,
+  data/pois/cc=CC/ (the country's POIs in the master, build_pois.py), maps/coffee-CC.overrides.json, maps/coffee-CC.chains.json,
   data/coffee-CC.ndjson, web/coffee-CC/.
 
+outline: the country's own border, which decides which POIs in the master are the country's (build_pois.py): a .shp or
+        GeoJSON file, or "regions" for the union of the regions. Rerun build_pois.py after changing it.
+        outline_drop: Natural Earth countries (cc) to cut out of the outline, e.g. US territories.
 select: SQL over table `pois` returning type, id, name, brand, qid, amenity, shop, cuisine, opening_hours, website, lon, lat
         (and optionally `strict`, see below). `?` is bound to the overrides' exclude_re.
 strict: if the query returns a boolean `strict` column, a place is kept only if it is strict itself, or it belongs to a
@@ -222,8 +225,8 @@ COUNTRIES = {
     "us": dict(
         name="United States",
         a3="USA", short="US", center=[-96, 38.5], zoom=3.6, aggMaxZoom=5, regionNoun="county",
-        boxes=["-125,24.4,-66.9,49.4", "-170,51,-129.9,71.5", "-160.3,18.9,-154.8,22.3"],
         outline="data/boundary/cb_2023_us_nation_5m.shp",       # https://www2.census.gov/geo/tiger/GENZ2023/shp/
+        outline_drop=("vi", "as", "gu", "mp", "um"),     # territories without counties in the county file (Puerto Rico has them)
         regions=dict(file="data/boundary/cb_2023_us_county_20m.shp", label="{NAMELSAD}, {STUSPS}", simplify=0.01),
         nsi_include=("001", "us", "021", "019"),
         curated="maps/coffee-curated.chains.json",
@@ -232,7 +235,6 @@ COUNTRIES = {
     "ca": dict(
         name="Canada",
         a3="CAN", short="Canada", center=[-96, 55], zoom=3.2, aggMaxZoom=5.5, regionNoun="census division",
-        boxes=["-141.1,41.6,-52.5,83.2"],
         outline="regions",           # census divisions, clipped to land (prep_ca_boundary.py)
         regions=dict(file="data/boundary/statcan-CAN-CD2016.geojson", label="{CDNAME}, {PR}", simplify=0.01),
         nsi_include=("001", "ca", "021", "019"),
@@ -242,7 +244,6 @@ COUNTRIES = {
     "mx": dict(
         name="Mexico",
         a3="MEX", short="Mexico", center=[-102, 23.5], zoom=4.6, aggMaxZoom=6.5, regionNoun="municipio",
-        boxes=["-118.5,14.5,-86.7,32.8"],
         outline="regions",           # union of the municipios
         # municipios (geoBoundaries gbOpen MEX ADM2); state name from Natural Earth admin-1
         regions=dict(file="data/boundary/geoBoundaries-MEX-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.006,
@@ -256,7 +257,6 @@ COUNTRIES = {
     "jp": dict(
         name="Japan",
         a3="JPN", short="Japan", center=[137.0, 37.0], zoom=4.7, aggMaxZoom=7, regionNoun="municipality",
-        boxes=["128.5,30.9,146,45.6", "122.9,24,131.4,30.9", "141,24,142.4,27.8"],
         outline="data/boundary/geoBoundaries-JPN-ADM0.geojson",  # https://www.geoboundaries.org/ (gbOpen JPN ADM0/ADM2)
         # municipalities; prefecture name from Natural Earth admin-1 (ne_10m_admin_1_states_provinces)
         regions=dict(file="data/boundary/geoBoundaries-JPN-ADM2.geojson", label="{shapeName}, {parent}", simplify=0.003,
@@ -272,7 +272,6 @@ COUNTRIES = {
     "kr": dict(
         name="South Korea",
         a3="KOR", short="South Korea", center=[127.8, 35.9], zoom=5.8, aggMaxZoom=7, regionNoun="si/gun/gu",
-        boxes=["124.5,33,131.0,38.7"],
         outline="regions",           # union of the si/gun/gu
         # KOSTAT (SGIS) 2018 si/gun/gu, with the big cities' non-autonomous gu; English labels (prep_kr_boundary.py)
         regions=dict(file="data/boundary/kostat-KR-SGG2018.geojson", label="{label}", simplify=0.002),
@@ -287,7 +286,6 @@ COUNTRIES = {
     "tw": dict(
         name="Taiwan",
         a3="TWN", short="Taiwan", center=[120.9, 23.7], zoom=6.3, aggMaxZoom=7, regionNoun="township/district",
-        boxes=["119.2,21.8,122.1,25.4", "118.1,24.3,118.6,24.6", "119.8,25.9,120.6,26.4", "116.6,20.6,116.8,20.8"],   # + Kinmen, Matsu, Pratas
         outline="regions",           # union of the townships (clipped to the coastline)
         # geoBoundaries gbOpen TWN ADM2 (OSM) shapes with MOI English names: "Da'an District, Taipei" (prep_tw_boundary.py)
         regions=dict(file="data/boundary/tw-townships.geojson", label="{label}", simplify=0.001),
@@ -302,7 +300,6 @@ COUNTRIES = {
     "au": dict(
         name="Australia",
         a3="AUS", short="Australia", center=[134.0, -27.5], zoom=3.6, aggMaxZoom=6, regionNoun="local government area",
-        boxes=["112.9,-43.8,153.7,-10.0"],
         outline="regions",           # union of the LGAs (ABS: already follow the coastline)
         # ABS ASGS Ed. 3 Local Government Areas 2024, label "<LGA>, <state>" (prep_au_nz_boundary.py)
         regions=dict(file="data/boundary/abs-AU-LGA2024.geojson", label="{label}", simplify=0.005),
@@ -313,7 +310,6 @@ COUNTRIES = {
     "nz": dict(
         name="New Zealand",
         a3="NZL", short="New Zealand", center=[172.5, -41.0], zoom=4.8, aggMaxZoom=6.5, regionNoun="territorial authority",
-        boxes=["166.3,-47.4,178.7,-34.3", "-176.9,-44.4,-176.1,-43.6"],     # incl. the Chatham Islands, across the antimeridian
         outline="regions",           # union of the territorial authorities (clipped to land)
         # Stats NZ Territorial Authority 2026, clipped to land (prep_au_nz_boundary.py)
         regions=dict(file="data/boundary/statsnz-NZ-TA2026.geojson", label="{label}", simplify=0.003),
@@ -324,7 +320,6 @@ COUNTRIES = {
     "th": dict(
         name="Thailand",
         a3="THA", short="Thailand", center=[101.0, 13.0], zoom=4.9, aggMaxZoom=7, regionNoun="district",
-        boxes=["97.3,5.6,105.7,20.5"],
         outline="regions",           # union of the districts
         # amphoe and Bangkok's khet (geoBoundaries gbOpen THA ADM2, Royal Thai Survey Department via OCHA, 2019);
         # province name from Natural Earth admin-1
@@ -343,7 +338,6 @@ COUNTRIES = {
     "ph": dict(
         name="Philippines",
         a3="PHL", short="Philippines", center=[122.0, 12.3], zoom=4.9, aggMaxZoom=7, regionNoun="city/municipality",
-        boxes=["116.9,4.5,126.7,21.2"],
         outline="regions",           # union of the cities and municipalities
         # geoBoundaries gbOpen PHL ADM3 (NAMRIA / PSA via OCHA, 2020): 146 cities, 1,488 municipalities, Manila's 14 districts;
         # labels "Makati, Metro Manila", "Cebu City, Cebu" (prep_ph_boundary.py)
@@ -355,7 +349,6 @@ COUNTRIES = {
     "my": dict(
         name="Malaysia",
         a3="MYS", short="Malaysia", center=[109.5, 4.0], zoom=5.0, aggMaxZoom=7, regionNoun="district",
-        boxes=["99.6,1.2,104.6,6.8", "109.5,0.8,119.3,7.4"],     # Peninsular Malaysia; Sabah, Sarawak, Labuan
         outline="regions",           # union of the districts (they follow the coastline)
         # geoBoundaries gbOpen MYS ADM2 (citypopulation.de, 2020): 159 districts + Putrajaya cut out of Sepang; labels
         # "Petaling, Selangor", federal territories "Kuala Lumpur" (prep_my_boundary.py)
@@ -368,7 +361,6 @@ COUNTRIES = {
     "fr": dict(
         name="France",
         a3="FRA", short="France", center=[2.5, 46.6], zoom=5.2, aggMaxZoom=6.5, regionNoun="département",
-        boxes=["-5.3,41.3,9.7,51.2"],
         outline="regions",           # union of the départements (metropolitan France incl. Corsica)
         regions=dict(file="data/boundary/geoBoundaries-FRA-ADM2.geojson", label="{shapeName}", simplify=0.005,
                      presimplify=0.0005),    # the IGN file is 124 MB; ~50 m is plenty
@@ -379,7 +371,6 @@ COUNTRIES = {
     "gb": dict(
         name="United Kingdom",
         a3="GBR", short="UK", center=[-3.0, 54.5], zoom=4.9, aggMaxZoom=6.5, regionNoun="local authority district",
-        boxes=["-8.7,49.8,1.8,61"],
         outline="regions",           # union of the districts (BUC: clipped to the coastline)
         # ONS Local Authority Districts (Dec 2024) BUC, label "<district>, <nation>" (prep_gb_ie_boundary.py)
         regions=dict(file="data/boundary/ons-UK-LAD2024.geojson", label="{label}", simplify=0.004),
@@ -390,7 +381,6 @@ COUNTRIES = {
     "ie": dict(
         name="Ireland",
         a3="IRL", short="Ireland", center=[-8.0, 53.4], zoom=6.0, aggMaxZoom=7, regionNoun="local authority",
-        boxes=["-10.7,51.3,-5.9,55.5"],
         outline="regions",           # union of the local authorities
         # Tailte Éireann local authorities 2024 (26 counties; Dublin x4, Cork and Galway city/county) (prep_gb_ie_boundary.py)
         regions=dict(file="data/boundary/tailte-IE-LA2024.geojson", label="{label}", simplify=0.003),
@@ -401,7 +391,6 @@ COUNTRIES = {
     "de": dict(
         name="Germany",
         a3="DEU", short="Germany", center=[10.4, 51.2], zoom=5.2, aggMaxZoom=6.5, regionNoun="Kreis",
-        boxes=["5.8,47.2,15.1,55.1"],
         outline="regions",           # union of the Kreise (VG250 land parts: without coastal waters and Lake Constance)
         # BKG VG250 Kreise (401: Landkreise, Kreise, kreisfreie Städte), labels "München, Bayern" / "Landkreis München, Bayern"
         # (prep_de_boundary.py)

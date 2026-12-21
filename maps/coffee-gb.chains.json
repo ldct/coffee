@@ -562,12 +562,12 @@
 "logo": "/logos/lgbcentenarycoffeeandco.png"
 },
 {
-"id": "lgbexchangecoffeeco",
-"name": "Exchange Coffee Co.",
-"color": "#ffd8b1",
+"id": "lgbexchangecoffee",
+"name": "Exchange Coffee",
+"color": "#dcbeff",
 "local": true,
 "count": 6,
-"logo": "/logos/lgbexchangecoffeeco.png"
+"logo": "/logos/lgbexchangecoffee.png"
 },
 {
 "id": "lgbfego",
@@ -648,12 +648,12 @@
 "logo": "/logos/lgbbeam.png"
 },
 {
-"id": "lgbbrownlanedeli",
-"name": "Brown Lane Deli",
-"color": "#ffd8b1",
+"id": "lgbbrownandgreen",
+"name": "Brown & Green",
+"color": "#6b8e23",
 "local": true,
 "count": 5,
-"logo": "/logos/lgbbrownlanedeli.png"
+"logo": "/logos/lgbbrownandgreen.png"
 },
 {
 "id": "lgbcafeambio",
@@ -695,9 +695,9 @@
 "logo": "/logos/lgborigin.png"
 },
 {
-"id": "lgbpistachiosinthepark",
-"name": "Pistachios In The Park",
-"color": "#ffd8b1",
+"id": "lgbpistachiosonthepark",
+"name": "Pistachios on the Park",
+"color": "#aaffc3",
 "local": true,
 "count": 5
 },
@@ -878,12 +878,12 @@
 "logo": "/logos/lgbdepartmentofcoffee.png"
 },
 {
-"id": "lgb1901caffebistro",
-"name": "1901 Caffe Bistro",
-"color": "#808000",
+"id": "lgb1901",
+"name": "1901",
+"color": "#ffd8b1",
 "local": true,
 "count": 3,
-"logo": "/logos/lgb1901caffebistro.png"
+"logo": "/logos/lgb1901.png"
 },
 {
 "id": "lgballpressespressobar",

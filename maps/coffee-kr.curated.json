@@ -130,5 +130,11 @@
   "name": "Frank Coffeein Bar",
   "re": "프랭크\\s*커핀\\s*바|frank\\s*coffee",
   "color": "#e09f3e"
+ },
+ {
+  "id": "terarosa",
+  "name": "Terarosa",
+  "re": "테라로사|terarosa",
+  "color": "#4a6b3a"
  }
 ]

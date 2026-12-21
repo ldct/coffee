@@ -28,17 +28,17 @@
 "count": 310
 },
 {
-"id": "shokoladnitsa",
-"name": "Shokoladnitsa",
-"wikidata": "Q30891188",
-"color": "#795548",
-"count": 302
-},
-{
 "id": "stopcafe",
 "name": "Stop Cafe",
 "wikidata": "Q130868061",
 "color": "#5d4037",
+"count": 302
+},
+{
+"id": "shokoladnitsa",
+"name": "Shokoladnitsa",
+"wikidata": "Q30891188",
+"color": "#795548",
 "count": 302
 },
 {
@@ -322,6 +322,13 @@
 "count": 60
 },
 {
+"id": "mstand",
+"name": "M Stand",
+"wikidata": "Q116056845",
+"color": "#1b998b",
+"count": 57
+},
+{
 "id": "teremokcafe",
 "name": "Teremok Cafe",
 "wikidata": "Q109996560",
@@ -329,11 +336,11 @@
 "count": 57
 },
 {
-"id": "mstand",
-"name": "M Stand",
-"wikidata": "Q116056845",
-"color": "#1b998b",
-"count": 57
+"id": "wagas",
+"name": "Wagas",
+"wikidata": "Q104668297",
+"color": "#000075",
+"count": 55
 },
 {
 "id": "doubleb",
@@ -347,13 +354,6 @@
 "name": "Skuratov Coffee",
 "wikidata": "Q98642885",
 "color": "#7d5ba6",
-"count": 55
-},
-{
-"id": "wagas",
-"name": "Wagas",
-"wikidata": "Q104668297",
-"color": "#000075",
 "count": 55
 },
 {
@@ -434,17 +434,17 @@
 "count": 46
 },
 {
-"id": "chaipoint",
-"name": "Chai Point",
-"wikidata": "Q28173415",
-"color": "#e6194b",
-"count": 45
-},
-{
 "id": "janjijiwa",
 "name": "Janji Jiwa",
 "wikidata": "Q124030785",
 "color": "#000075",
+"count": 45
+},
+{
+"id": "chaipoint",
+"name": "Chai Point",
+"wikidata": "Q28173415",
+"color": "#e6194b",
 "count": 45
 },
 {
@@ -476,17 +476,17 @@
 "count": 39
 },
 {
-"id": "ozsut",
-"name": "Özsüt",
-"wikidata": "Q20472928",
-"color": "#808000",
-"count": 38
-},
-{
 "id": "4all",
 "name": "4all",
 "wikidata": "Q130279387",
 "color": "#e6194b",
+"count": 38
+},
+{
+"id": "ozsut",
+"name": "Özsüt",
+"wikidata": "Q20472928",
+"color": "#808000",
 "count": 38
 },
 {
@@ -495,6 +495,13 @@
 "wikidata": "Q116646221",
 "color": "#0277bd",
 "count": 36
+},
+{
+"id": "viva",
+"name": "Viva",
+"wikidata": "Q120134542",
+"color": "#469990",
+"count": 35
 },
 {
 "id": "landwercoffee",
@@ -508,13 +515,6 @@
 "name": "Roladin",
 "wikidata": "Q18390972",
 "color": "#7d5ba6",
-"count": 35
-},
-{
-"id": "viva",
-"name": "Viva",
-"wikidata": "Q120134542",
-"color": "#469990",
 "count": 35
 },
 {
@@ -532,17 +532,17 @@
 "count": 34
 },
 {
-"id": "zdraste",
-"name": "Zdraste",
-"wikidata": "Q139554652",
-"color": "#469990",
-"count": 33
-},
-{
 "id": "forecoffee",
 "name": "Fore Coffee",
 "wikidata": "Q66424373",
 "color": "#d7263d",
+"count": 33
+},
+{
+"id": "zdraste",
+"name": "Zdraste",
+"wikidata": "Q139554652",
+"color": "#469990",
 "count": 33
 },
 {
@@ -595,13 +595,6 @@
 "count": 29
 },
 {
-"id": "simitsaray",
-"name": "Simit Sarayı",
-"wikidata": "Q28042608",
-"color": "#42d4f4",
-"count": 29
-},
-{
 "id": "verocafe",
 "name": "Vero Cafe",
 "wikidata": "Q136825432",
@@ -609,11 +602,11 @@
 "count": 29
 },
 {
-"id": "q117003960",
-"name": "Кулиничі",
-"wikidata": "Q117003960",
-"color": "#469990",
-"count": 28
+"id": "simitsaray",
+"name": "Simit Sarayı",
+"wikidata": "Q28042608",
+"color": "#42d4f4",
+"count": 29
 },
 {
 "id": "britishbakery",
@@ -637,6 +630,13 @@
 "count": 28
 },
 {
+"id": "q117003960",
+"name": "Кулиничі",
+"wikidata": "Q117003960",
+"color": "#469990",
+"count": 28
+},
+{
 "id": "cheirinbao",
 "name": "Cheirin Bão",
 "wikidata": "Q140672648",
@@ -651,17 +651,17 @@
 "count": 27
 },
 {
-"id": "arabicaw",
-"name": "Arabica",
-"wikidata": "Q115987749",
-"color": "#f58231",
-"count": 26
-},
-{
 "id": "aida",
 "name": "Aida",
 "wikidata": "Q794636",
 "color": "#b8336a",
+"count": 26
+},
+{
+"id": "arabicaw",
+"name": "Arabica",
+"wikidata": "Q115987749",
+"color": "#f58231",
 "count": 26
 },
 {
@@ -693,17 +693,17 @@
 "count": 24
 },
 {
-"id": "30ml",
-"name": "30ML",
-"wikidata": "Q140987197",
-"color": "#42d4f4",
-"count": 24
-},
-{
 "id": "kcoffee",
 "name": "KCOFFEE",
 "wikidata": "Q135678114",
 "color": "#7d5ba6",
+"count": 24
+},
+{
+"id": "30ml",
+"name": "30ML",
+"wikidata": "Q140987197",
+"color": "#42d4f4",
 "count": 24
 },
 {
@@ -714,24 +714,10 @@
 "count": 23
 },
 {
-"id": "deltacafes",
-"name": "Delta Cafés",
-"wikidata": "Q1184861",
-"color": "#e6194b",
-"count": 22
-},
-{
 "id": "tucanocoffee",
 "name": "Tucano Coffee",
 "wikidata": "Q141299641",
 "color": "#ff8f00",
-"count": 22
-},
-{
-"id": "meama",
-"name": "Meama",
-"wikidata": "Q99850395",
-"color": "#2f4f4f",
 "count": 22
 },
 {
@@ -742,6 +728,20 @@
 "count": 22
 },
 {
+"id": "meama",
+"name": "Meama",
+"wikidata": "Q99850395",
+"color": "#2f4f4f",
+"count": 22
+},
+{
+"id": "bakerhansen",
+"name": "Baker Hansen",
+"wikidata": "Q11960022",
+"color": "#e6194b",
+"count": 22
+},
+{
 "id": "lvivcroissants",
 "name": "Lviv Croissants",
 "wikidata": "Q116871093",
@@ -749,9 +749,9 @@
 "count": 22
 },
 {
-"id": "bakerhansen",
-"name": "Baker Hansen",
-"wikidata": "Q11960022",
+"id": "deltacafes",
+"name": "Delta Cafés",
+"wikidata": "Q1184861",
 "color": "#e6194b",
 "count": 22
 },
@@ -833,17 +833,17 @@
 "count": 17
 },
 {
-"id": "cafejoe",
-"name": "Cafe Joe",
-"wikidata": "Q6774425",
-"color": "#42d4f4",
-"count": 17
-},
-{
 "id": "buenasmigas",
 "name": "Buenas Migas",
 "wikidata": "Q115258266",
 "color": "#808000",
+"count": 17
+},
+{
+"id": "cafejoe",
+"name": "Cafe Joe",
+"wikidata": "Q6774425",
+"color": "#42d4f4",
 "count": 17
 },
 {
@@ -861,13 +861,6 @@
 "count": 16
 },
 {
-"id": "thirdwavecoffeeroastersw",
-"name": "Third Wave Coffee Roasters",
-"wikidata": "Q7785004",
-"color": "#e6194b",
-"count": 16
-},
-{
 "id": "cinnabon",
 "name": "Cinnabon",
 "wikidata": "Q1092539",
@@ -875,11 +868,11 @@
 "count": 16
 },
 {
-"id": "q110278626",
-"name": "Брынза",
-"wikidata": "Q110278626",
-"color": "#4363d8",
-"count": 15
+"id": "thirdwavecoffeeroastersw",
+"name": "Third Wave Coffee Roasters",
+"wikidata": "Q7785004",
+"color": "#e6194b",
+"count": 16
 },
 {
 "id": "juliusmeinl",
@@ -896,11 +889,11 @@
 "count": 15
 },
 {
-"id": "cukierniasowa",
-"name": "Cukiernia Sowa",
-"wikidata": "Q113232449",
-"color": "#808000",
-"count": 14
+"id": "q110278626",
+"name": "Брынза",
+"wikidata": "Q110278626",
+"color": "#4363d8",
+"count": 15
 },
 {
 "id": "coffeehouse",
@@ -917,18 +910,18 @@
 "count": 14
 },
 {
+"id": "cukierniasowa",
+"name": "Cukiernia Sowa",
+"wikidata": "Q113232449",
+"color": "#808000",
+"count": 14
+},
+{
 "id": "martinauer",
 "name": "Martin Auer",
 "wikidata": "Q55523880",
 "color": "#f58231",
 "count": 13
-},
-{
-"id": "faborit",
-"name": "Faborit",
-"wikidata": "Q134499716",
-"color": "#f032e6",
-"count": 12
 },
 {
 "id": "baguette",
@@ -945,6 +938,13 @@
 "count": 12
 },
 {
+"id": "faborit",
+"name": "Faborit",
+"wikidata": "Q134499716",
+"color": "#f032e6",
+"count": 12
+},
+{
 "id": "goracopolecam",
 "name": "Gorąco Polecam",
 "wikidata": "Q113228125",
@@ -952,17 +952,17 @@
 "count": 11
 },
 {
-"id": "apadariaportuguesa",
-"name": "A Padaria Portuguesa",
-"wikidata": "Q113951278",
-"color": "#911eb4",
-"count": 10
-},
-{
 "id": "chocolatecompany",
 "name": "Chocolate Company",
 "wikidata": "Q108926938",
 "color": "#000075",
+"count": 10
+},
+{
+"id": "apadariaportuguesa",
+"name": "A Padaria Portuguesa",
+"wikidata": "Q113951278",
+"color": "#911eb4",
 "count": 10
 },
 {
@@ -994,6 +994,27 @@
 "count": 9
 },
 {
+"id": "admiralsportwetten",
+"name": "Admiral Sportwetten",
+"wikidata": "Q359138",
+"color": "#911eb4",
+"count": 8
+},
+{
+"id": "honeymoondessert",
+"name": "Honeymoon Dessert",
+"wikidata": "Q11326608",
+"color": "#f032e6",
+"count": 8
+},
+{
+"id": "ladonuteria",
+"name": "La Donuteria",
+"wikidata": "Q136734522",
+"color": "#469990",
+"count": 8
+},
+{
 "id": "halfmillion",
 "name": "Half Million",
 "wikidata": "Q108537438",
@@ -1008,27 +1029,6 @@
 "count": 8
 },
 {
-"id": "shakespearecoffeebistro",
-"name": "Shakespeare Coffee & Bistro",
-"wikidata": "Q119561507",
-"color": "#9a6324",
-"count": 8
-},
-{
-"id": "ladonuteria",
-"name": "La Donuteria",
-"wikidata": "Q136734522",
-"color": "#469990",
-"count": 8
-},
-{
-"id": "admiralsportwetten",
-"name": "Admiral Sportwetten",
-"wikidata": "Q359138",
-"color": "#911eb4",
-"count": 8
-},
-{
 "id": "brodsalt",
 "name": "Bröd & Salt",
 "wikidata": "Q131369998",
@@ -1036,11 +1036,18 @@
 "count": 8
 },
 {
-"id": "honeymoondessert",
-"name": "Honeymoon Dessert",
-"wikidata": "Q11326608",
-"color": "#f032e6",
+"id": "shakespearecoffeebistro",
+"name": "Shakespeare Coffee & Bistro",
+"wikidata": "Q119561507",
+"color": "#9a6324",
 "count": 8
+},
+{
+"id": "anker",
+"name": "Anker",
+"wikidata": "Q557116",
+"color": "#469990",
+"count": 7
 },
 {
 "id": "castano",
@@ -1064,17 +1071,52 @@
 "count": 7
 },
 {
-"id": "anker",
-"name": "Anker",
-"wikidata": "Q557116",
-"color": "#469990",
-"count": 7
+"id": "derbackerruetz",
+"name": "Der Bäcker Ruetz",
+"wikidata": "Q108266694",
+"color": "#6b8e23",
+"count": 6
 },
 {
 "id": "duckbillcookiescoffee",
 "name": "DuckBill Cookies & Coffee",
 "wikidata": "Q110015928",
 "color": "#1b998b",
+"count": 6
+},
+{
+"id": "boheme",
+"name": "Boheme",
+"wikidata": "Q140089658",
+"color": "#911eb4",
+"count": 6
+},
+{
+"id": "abc",
+"name": "ABC",
+"wikidata": "Q10397504",
+"color": "#000075",
+"count": 6
+},
+{
+"id": "diroma",
+"name": "Di Roma",
+"wikidata": "Q131469959",
+"color": "#42d4f4",
+"count": 6
+},
+{
+"id": "simitcidunyas",
+"name": "Simitçi Dünyası",
+"wikidata": "Q130348829",
+"color": "#1b998b",
+"count": 6
+},
+{
+"id": "blikle",
+"name": "Blikle",
+"wikidata": "Q9174325",
+"color": "#b8336a",
 "count": 6
 },
 {
@@ -1092,52 +1134,10 @@
 "count": 6
 },
 {
-"id": "simitcidunyas",
-"name": "Simitçi Dünyası",
-"wikidata": "Q130348829",
-"color": "#1b998b",
-"count": 6
-},
-{
-"id": "diroma",
-"name": "Di Roma",
-"wikidata": "Q131469959",
-"color": "#42d4f4",
-"count": 6
-},
-{
-"id": "boheme",
-"name": "Boheme",
-"wikidata": "Q140089658",
-"color": "#911eb4",
-"count": 6
-},
-{
-"id": "derbackerruetz",
-"name": "Der Bäcker Ruetz",
-"wikidata": "Q108266694",
-"color": "#6b8e23",
-"count": 6
-},
-{
-"id": "blikle",
-"name": "Blikle",
-"wikidata": "Q9174325",
-"color": "#b8336a",
-"count": 6
-},
-{
 "id": "tanker",
 "name": "Tanker",
 "wikidata": "Q132157518",
 "color": "#e6194b",
-"count": 6
-},
-{
-"id": "abc",
-"name": "ABC",
-"wikidata": "Q10397504",
-"color": "#000075",
 "count": 6
 },
 {
@@ -1162,10 +1162,10 @@
 "count": 6
 },
 {
-"id": "pellini",
-"name": "Pellini",
-"wikidata": "Q119560268",
-"color": "#d7263d",
+"id": "globus",
+"name": "Globus",
+"wikidata": "Q457503",
+"color": "#3f88c5",
 "count": 5
 },
 {
@@ -1190,25 +1190,11 @@
 "count": 5
 },
 {
-"id": "globus",
-"name": "Globus",
-"wikidata": "Q457503",
-"color": "#3f88c5",
+"id": "pellini",
+"name": "Pellini",
+"wikidata": "Q119560268",
+"color": "#d7263d",
 "count": 5
-},
-{
-"id": "leonidas",
-"name": "Leonidas",
-"wikidata": "Q80335",
-"color": "#f032e6",
-"count": 4
-},
-{
-"id": "bluetokaicoffeeroastersw",
-"name": "Blue Tokai Coffee Roasters",
-"wikidata": "Q124374362",
-"color": "#42d4f4",
-"count": 4
 },
 {
 "id": "briochedoree",
@@ -1232,17 +1218,10 @@
 "count": 4
 },
 {
-"id": "ezitismigla",
-"name": "Ezītis miglā",
-"wikidata": "Q138819298",
+"id": "leonidas",
+"name": "Leonidas",
+"wikidata": "Q80335",
 "color": "#f032e6",
-"count": 4
-},
-{
-"id": "q4455593",
-"name": "Теремок",
-"wikidata": "Q4455593",
-"color": "#b8336a",
 "count": 4
 },
 {
@@ -1260,52 +1239,31 @@
 "count": 4
 },
 {
-"id": "panishop",
-"name": "Panishop",
-"wikidata": "Q108472015",
-"color": "#c56a3a",
-"count": 3
+"id": "bluetokaicoffeeroastersw",
+"name": "Blue Tokai Coffee Roasters",
+"wikidata": "Q124374362",
+"color": "#42d4f4",
+"count": 4
 },
 {
-"id": "panpaya",
-"name": "Pan Pa' Ya!",
-"wikidata": "Q131744932",
-"color": "#800000",
-"count": 3
+"id": "ezitismigla",
+"name": "Ezītis miglā",
+"wikidata": "Q138819298",
+"color": "#f032e6",
+"count": 4
+},
+{
+"id": "q4455593",
+"name": "Теремок",
+"wikidata": "Q4455593",
+"color": "#b8336a",
+"count": 4
 },
 {
 "id": "q118347431",
 "name": "Տաշիր Պիցցա",
 "wikidata": "Q118347431",
 "color": "#42d4f4",
-"count": 3
-},
-{
-"id": "viena",
-"name": "Viena",
-"wikidata": "Q11954717",
-"color": "#3f88c5",
-"count": 3
-},
-{
-"id": "odinfoodcafe",
-"name": "Odin Foodcafé",
-"wikidata": "Q133457369",
-"color": "#469990",
-"count": 3
-},
-{
-"id": "flocafe",
-"name": "Flocafé",
-"wikidata": "Q5459945",
-"color": "#7d5ba6",
-"count": 3
-},
-{
-"id": "biltema",
-"name": "Biltema",
-"wikidata": "Q3355552",
-"color": "#9a6324",
 "count": 3
 },
 {
@@ -1316,10 +1274,45 @@
 "count": 3
 },
 {
-"id": "lipotipekseg",
-"name": "Lipóti Pékség",
-"wikidata": "Q128245525",
-"color": "#d7263d",
+"id": "cacaushow",
+"name": "Cacau Show",
+"wikidata": "Q9671713",
+"color": "#3cb44b",
+"count": 3
+},
+{
+"id": "q96323645",
+"name": "味多美",
+"wikidata": "Q96323645",
+"color": "#4363d8",
+"count": 3
+},
+{
+"id": "panpaya",
+"name": "Pan Pa' Ya!",
+"wikidata": "Q131744932",
+"color": "#800000",
+"count": 3
+},
+{
+"id": "biltema",
+"name": "Biltema",
+"wikidata": "Q3355552",
+"color": "#9a6324",
+"count": 3
+},
+{
+"id": "panishop",
+"name": "Panishop",
+"wikidata": "Q108472015",
+"color": "#c56a3a",
+"count": 3
+},
+{
+"id": "viena",
+"name": "Viena",
+"wikidata": "Q11954717",
+"color": "#3f88c5",
 "count": 3
 },
 {
@@ -1337,24 +1330,31 @@
 "count": 3
 },
 {
+"id": "lipotipekseg",
+"name": "Lipóti Pékség",
+"wikidata": "Q128245525",
+"color": "#d7263d",
+"count": 3
+},
+{
+"id": "odinfoodcafe",
+"name": "Odin Foodcafé",
+"wikidata": "Q133457369",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "flocafe",
+"name": "Flocafé",
+"wikidata": "Q5459945",
+"color": "#7d5ba6",
+"count": 3
+},
+{
 "id": "brodsaltw",
 "name": "Bröd & Salt",
 "wikidata": "Q124048835",
 "color": "#f032e6",
-"count": 3
-},
-{
-"id": "q96323645",
-"name": "味多美",
-"wikidata": "Q96323645",
-"color": "#4363d8",
-"count": 3
-},
-{
-"id": "cacaushow",
-"name": "Cacau Show",
-"wikidata": "Q9671713",
-"color": "#3cb44b",
 "count": 3
 }
 ]

@@ -511,21 +511,6 @@
 "count": 4
 },
 {
-"id": "ljp6e114e60",
-"name": "よつば珈琲",
-"color": "#fabed4",
-"local": true,
-"count": 4,
-"logo": "/logos/ljp6e114e60.png"
-},
-{
-"id": "ljp673c17c4",
-"name": "コーヒーハウス コスモ",
-"color": "#42d4f4",
-"local": true,
-"count": 4
-},
-{
 "id": "ljpba6cd3e9",
 "name": "カフェ シュシュ",
 "color": "#469990",
@@ -579,13 +564,6 @@
 "id": "ljpb3d272c7",
 "name": "カフェラミル",
 "color": "#e6beff",
-"local": true,
-"count": 4
-},
-{
-"id": "ljp98f18cb1",
-"name": "カフェ三番館",
-"color": "#dcbeff",
 "local": true,
 "count": 4
 },

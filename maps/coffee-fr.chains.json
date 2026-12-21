@@ -4,7 +4,7 @@
 "name": "Starbucks",
 "wikidata": "Q37158",
 "color": "#00704a",
-"count": 254,
+"count": 252,
 "logo": "/logos/starbucks.png"
 },
 {
@@ -41,7 +41,8 @@
 "name": "Cotti Coffee 库迪咖啡",
 "wikidata": "Q123370986",
 "color": "#3cb44b",
-"count": 14
+"count": 14,
+"logo": "/logos/cotticoffee.png"
 },
 {
 "id": "lfrnoir",
@@ -99,12 +100,12 @@
 "logo": "/logos/lfrlescomptoirsthecafe.png"
 },
 {
-"id": "lfrloutsatorrefacteur",
-"name": "Loutsa Torréfacteur",
-"color": "#bfef45",
+"id": "lfrloutsa",
+"name": "Loutsa",
+"color": "#2f4f4f",
 "local": true,
 "count": 7,
-"logo": "/logos/lfrloutsatorrefacteur.png"
+"logo": "/logos/lfrloutsa.png"
 },
 {
 "id": "mccafe",
@@ -123,9 +124,9 @@
 "logo": "/logos/lfrlaroutedesaromes.png"
 },
 {
-"id": "lfrlatte",
-"name": "Latte",
-"color": "#3cb44b",
+"id": "lfrlatteclub",
+"name": "Latte Club",
+"color": "#911eb4",
 "local": true,
 "count": 6
 },
@@ -249,8 +250,8 @@
 "count": 3
 },
 {
-"id": "lfrlafabrique",
-"name": "La Fabrique",
+"id": "lfrlafabriqueducafe",
+"name": "La Fabrique du Café",
 "color": "#42d4f4",
 "local": true,
 "count": 3
@@ -310,19 +311,20 @@
 "logo": "/logos/lfrtorrefactionnoailles.png"
 },
 {
-"id": "lfrwhitecoffee",
-"name": "White Coffee",
-"color": "#3cb44b",
+"id": "lfrwhite",
+"name": "white",
+"color": "#469990",
 "local": true,
 "count": 3,
-"logo": "/logos/lfrwhitecoffee.png"
+"logo": "/logos/lfrwhite.png"
 },
 {
 "id": "arabica",
 "name": "% Arabica",
 "wikidata": "Q107639197",
 "color": "#f032e6",
-"count": 3
+"count": 3,
+"logo": "/logos/arabica.png"
 },
 {
 "id": "feuillette",
@@ -336,13 +338,6 @@
 "name": "Coffee Time",
 "wikidata": "Q5140932",
 "color": "#c56a3a",
-"count": 3
-},
-{
-"id": "costa",
-"name": "Costa",
-"wikidata": "Q608845",
-"color": "#6d1f37",
 "count": 3
 }
 ]

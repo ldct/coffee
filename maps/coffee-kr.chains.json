@@ -382,6 +382,12 @@
 "count": 6
 },
 {
+"id": "terarosa",
+"name": "Terarosa",
+"color": "#4a6b3a",
+"count": 6
+},
+{
 "id": "lkr145753e3",
 "name": "커피플라워",
 "color": "#e6194b",
@@ -533,13 +539,6 @@
 "count": 4
 },
 {
-"id": "lkr321d98de",
-"name": "테라로사커피",
-"color": "#e6194b",
-"local": true,
-"count": 4
-},
-{
 "id": "lkra920066d",
 "name": "프롬하츠커피",
 "color": "#f58231",
@@ -547,16 +546,9 @@
 "count": 4
 },
 {
-"id": "lkr8ad927c7",
-"name": "해머스미스커피컴퍼니",
-"color": "#aaffc3",
-"local": true,
-"count": 4
-},
-{
-"id": "lkr52df9f7b",
-"name": "커피허브",
-"color": "#42d4f4",
+"id": "lkr57d2cb37",
+"name": "해머스미스커피",
+"color": "#bfef45",
 "local": true,
 "count": 4
 },

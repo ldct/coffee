@@ -1,5 +1,5 @@
 """Country-level chain tallies for every country except the detailed ones in countries.py (for France only the metropolitan part).
-Input: data/rg_world/ (extract_world.py), Natural Earth admin-0 countries, the NSI brand lists.
+Input: the POI master data/pois/ (build_pois.py), Natural Earth admin-0 countries, the NSI brand lists.
 Output: web/coffee/world.json = {chains: [chains not already in web/coffee/chains.json],
                                  countries: FeatureCollection, properties {name, n, counts: [[chain id, k], ...]}}
 Run after build_combined.py. Hand fixes (colours, names, ignored brands) in maps/coffee-world.overrides.json.
@@ -44,9 +44,12 @@ for cc in COUNTRIES: MERGE.update(json.load(open(f"maps/coffee-{cc}.overrides.js
 MERGE.update(ov.get("merge", {}))
 
 # --- coffee places
-df = duckdb.sql(r"""
+df = duckdb.sql(rf"""
 WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz
-           FROM 'data/rg_world/*.parquet' WHERE lon IS NOT NULL)
+           FROM read_parquet('data/pois/*/*.parquet', hive_partitioning=true) WHERE lon IS NOT NULL
+             AND cc NOT IN ({",".join(f"'{c}'" for c in COUNTRIES)}) AND cc NOT LIKE '%-x'   -- not in a detailed map, nor an outlying part of one
+             AND (amenity = 'cafe' OR coalesce(shop,'') LIKE '%coffee%'      -- fast food / restaurants only if tagged coffee_shop or branded
+                  OR (amenity IN ('fast_food','restaurant') AND (list_contains(coalesce(cuisine, []), 'coffee_shop') OR brand IS NOT NULL OR "brand:wikidata" IS NOT NULL))))
 SELECT nm AS name, brand, split_part("brand:wikidata", ';', 1) AS qid, amenity, shop, lon, lat,
        (amenity IN ('fast_food','restaurant') AND NOT list_contains(cz,'coffee_shop')) AS needs_chain FROM r
 WHERE ((amenity = 'cafe' AND NOT (list_has_any(cz, ['bubble_tea','ice_cream','frozen_yogurt','tea','juice']) AND NOT list_contains(cz,'coffee_shop')))

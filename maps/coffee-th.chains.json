@@ -187,13 +187,6 @@
 "logo": "/logos/lthgattacafe.png"
 },
 {
-"id": "lthmarincoffee",
-"name": "Marin Coffee",
-"color": "#aaffc3",
-"local": true,
-"count": 4
-},
-{
 "id": "lthacocoahigh",
 "name": "Acocoa High",
 "color": "#42d4f4",
@@ -208,9 +201,9 @@
 "count": 3
 },
 {
-"id": "lthbikecoffee",
-"name": "Bike coffee",
-"color": "#bfef45",
+"id": "lthbikecafe",
+"name": "Bike Cafe",
+"color": "#808000",
 "local": true,
 "count": 3
 },
@@ -222,9 +215,9 @@
 "count": 3
 },
 {
-"id": "lthcraftespressoclub",
-"name": "Craft Espresso Club",
-"color": "#aaffc3",
+"id": "lthcrafthousecafe",
+"name": "Craft House Cafe",
+"color": "#42d4f4",
 "local": true,
 "count": 3
 },
@@ -253,6 +246,13 @@
 "id": "lthlabaguette",
 "name": "La Baguette",
 "color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lthmarincoffee",
+"name": "Marin Coffee",
+"color": "#aaffc3",
 "local": true,
 "count": 3
 },

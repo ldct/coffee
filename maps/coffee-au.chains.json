@@ -143,7 +143,8 @@
 "name": "Cotti Coffee",
 "wikidata": "Q123370986",
 "color": "#0033a0",
-"count": 14
+"count": 14,
+"logo": "/logos/cotticoffee.png"
 },
 {
 "id": "laumerlocoffee",
@@ -339,12 +340,12 @@
 "logo": "/logos/laupeoplescoffee.png"
 },
 {
-"id": "laustalicanteen",
-"name": "St Ali Canteen",
-"color": "#6b8e23",
+"id": "laustali",
+"name": "ST. Ali",
+"color": "#a9a9a9",
 "local": true,
 "count": 5,
-"logo": "/logos/laustalicanteen.png"
+"logo": "/logos/laustali.png"
 },
 {
 "id": "lau9grams",
@@ -419,12 +420,12 @@
 "logo": "/logos/lauwhiterabbit.png"
 },
 {
-"id": "laubarrioroastery",
-"name": "Barrio Roastery",
-"color": "#c56a3a",
+"id": "laubarriocafe",
+"name": "Barrio Cafe",
+"color": "#f58231",
 "local": true,
 "count": 3,
-"logo": "/logos/laubarrioroastery.png"
+"logo": "/logos/laubarriocafe.png"
 },
 {
 "id": "laulittlebangespresso",

@@ -4,7 +4,7 @@
 "name": "Starbucks",
 "wikidata": "Q37158",
 "color": "#00704a",
-"count": 526,
+"count": 524,
 "logo": "/logos/starbucks.png"
 },
 {
@@ -186,7 +186,7 @@
 },
 {
 "id": "lmxboicotcafe",
-"name": "Boicot Café",
+"name": "Boicot café",
 "color": "#a9a9a9",
 "local": true,
 "count": 4,
@@ -242,14 +242,6 @@
 "count": 4
 },
 {
-"id": "dunkin",
-"name": "Dunkin'",
-"wikidata": "Q847743",
-"color": "#e11383",
-"count": 4,
-"logo": "/logos/dunkin.png"
-},
-{
 "id": "lmxamaia",
 "name": "Amaia",
 "color": "#aaffc3",
@@ -271,12 +263,12 @@
 "count": 3
 },
 {
-"id": "lmxbluelunacafe",
-"name": "Blue Luna Café",
-"color": "#3cb44b",
+"id": "lmxbluelunacafeanddeli",
+"name": "Blue Luna Cafe & Deli",
+"color": "#2f4f4f",
 "local": true,
 "count": 3,
-"logo": "/logos/lmxbluelunacafe.png"
+"logo": "/logos/lmxbluelunacafeanddeli.png"
 },
 {
 "id": "lmxbrujula",
@@ -581,5 +573,13 @@
 "color": "#a6192e",
 "count": 3,
 "logo": "/logos/juanvaldezcafe.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 3,
+"logo": "/logos/dunkin.png"
 }
 ]

@@ -8,31 +8,21 @@ Background notes (performance, per-country decisions, how to add a country) are 
 
 ## Data
 
-The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest. It's spatially sorted into 514 row groups, so a region only needs a few of them. The scripts read just those row groups (and only the columns they need) with HTTP range requests rather than downloading the whole file or querying Overpass. The US is 96 row groups (about 213 MB), Japan 29 (79 MB), South Korea 11 (10 shared with Japan), Taiwan 8 (only one not shared with Japan, Korea or Thailand), France 104 (255 MB) and the UK 34 (13 shared with France, 49 MB for the rest); Ireland's 9 are all shared with the UK. Germany is 92 (38 shared with France, 129 MB for the rest). Australia is 14 (30 MB) and New Zealand 6, 4 of them shared with Australia (the Chatham Islands, across the antimeridian, add two). Thailand is 10 (two shared, 16 MB), the Philippines 9 (six shared, 8 MB). Malaysia's 6 are all shared with Thailand and the Philippines. Canada's 44 row groups are all shared with the US, and Mexico needs only 4 more than the US (10 MB); `extract_rowgroups.py` hard-links row groups another country already has.
+The shops come from [Layercake](https://layercake.openstreetmap.us/)'s `pois.parquet`, a 4.4 GiB GeoParquet extract of OpenStreetMap points of interest in 514 spatially sorted row groups. `extract_pois.py` reads the 12 columns the maps use from every row group with HTTP range requests (about 450 MB fetched, 1.6 GB on disk in `data/rg/`, which can be deleted afterwards), and `build_pois.py` tags each POI with its country and writes the **POI master**: `data/pois/cc=XX/*.parquet`, 63M POIs in 256 countries, 1.3 GB, one folder per country. Every country's build reads its folder straight from there, e.g. `read_parquet('data/pois/cc=fr/*.parquet')`, so adding a country needs no download or database of its own. `q.py fr 'SELECT ...'` runs SQL over one country's POIs (`all` for the world).
+
+A POI's country is the detailed country (`countries.py`) whose own outline contains it, or contains it within ~500 m; otherwise the Natural Earth 10m country containing it or within ~5 km. The detailed countries' outlines take precedence because Natural Earth's borders are off by a few km along rivers. Parts of a detailed country its map leaves out get `CC-x` (e.g. `au-x` for the Cocos Islands); France's overseas départements get their own codes (`gf`, `gp`, `mq`, `re`, `yt`). Rerun `build_pois.py` (about 10 minutes) after adding a detailed country or changing an outline.
 
 `data/pois_meta.parquet` holds the file's footer metadata (bounding box and byte size of each row group), which is enough to work out what a region will cost before fetching anything.
 
 ## Building the coffee maps
 
-Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `ca`, `mx`, `jp`, `kr`, `tw`, `au`, `nz`, `th`, `ph`, `my`, `fr`, `gb`, `ie` or `de`. Per-country settings (bounding boxes, boundary files, what counts as a coffee shop, jump button and zoom) are in `countries.py`, whose order is the order of the combined map; hand fixes go in `maps/coffee-CC.overrides.json`. Adding a country means a `countries.py` entry plus its `maps/coffee-CC.*` files; the combine, world and page scripts read the list from there.
+Needs Python 3 with `pyarrow duckdb pandas shapely pyshp pillow cairosvg`, and tippecanoe. `CC` below is `us`, `ca`, `mx`, `jp`, `kr`, `tw`, `au`, `nz`, `th`, `ph`, `my`, `fr`, `gb`, `ie` or `de`. Per-country settings (outline and region boundary files, what counts as a coffee shop, jump button and zoom) are in `countries.py`, whose order is the order of the combined map; hand fixes go in `maps/coffee-CC.overrides.json`. Adding a country means a `countries.py` entry plus its `maps/coffee-CC.*` files; the combine, world and page scripts read the list from there.
 
 ```sh
-# 1. fetch every row group touching the country -> data/rg_CC/
-python extract_rowgroups.py us "-125,24.4,-66.9,49.4" "-170,51,-129.9,71.5" "-160.3,18.9,-154.8,22.3"
-python extract_rowgroups.py jp "128.5,30.9,146,45.6" "122.9,24,131.4,30.9" "141,24,142.4,27.8"
-python extract_rowgroups.py kr "124.5,33,131.0,38.7"
-python extract_rowgroups.py tw "119.2,21.8,122.1,25.4" "118.1,24.3,118.6,24.6" "119.8,25.9,120.6,26.4" "116.6,20.6,116.8,20.8"   # + Kinmen, Matsu, Pratas
-python extract_rowgroups.py au "112.9,-43.8,153.7,-10.0"
-python extract_rowgroups.py nz "166.3,-47.4,178.7,-34.3" "-176.9,-44.4,-176.1,-43.6"
-python extract_rowgroups.py th "97.3,5.6,105.7,20.5"
-python extract_rowgroups.py ph "116.9,4.5,126.7,21.2"
-python extract_rowgroups.py my "99.6,1.2,104.6,6.8" "109.5,0.8,119.3,7.4"   # Peninsular; Sabah, Sarawak, Labuan
-python extract_rowgroups.py fr "-5.3,41.3,9.7,51.2"
-python extract_rowgroups.py gb "-8.7,49.8,1.8,61"
-python extract_rowgroups.py ie "-10.7,51.3,-5.9,55.5"
-python extract_rowgroups.py de "5.8,47.2,15.1,55.1"
-python extract_rowgroups.py ca "-141.1,41.6,-52.5,83.2"
-python extract_rowgroups.py mx "-118.5,14.5,-86.7,32.8"
+# 1. the POI master: every POI's display columns (~450 MB fetched, a few minutes; data/rg/), tagged by country -> data/pois/cc=XX/
+#    (needs the boundary files below; rerun build_pois.py after adding a detailed country or changing an outline)
+python extract_pois.py
+python build_pois.py
 python prep_ca_boundary.py    # Canada's census divisions -> WGS84 GeoJSON clipped to land (needs pyogrio, pyproj)
 python prep_kr_boundary.py    # Korean si/gun/gu (KOSTAT 2018) with English labels -> data/boundary/kostat-KR-SGG2018.geojson
 python prep_tw_boundary.py    # Taiwanese townships/districts (geoBoundaries shapes, MOI English names) -> data/boundary/tw-townships.geojson
@@ -41,9 +31,6 @@ python prep_my_boundary.py    # Malaysian districts (geoBoundaries ADM2, Putraja
 python prep_au_nz_boundary.py # Australian LGAs (ABS) and NZ territorial authorities (Stats NZ, clipped to land) -> data/boundary/
 python prep_gb_ie_boundary.py # UK districts and Irish local authorities from the ONS / Tailte Éireann ArcGIS services -> data/boundary/
 python prep_de_boundary.py    # German Kreise (BKG VG250, land parts) with state labels -> data/boundary/bkg-DE-KRS-VG250.geojson
-
-# 2. clip to the country -> data/CC.duckdb
-python build_db.py CC
 
 # 3. pick out coffee shops, work out chains -> web/coffee-CC/{chains.json,points.bin,names.json}, data/coffee-CC.ndjson,
 #    then the regions for the low-zoom view -> web/coffee-CC/{counties.geojson,county.bin}
@@ -54,8 +41,7 @@ python build_regions.py CC
 #    counts and popup details (website, hours, cuisine; CC/details/) in web/coffee/CC/, region shapes as web/coffee/regions.pmtiles via tippecanoe, country outlines and totals
 #    for the world view) and data/coffee-all.ndjson (without the popup details), then the shop vector tiles
 python build_combined.py
-# 4b. every other country, country level only -> data/rg_world/ (~350 MB fetched, under a minute), web/coffee/world.json
-python extract_world.py
+# 4b. every other country, country level only, from the master -> web/coffee/world.json
 python build_world.py
 tippecanoe -o web/coffee/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
   --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-all.ndjson

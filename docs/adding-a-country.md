@@ -39,10 +39,15 @@ converts them. Put the result in `data/boundary/` (not in git) and note the sour
 
 ## 2. Get the shops
 
-    .venv/bin/python extract_rowgroups.py CC "W,S,E,N" ["W,S,E,N" ...]
+The POI master (`data/pois/`, see the README) already has every country, tagged with Natural Earth's borders:
+`.venv/bin/python q.py CC 'SELECT count(*) FROM pois'` should work straight away. Once the `countries.py`
+entry has an `outline` (step 3), rerun
 
-It prints how many row groups it needs (about 2.5 MB each) and hard-links any that another country already
-fetched. Canada needed nothing new because the US already had every row group touching it.
+    .venv/bin/python build_pois.py
+
+(about 10 minutes) so the country's own outline decides which POIs are its, rather than Natural Earth's 1:10m
+borders, which are off by a few km along rivers. Points Natural Earth puts in the country but the outline
+leaves out end up in `cc=CC-x`; check that folder isn't hiding a real part of the country.
 
 ## 3. The countries.py entry
 
@@ -68,7 +73,6 @@ whichever country is first in `countries.py`.
 
 ## 5. Build and iterate
 
-    .venv/bin/python build_db.py CC
     .venv/bin/python build_coffee.py CC
 
 `build_coffee.py` prints the top chains. This is where most of the time goes. Things to look for:
@@ -110,7 +114,7 @@ take the most common non-zero chain among its points (`county.bin` + `points.bin
 chain's colour. A quick PIL drawing is enough to spot a region that's coloured wrong, or a country that's
 all one colour because of a bad match.
 
-If you changed shared code (`build_coffee.py`, `build_db.py`), rebuild the countries it could affect and
+If you changed shared code (`build_coffee.py`, `build_pois.py`), rebuild the countries it could affect and
 compare their output before committing.
 
 ## 8. Commit

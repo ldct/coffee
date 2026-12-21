@@ -286,7 +286,8 @@
 "name": "Cotti Coffee 库迪咖啡",
 "wikidata": "Q123370986",
 "color": "#3cb44b",
-"count": 7
+"count": 7,
+"logo": "/logos/cotticoffee.png"
 },
 {
 "id": "robinsdonuts",
@@ -405,7 +406,7 @@
 },
 {
 "id": "lcatakefivecafe",
-"name": "Take Five Café",
+"name": "Take Five Cafe",
 "color": "#911eb4",
 "local": true,
 "count": 5,
@@ -450,12 +451,12 @@
 "count": 4
 },
 {
-"id": "lcablackcatcafe",
-"name": "Black Cat Cafe",
+"id": "lcablackcatcoffee",
+"name": "Black Cat Coffee",
 "color": "#42d4f4",
 "local": true,
 "count": 4,
-"logo": "/logos/lcablackcatcafe.png"
+"logo": "/logos/lcablackcatcoffee.png"
 },
 {
 "id": "lcabrightjenny",
@@ -590,9 +591,9 @@
 "logo": "/logos/lcamonogramcoffee.png"
 },
 {
-"id": "lcapigeoncafeandbar",
-"name": "Pigeon Café & Bar",
-"color": "#c56a3a",
+"id": "lcapigeoncoffee",
+"name": "Pigeon Coffee",
+"color": "#bfef45",
 "local": true,
 "count": 4
 },
@@ -643,12 +644,12 @@
 "logo": "/logos/lcatwiggscoffeeroasters.png"
 },
 {
-"id": "lcazaza",
-"name": "Zaza",
-"color": "#911eb4",
+"id": "lcazazaespressobar",
+"name": "Zaza Espresso Bar",
+"color": "#aaffc3",
 "local": true,
 "count": 4,
-"logo": "/logos/lcazaza.png"
+"logo": "/logos/lcazazaespressobar.png"
 },
 {
 "id": "thecoffee",
@@ -813,12 +814,12 @@
 "count": 3
 },
 {
-"id": "lcacravingsbistro",
-"name": "Cravings Bistro",
+"id": "lcacravingscoffee",
+"name": "Cravings Coffee",
 "color": "#808000",
 "local": true,
 "count": 3,
-"logo": "/logos/lcacravingsbistro.png"
+"logo": "/logos/lcacravingscoffee.png"
 },
 {
 "id": "lcacredocoffee",
@@ -882,15 +883,15 @@
 "logo": "/logos/lcahailedcoffee.png"
 },
 {
-"id": "lcahighergroundcafe",
-"name": "Higher Ground Café",
-"color": "#4363d8",
+"id": "lcahigherground",
+"name": "Higher Ground",
+"color": "#bfef45",
 "local": true,
 "count": 3
 },
 {
 "id": "lcahinnawibros",
-"name": "Hinnawi Bros.",
+"name": "Hinnawi Bros",
 "color": "#000075",
 "local": true,
 "count": 3,
@@ -921,19 +922,19 @@
 },
 {
 "id": "lcalaforet",
-"name": "La Forêt",
+"name": "La foret",
 "color": "#4363d8",
 "local": true,
 "count": 3,
 "logo": "/logos/lcalaforet.png"
 },
 {
-"id": "lcalerudit",
-"name": "L‘erudit",
-"color": "#ffd8b1",
+"id": "lcaleruditcafe",
+"name": "L'érudit Café",
+"color": "#6b8e23",
 "local": true,
 "count": 3,
-"logo": "/logos/lcalerudit.png"
+"logo": "/logos/lcaleruditcafe.png"
 },
 {
 "id": "lcalittlevictoriescoffee",
@@ -1011,12 +1012,12 @@
 "count": 3
 },
 {
-"id": "lcaqueenbeanscoffeehouse",
-"name": "Queen Beans Coffee House",
-"color": "#808000",
+"id": "lcaqueenbeancoffeeroasters",
+"name": "Queen Bean Coffee Roasters",
+"color": "#e6194b",
 "local": true,
 "count": 3,
-"logo": "/logos/lcaqueenbeanscoffeehouse.png"
+"logo": "/logos/lcaqueenbeancoffeeroasters.png"
 },
 {
 "id": "lcarailtowncafe",

@@ -4,7 +4,7 @@
 "name": "Costa",
 "wikidata": "Q608845",
 "color": "#6d1f37",
-"count": 127,
+"count": 126,
 "logo": "/logos/costa.png"
 },
 {
@@ -219,7 +219,7 @@
 },
 {
 "id": "liebbscoffeeandmuffins",
-"name": "BBs Coffee & Muffins",
+"name": "BBs Coffee and Muffins",
 "color": "#ffd8b1",
 "local": true,
 "count": 3

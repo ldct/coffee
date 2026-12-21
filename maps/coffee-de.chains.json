@@ -353,9 +353,9 @@
 "logo": "/logos/ldemaxim.png"
 },
 {
-"id": "ldeneuesschwarzkaffeebar",
-"name": "Neues Schwarz Kaffeebar",
-"color": "#2f4f4f",
+"id": "ldeneuesschwarz",
+"name": "Neues Schwarz",
+"color": "#000075",
 "local": true,
 "count": 4
 },
@@ -483,12 +483,12 @@
 "count": 3
 },
 {
-"id": "ldekava",
-"name": "KAVA",
-"color": "#e6beff",
+"id": "ldekavacoffeekitchen",
+"name": "Kava Coffee Kitchen",
+"color": "#dcbeff",
 "local": true,
 "count": 3,
-"logo": "/logos/ldekava.png"
+"logo": "/logos/ldekavacoffeekitchen.png"
 },
 {
 "id": "ldekiezkaffeekraft",
@@ -559,12 +559,12 @@
 "logo": "/logos/lderoestbar.png"
 },
 {
-"id": "lderoststattecafe",
-"name": "Röststätte Café",
-"color": "#dcbeff",
+"id": "lderoststatte",
+"name": "Röststätte",
+"color": "#9a6324",
 "local": true,
 "count": 3,
-"logo": "/logos/lderoststattecafe.png"
+"logo": "/logos/lderoststatte.png"
 },
 {
 "id": "ldesundays",

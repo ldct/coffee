@@ -104,6 +104,12 @@ Not user-facing, but useful when planning a rebuild:
 
 - `build_world.py` takes about a minute. `fetch_logos.py` takes 1 to 2 minutes per country. tippecanoe takes
   20 to 60 seconds.
-- `data/` is 4.6 GB (mostly the row groups and the DuckDB files), `.rangecache/` another 0.6 GB. The VM has a
-  25 GB disk. Raw boundary downloads can be large (the Philippines files were 500 MB each); the prep scripts
-  re-download them if missing, so they can be deleted once the prepared GeoJSON exists.
+- `data/` is 3.6 GB with the raw row groups deleted: the POI master `data/pois/` 1.3 GB (all 63M POIs, any
+  country), boundaries 0.7 GB, the rest build outputs. It used to be 7.4 GB for 15 countries, when each country had
+  its own row groups and DuckDB copy (France alone 0.8 GB). Adding a country now costs no disk beyond its boundary
+  files. The VM has a 25 GB disk. Raw boundary downloads can be large (the Philippines files were 500 MB each); the
+  prep scripts re-download them if missing, so they can be deleted once the prepared GeoJSON exists.
+- `build_pois.py` takes about 9 minutes for the whole world on 2 cores: 63M point-in-country tests, mostly in row
+  groups along coasts and borders (detailed countries' interiors are assigned by whole 0.25° grid cells). The
+  detailed countries' merged outlines are cached in `data/outlines.pkl`. `build_coffee.py` reads its country from
+  the master in 1 to 16 seconds.

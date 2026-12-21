@@ -12,3 +12,9 @@ data/nsi/
 serve/coffeeserve
 web/**/*.br
 web/**/*.gz
+data/rg/
+data/pois/
+data/pois-tmp/
+.rangecache-pois/
+data/pois-new/
+data/outlines.pkl

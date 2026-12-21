@@ -40,8 +40,10 @@ if UNI:
         s = re.sub(r"\s+", " ", s).strip()
         return re.sub(rf"^({NAME_PRE}) (?=\S)", "", s) if NAME_PRE else s
 
-con = duckdb.connect(f"data/{cc}.duckdb", read_only=True)
+con = duckdb.connect()            # the country's POIs from the master (build_pois.py), loaded into memory once
+con.execute(f"CREATE TABLE pois AS SELECT * FROM read_parquet('data/pois/cc={cc}/*.parquet', hive_partitioning=false)")
 df = con.sql(C["select"], params=[ov["exclude_re"]]).df()
+df = df.sort_values(["type", "id"], kind="stable").reset_index(drop=True)   # deterministic: ties (most common name) don't depend on storage order
 for c in ["name","brand","qid","amenity","shop","cuisine","opening_hours","website"]: df[c] = df[c].astype(object).where(df[c].notna(), None)
 print(len(df), "coffee places")
 
@@ -127,8 +129,10 @@ g["clu"] = [clustered(rest[rest.k == k]) for k in g.index]
 local = g[(g.clu >= 0.6) | ((g.sdlat < 1.5) & (g.sdlon < 1.5))]
 local = local[[not set(k.split()) <= GENERIC and (len(k) >= 4 or (UNI and len(k) >= 2 and not k.isascii())) and k not in NOT_CHAINS for k in local.index]]
 if ov.get("local_require_re"):  # e.g. Japan: only names that look like a coffee brand ("…珈琲"), not kissaten names like "フレンド"
-    top_name = rest.groupby("k").name.agg(lambda x: collections.Counter(x).most_common(1)[0][0])
-    local = local[[bool(re.search(ov["local_require_re"], top_name[k], re.I)) for k in local.index]]
+    def top_names(x):          # every name tied for most common (all of them must match, so ties don't depend on row order)
+        c = collections.Counter(x); m = max(c.values()); return [n for n, k in c.items() if k == m]
+    top = rest.groupby("k").name.agg(top_names)
+    local = local[[all(re.search(ov["local_require_re"], n, re.I) for n in top[k]) for k in local.index]]
 if ov.get("local_require_shared"):  # e.g. UK: "Sam's Cafe" repeats everywhere; a chain needs >= 2 places (and 20%) with the same brand tag or website domain
     def dom(w): return re.sub(r"^(https?://)?(www\.)?", "", w.lower()).split("/")[0] if isinstance(w, str) and w else None
     def shared(sub):

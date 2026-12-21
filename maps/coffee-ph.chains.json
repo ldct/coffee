@@ -44,7 +44,8 @@
 "name": "ZUS Coffee",
 "wikidata": "Q110811473",
 "color": "#1a237e",
-"count": 52
+"count": 52,
+"logo": "/logos/zuscoffee.png"
 },
 {
 "id": "seattlesbestcoffee",
@@ -273,9 +274,9 @@
 "count": 4
 },
 {
-"id": "lphcaffeinatedandco",
-"name": "CAFFEINATED & CO.",
-"color": "#6b8e23",
+"id": "lphcaffeinated",
+"name": "Caffeinated",
+"color": "#e6194b",
 "local": true,
 "count": 4
 },
@@ -294,9 +295,9 @@
 "count": 4
 },
 {
-"id": "lphcoopers",
-"name": "Cooper's",
-"color": "#a9a9a9",
+"id": "lphcooperscoffeehaus",
+"name": "Cooper's Coffee Haus",
+"color": "#e6194b",
 "local": true,
 "count": 4
 },
@@ -394,9 +395,9 @@
 "count": 3
 },
 {
-"id": "lphbitesandbrew",
-"name": "Bites & Brew",
-"color": "#e6194b",
+"id": "lphbitesbistro",
+"name": "Bites Bistro",
+"color": "#a9a9a9",
 "local": true,
 "count": 3
 },
@@ -478,15 +479,15 @@
 "count": 3
 },
 {
-"id": "lphcraftcoffeeroastery",
-"name": "Craft Coffee Roastery",
-"color": "#a9a9a9",
+"id": "lphcraftcoffee",
+"name": "Craft Coffee",
+"color": "#42d4f4",
 "local": true,
 "count": 3
 },
 {
 "id": "lphdaleachiouscafe",
-"name": "Daleachious cafe",
+"name": "Daleachious Café",
 "color": "#42d4f4",
 "local": true,
 "count": 3
@@ -591,9 +592,9 @@
 "count": 3
 },
 {
-"id": "lphnitro7coffeeandtea",
-"name": "Nitro 7 Coffee and Tea",
-"color": "#911eb4",
+"id": "lphnitro7coffeebar",
+"name": "Nitro 7 Coffee Bar",
+"color": "#aaffc3",
 "local": true,
 "count": 3
 },
@@ -642,7 +643,7 @@
 },
 {
 "id": "lphredbucks",
-"name": "Redbuck's",
+"name": "Redbucks",
 "color": "#e6194b",
 "local": true,
 "count": 3
@@ -669,9 +670,9 @@
 "count": 3
 },
 {
-"id": "lphstreetsidecoffee",
-"name": "Streetside Coffee",
-"color": "#808000",
+"id": "lphstreetsidecafeteria",
+"name": "Streetside Cafeteria",
+"color": "#000075",
 "local": true,
 "count": 3
 },
