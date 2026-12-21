@@ -400,9 +400,10 @@ function renderList(items, zoomIn) {   // a number (too many to list, or zoomIn:
   }));
 }
 q.addEventListener('input', () => { applyText(); update(); });
-if (CCS) {   // jump buttons: one per country
+if (CCS) {   // jump buttons: one per country (CFG.jump lists the ones to show, if not all)
   const nav = document.getElementById('jump');
-  nav.innerHTML = CCS.map(c => `<button data-cc="${c.cc}">${esc(c.short)}</button>`).join('');
+  const jump = CFG.jump ? CFG.jump.map(cc => CCS.find(c => c.cc === cc)).filter(Boolean) : CCS;
+  nav.innerHTML = jump.map(c => `<button data-cc="${c.cc}">${esc(c.short)}</button>`).join('');
   nav.querySelectorAll('button').forEach(b => b.onclick = () => { const c = CCS.find(c => c.cc === b.dataset.cc); if (map) map.flyTo({center: c.center, zoom: c.zoom}); });
 }
 document.getElementById('share-clear').onclick = () => { selected = null; update(); };

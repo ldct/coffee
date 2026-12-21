@@ -9,6 +9,7 @@ MAPS = {
                      "center": [103.82, 1.355], "zoom": 11, "placeholder": "Filter (e.g. Gong Cha)…", "theme": "#c99a6b"},
   "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": " · ".join(c["short"] for c in COUNTRIES),
              "center": COUNTRIES[0]["center"], "zoom": COUNTRIES[0]["zoom"], "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37",
+             "jump": ["us", "jp"],   # jump buttons in the toolbar (default: every country)
              "tiles": "coffee.pmtiles", "layer": "coffee", "regions": "regions.pmtiles",
              "countriesGeo": "countries.geojson", "countries": COUNTRIES, "worldMaxZoom": 2.5,
              "world": "world.json"},
