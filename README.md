@@ -59,9 +59,10 @@ python build_world.py
 tippecanoe -o web/coffee/coffee.pmtiles -f -l coffee -Z0 -z14 -r1 \
   --drop-densest-as-needed --extend-zooms-if-still-dropping -B 0 data/coffee-all.ndjson
 
-# 5. pages, then serve web/ with anything that supports range requests
+# 5. pages, precompressed copies (FILE.br, FILE.gz; ~1 minute), then serve web/ with anything that supports range requests
 python make_pages.py
-(cd serve && go build -o coffeeserve .) && serve/coffeeserve -addr :8000 -dir web   # keep-alive, Range, gzip
+python compress.py
+(cd serve && go build -o coffeeserve .) && serve/coffeeserve -addr :8000 -dir web   # keep-alive, Range, sends .br/.gz
 ```
 
 Files needed in `data/` (not in git):

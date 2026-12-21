@@ -9,3 +9,5 @@ data/fetch_us.log
 data/boundary/
 data/nsi/
 serve/coffeeserve
+web/**/*.br
+web/**/*.gz

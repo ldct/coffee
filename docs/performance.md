@@ -74,7 +74,9 @@ The JS heap is about 116 MB after load, most of it the 239k feature objects buil
    per country without changing the build much. Names could wait even longer: they're only needed for the list,
    which only appears once you zoom in or type a filter. Most visitors look at one or two countries, so this
    should cut the first load from ~10 MB to 1 to 3 MB.
-2. **Compress better.** Same files, no code changes in the page. Measured on the current files:
+2. ~~**Compress better.**~~ Done: `compress.py` writes `.br` (brotli -q 11) and `.gz` (gzip -9) next to each file, and
+   `coffeeserve` sends them when the client accepts them and they're at least as new as the file (otherwise it gzips on
+   the fly as before). Rerun `compress.py` after rebuilding anything. Measured on the files at the time:
 
    | File | BestSpeed (now) | gzip -9 | brotli -q 11 |
    |---|---|---|---|
@@ -82,9 +84,8 @@ The JS heap is about 116 MB after load, most of it the 239k feature objects buil
    | `names.json` | 3.4 MB | 2.9 MB | 2.3 MB |
    | `points.bin` | 1.9 MB | 1.4 MB | 1.1 MB |
 
-   Brotli would take the total from ~9.6 MB to ~5.6 MB. The simplest way is to precompress at build time
-   (`.br` and `.gz` next to each file) and have `coffeeserve` pick the right one, rather than compressing on
-   every request. Worth checking that the exe.dev proxy passes `Content-Encoding: br` through untouched.
+   Brotli takes the total from ~9.6 MB to ~5.6 MB. Browsers only ask for brotli over HTTPS, so on plain
+   `http://localhost` you get the `.gz` files.
 3. **Stop re-scanning everything on every frame.** Bucket shops into a coarse grid (or per country, using the
    point ranges) so the view test only looks at cells that overlap the view. Or, cheaper still, update the bar
    on every frame only when fewer than N shops are in view, and otherwise wait for `moveend`.
