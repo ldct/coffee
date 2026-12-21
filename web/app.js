@@ -298,7 +298,6 @@ function update() {
     const head = CC_IN_VIEW.length === 1 ? CC_IN_VIEW[0].cc : '';
     if (head !== lastHead) {
       lastHead = head;
-      document.getElementById('where').textContent = head ? CC_IN_VIEW[0].name : CFG.where;
       document.querySelectorAll('#jump button').forEach(b => b.classList.toggle('on', b.dataset.cc === head));
     }
   } else for (const st of STORES) { tally(st); total += st.vis; }

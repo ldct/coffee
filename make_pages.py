@@ -5,9 +5,9 @@ from countries import COUNTRIES as C
 COUNTRIES = [   # combined coffee map, in countries.py order (the page gets the data side from countries.geojson)
   {"cc": cc, "name": c["name"], **{k: c[k] for k in ("short", "center", "zoom", "aggMaxZoom", "regionNoun")}} for cc, c in C.items()]
 MAPS = {
-  "boba-singapore": {"site": "Boba Chain Map", "icon": "/boba.svg", "noun": "boba shop", "where": "Singapore",
+  "boba-singapore": {"site": "Boba Chain Map", "icon": "/boba.svg", "noun": "boba shop",
                      "center": [103.82, 1.355], "zoom": 11, "placeholder": "Filter (e.g. Gong Cha)…", "theme": "#c99a6b"},
-  "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop", "where": " · ".join(c["short"] for c in COUNTRIES),
+  "coffee": {"site": "Coffee Chain Map", "icon": "/coffee.svg", "noun": "coffee shop",
              "center": COUNTRIES[0]["center"], "zoom": COUNTRIES[0]["zoom"], "placeholder": "Filter (e.g. Dutch Bros, ドトール)…", "theme": "#6f4e37",
              "jump": ["us", "jp"],   # jump buttons in the toolbar (default: every country)
              "tiles": "coffee.pmtiles", "layer": "coffee", "regions": "regions.pmtiles",
@@ -20,7 +20,7 @@ import hashlib
 V = hashlib.sha1(b"".join(open(f"web/{f}", "rb").read() for f in ("app.js", "agg.js", "style.css"))).hexdigest()[:10]
 for slug, m in MAPS.items():
     html = T
-    for k, v in {"SITE": m["site"], "ICON": m["icon"], "WHERE": m["where"], "NOUN": m["noun"], "PLACEHOLDER": m["placeholder"],
+    for k, v in {"SITE": m["site"], "ICON": m["icon"], "NOUN": m["noun"], "PLACEHOLDER": m["placeholder"],
                  "THEME": m["theme"], "V": V, "CONFIG": json.dumps(m, ensure_ascii=False)}.items():
         html = html.replace("{{" + k + "}}", v)
     open(f"web/{slug}/index.html", "w").write(html)
