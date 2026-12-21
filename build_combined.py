@@ -114,7 +114,7 @@ json.dump({"type": "FeatureCollection", "features": countries}, open(f"{OUT}/cou
 for old in ("points.bin", "names.json", "counties.geojson", "county.bin"):   # the old all-at-once files
     for suf in ("", ".br", ".gz"):
         if os.path.exists(f"{OUT}/{old}{suf}"): os.remove(f"{OUT}/{old}{suf}")
-# region shapes as vector tiles: regions are only drawn from zoom 2.5 (worldMaxZoom) to 7 (the highest aggMaxZoom); every
+# region shapes as vector tiles: regions are only drawn from zoom 2.5 (worldMaxZoom) to 7 (Singapore: 10.5, overzoomed from 7); every
 # region must survive (it gets its colour by id), so no dropping; shared borders are simplified alike so neighbours don't gap
 subprocess.run(["tippecanoe", "-q", "-o", f"{OUT}/regions.pmtiles", "-f", "-l", "regions", "-Z2", "-z7", "--detect-shared-borders",
                 "--no-feature-limit", "--no-tile-size-limit", "data/regions-all.ndjson"], check=True)

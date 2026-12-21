@@ -186,7 +186,7 @@
 "name": "Pacific Coffee",
 "wikidata": "Q7122398",
 "color": "#3f88c5",
-"count": 88
+"count": 87
 },
 {
 "id": "coffeeberry",
@@ -194,13 +194,6 @@
 "wikidata": "Q115323784",
 "color": "#3f88c5",
 "count": 85
-},
-{
-"id": "toastbox",
-"name": "Toast Box",
-"wikidata": "Q100285490",
-"color": "#808000",
-"count": 84
 },
 {
 "id": "vivari",
@@ -243,13 +236,6 @@
 "wikidata": "Q115548758",
 "color": "#212121",
 "count": 78
-},
-{
-"id": "yakunkayatoast",
-"name": "Ya Kun Kaya Toast",
-"wikidata": "Q8046237",
-"color": "#2f4f4f",
-"count": 77
 },
 {
 "id": "q129419587",
@@ -530,13 +516,6 @@
 "wikidata": "Q123420280",
 "color": "#3f88c5",
 "count": 34
-},
-{
-"id": "forecoffee",
-"name": "Fore Coffee",
-"wikidata": "Q66424373",
-"color": "#d7263d",
-"count": 33
 },
 {
 "id": "zdraste",
@@ -1148,17 +1127,17 @@
 "count": 6
 },
 {
-"id": "nuhealthfood",
-"name": "Nü Health Food",
-"wikidata": "Q130400175",
-"color": "#800000",
-"count": 6
-},
-{
 "id": "torrador",
 "name": "Torrador",
 "wikidata": "Q116645762",
 "color": "#3f88c5",
+"count": 6
+},
+{
+"id": "nuhealthfood",
+"name": "Nü Health Food",
+"wikidata": "Q130400175",
+"color": "#800000",
 "count": 6
 },
 {
@@ -1316,17 +1295,17 @@
 "count": 3
 },
 {
-"id": "robertscoffee",
-"name": "Robert's Coffee",
-"wikidata": "Q1445337",
-"color": "#f58231",
-"count": 3
-},
-{
 "id": "neste",
 "name": "Neste",
 "wikidata": "Q616376",
 "color": "#b8336a",
+"count": 3
+},
+{
+"id": "robertscoffee",
+"name": "Robert's Coffee",
+"wikidata": "Q1445337",
+"color": "#f58231",
 "count": 3
 },
 {
@@ -1337,17 +1316,17 @@
 "count": 3
 },
 {
-"id": "odinfoodcafe",
-"name": "Odin Foodcafé",
-"wikidata": "Q133457369",
-"color": "#469990",
-"count": 3
-},
-{
 "id": "flocafe",
 "name": "Flocafé",
 "wikidata": "Q5459945",
 "color": "#7d5ba6",
+"count": 3
+},
+{
+"id": "odinfoodcafe",
+"name": "Odin Foodcafé",
+"wikidata": "Q133457369",
+"color": "#469990",
 "count": 3
 },
 {

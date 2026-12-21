@@ -63,7 +63,7 @@ for fn in ["amenity_cafe", "shop_coffee", "amenity_fast_food"]:
             if len(k) >= 3: nsi.setdefault(k, q)
 brand_q = {}   # also learn brand-string -> qid from the data itself
 for b, q in df[df.qid.notna()][["brand", "qid"]].itertuples(index=False):
-    if isinstance(b, str): brand_q.setdefault(norm(b), MERGE.get(q.split(";")[0], q))
+    if isinstance(b, str) and norm(b): brand_q.setdefault(norm(b), MERGE.get(q.split(";")[0], q))
 first = collections.defaultdict(set)   # one-word names like "Tatte" -> Tatte Bakery & Cafe, if unambiguous
 for k, q in brand_q.items():
     t = k.split()[0]

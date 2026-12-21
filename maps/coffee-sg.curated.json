@@ -1,0 +1,134 @@
+[
+ {
+  "id": "funtoast",
+  "name": "Fun Toast",
+  "color": "#f4a300",
+  "re": "\\bfun ?toast"
+ },
+ {
+  "id": "killiney",
+  "name": "Killiney",
+  "color": "#1b5e20",
+  "re": "^kill?iney|by killiney"
+ },
+ {
+  "id": "heavenlywang",
+  "name": "Heavenly Wang",
+  "color": "#b71c1c",
+  "re": "heavenly wang"
+ },
+ {
+  "id": "kaffeandtoast",
+  "name": "Kaffe & Toast",
+  "color": "#ef6c00",
+  "re": "kaffe ?(&|and) ?toast"
+ },
+ {
+  "id": "coffeehive",
+  "name": "Coffee Hive",
+  "color": "#8d6e00",
+  "re": "coffee hive"
+ },
+ {
+  "id": "kopiandtarts",
+  "name": "Kopi & Tarts",
+  "color": "#c0392b",
+  "re": "kopi ?& ?tarts"
+ },
+ {
+  "id": "nanyangoldcoffee",
+  "name": "Nanyang Old Coffee",
+  "color": "#7b3f00",
+  "re": "nanyang old coffee"
+ },
+ {
+  "id": "kopifellas",
+  "name": "Kopifellas",
+  "color": "#5d4037",
+  "re": "kopifellas"
+ },
+ {
+  "id": "ocoffeeclub",
+  "name": "O'Coffee Club",
+  "color": "#00695c",
+  "re": "\\bo['’]? ?coffee club"
+ },
+ {
+  "id": "huggscoffee",
+  "name": "Huggs Coffee",
+  "color": "#ad1457",
+  "re": "^huggs\\b"
+ },
+ {
+  "id": "tanameracoffee",
+  "name": "Tanamera Coffee",
+  "color": "#3e2723",
+  "re": "tanamera"
+ },
+ {
+  "id": "forecoffee",
+  "name": "Fore Coffee",
+  "color": "#d7263d",
+  "re": "\\bfore coffee"
+ },
+ {
+  "id": "bachacoffee",
+  "name": "Bacha Coffee",
+  "color": "#d84315",
+  "re": "^bacha\\b|\\bbacha coffee"
+ },
+ {
+  "id": "joeanddough",
+  "name": "Joe & Dough",
+  "color": "#455a64",
+  "re": "joe ?(&|and) ?dough"
+ },
+ {
+  "id": "craftsmencoffee",
+  "name": "Craftsmen Coffee",
+  "color": "#37474f",
+  "re": "craftsmen"
+ },
+ {
+  "id": "dimbulah",
+  "name": "Dimbulah",
+  "color": "#6d8b2f",
+  "re": "dimbulah"
+ },
+ {
+  "id": "jewelcoffee",
+  "name": "Jewel Coffee",
+  "color": "#00838f",
+  "re": "jewel coffee"
+ },
+ {
+  "id": "dutchcolonycoffee",
+  "name": "Dutch Colony Coffee Co.",
+  "color": "#e65100",
+  "re": "dutch colony"
+ },
+ {
+  "id": "baristartcoffee",
+  "name": "Baristart Coffee",
+  "color": "#546e7a",
+  "re": "baristart"
+ },
+ {
+  "id": "commonmancoffee",
+  "name": "Common Man Coffee Roasters",
+  "color": "#263238",
+  "re": "^common man\\b"
+ },
+ {
+  "id": "rockymaster",
+  "name": "Rocky Master",
+  "color": "#827717",
+  "re": "^rocky masters?\\b"
+ },
+ {
+  "id": "workspaceespresso",
+  "name": "Workspace Espresso Bar",
+  "color": "#5e35b1",
+  "re": "^workspace e[sx]presso"
+ }
+]

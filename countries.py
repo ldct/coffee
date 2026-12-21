@@ -155,6 +155,15 @@ WHERE ((amenity = 'cafe' AND (coffee OR kopitiam
   AND NOT regexp_matches(txt, ?)
 """
 
+# Singapore: like Malaysia, with two differences. "Coffee shop", "coffeeshop" and "kopitiam" are also what Singaporeans call an eating
+# house of hawker stalls, so a restaurant or fast-food place with only such a name (or "coffee house", a hotel restaurant) doesn't
+# count; one mapped as amenity=cafe does, unless it looks like an eatery. The kaya-toast-and-kopi chains (Ya Kun, Toast Box, Killiney,
+# Fun Toast, Heavenly Wang…) count wherever they're mapped, like Malaysia's kopitiam chains. Hawker centres, food courts and their
+# operators (Kopitiam, Koufu, Foodfare…) are left out via exclude_re.
+SG_COFFEE = MY_COFFEE + "|ya ?kun|toast ?box|killiney|fun ?toast|heavenly wang|kaffe ?& ?toast|bacha\\b|\\btcc\\b"
+SG_KOPITIAM = MY_KOPITIAM + "|coffee ?house"
+SG_SELECT = MY_SELECT.replace(MY_COFFEE, SG_COFFEE).replace(MY_KOPITIAM, SG_KOPITIAM)
+
 # Taiwan: amenity=cafe is mostly coffee shops, but also the hand-shaken tea / bubble tea shops that are on every corner (50 Lan,
 # CoCo, Ching Shin…), breakfast shops, shaved-ice and dessert places. Places whose name says tea (茶, "tea"), juice, ice, breakfast
 # etc. are left out unless it also says coffee; tea brands without such a word are in exclude_re. amenity=cafe + shop=beverages
@@ -357,6 +366,17 @@ COUNTRIES = {
         name_prefix="restoran|restaurant|kedai kopi|kedai makanan dan minuman|kedai makanan|kafe|warung",   # "Restoran OldTown White Coffee"
         curated="maps/coffee-my.curated.json",
         select=MY_SELECT,
+    ),
+    "sg": dict(
+        name="Singapore",
+        # 45 km across, so regions stay until zoom 10.5 (overzoomed from regions.pmtiles' z7 tiles: 1 tile unit = ~75 m, about 1 px there)
+        a3="SGP", short="Singapore", center=[103.83, 1.34], zoom=9.8, aggMaxZoom=10.5, regionNoun="planning area",
+        outline="regions",           # union of the planning areas (they follow the coastline)
+        # geoBoundaries gbOpen SGP ADM2 (URA Master Plan 2014): the 55 planning areas, offshore islands included (prep_sg_boundary.py)
+        regions=dict(file="data/boundary/sg-planning-areas.geojson", label="{label}", simplify=0.0003),
+        nsi_include=("001", "sg", "142", "035"),
+        curated="maps/coffee-sg.curated.json",
+        select=SG_SELECT,
     ),
     "fr": dict(
         name="France",

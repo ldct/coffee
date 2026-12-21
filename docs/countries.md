@@ -188,6 +188,34 @@ Secret Recipe is out as a cake-and-meals chain; it would add about 180 shops and
 `name_prefix` strips "Restoran", "Kedai Kopi" etc. from the front of names so "Restoran OldTown White Coffee"
 matches OldTown. The ZUS logo on Commons is white-on-transparent, so it was re-rendered on navy.
 
+## Singapore
+
+The 55 URA planning areas from geoBoundaries ADM2 (Master Plan 2014). They follow the coast and include the offshore
+islands, but also land the plan reclaims, some of which is still water (off Simpang, Sungei Kadut and Pulau Ubin). It
+doesn't show, because those areas have no shops. The ADM0 file has no reclamation but leaves out real islands and the
+Tuas port, so it wasn't used for clipping. Ten areas have no coffee shop.
+
+1,364 shops, 45% in chains. The old world view had 1,681, because it took every café; the difference is bakery cafés,
+soya bean, eateries, tea shops without a tea tag and food courts. Starbucks (144) leads about half the areas that have a
+chain. Ya Kun (89), Coffee Bean (86) and Toast Box (84) share most of the rest.
+
+**Kaya toast chains count** (Ya Kun, Toast Box, Fun Toast, Killiney, Heavenly Wang), as kopitiam chains do in Malaysia:
+they sell kopi first. Without them Singapore would lose about 240 shops. "Coffee shop" in Singapore usually means an
+eating house full of hawker stalls, so restaurants with such a name don't count, but about ten cafés with one do. Coffee
+Hive (8) has a food menu too and is kept because most branches are mapped as cafés. Tiong Bahru Bakery and Cedele are
+out as bakery cafés.
+
+The country is 45 km across, so regions stay until zoom 10.5. `regions.pmtiles` stops at zoom 7 and is overzoomed;
+its grid is about 75 m, roughly a pixel at 10.5, so the borders still look clean. Going much above that would need more
+zoom levels in the tiles.
+
+The region view only gives a chain its own colour if it has 100 shops across the detailed countries (`NATIONAL` in
+`web/agg.js`). Ya Kun and Toast Box fall just short, so the areas they lead are grey ("Other chain"); a click shows
+the name.
+
+Johor Bahru and Woodlands are kept apart by the two countries' own outlines, which don't overlap. No Malaysian shop
+moved. The boba map at `/boba-singapore/` is separate and has its own data.
+
 ## France
 
 Départements from geoBoundaries (IGN), and the outline of metropolitan France is their union. Overseas
