@@ -76,8 +76,8 @@ with open("data/regions-all.ndjson", "w") as rfh:
             d = [props[i].get(k) or "" for k in DETAILS]
             while d and not d[-1]: d.pop()
             det.append(d or 0)
-        for k in range(0, n, DCHUNK):
-            json.dump(det[k:k + DCHUNK], open(f"{O}/details/{k // DCHUNK}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        for j in range(0, n, DCHUNK):           # not k: that is the country index, used for the feature id below
+            json.dump(det[j:j + DCHUNK], open(f"{O}/details/{j // DCHUNK}.json", "w"), ensure_ascii=False, separators=(",", ":"))
         for c, (nm, _) in zip(ci.tolist(), names):
             if c and nm: shopnames[c][nm.strip().lower()] += 1
         gj = json.load(open(f"{D}/counties.geojson"))
