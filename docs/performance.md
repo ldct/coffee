@@ -69,8 +69,9 @@ the regions' precomputed counts, or the country's totals. Chains are counted int
 bar, list, header, dot-layer visibility and map filters are only touched when what they show has changed.
 
 Measured with SwiftShader on this VM, `update()` while panning: 0.5 ms at world zoom, 1 to 2 ms on the US or
-Europe, about 6 ms zoomed into a city, where most of it is rebuilding the list. Before: 17 to 40 ms. The JS heap is
-about 140 MB after load, most of it MapLibre (it was higher while all 539 logo badges were built at the start).
+Europe, about 6 ms zoomed into a city, where most of it is rebuilding the list. Before: 17 to 40 ms. The JS heap on the US view
+is about 45 MB after load (`performance.memory`), most of it MapLibre; it was 72 MB while all 539 logo badges were
+built at the start.
 
 To measure in a real browser on the VM (the browser tool has no WebGL), `~/gltest/` has Chrome headless shell with
 SwiftShader: `node shot.js URL out.png WAIT_MS 'JS expression'` (screenshot, console, result) and
