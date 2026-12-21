@@ -178,7 +178,7 @@ The two archipelago districts (Hoàng Sa, Trường Sa) are left out: the file d
 from the mainland, and no shop is mapped there. Places on those islands stay with whatever country Natural Earth gives them.
 Côn Đảo, Phú Quốc, Phú Quý, Lý Sơn, Cồn Cỏ and Bạch Long Vĩ are in.
 
-8,860 shops, 10% in chains; the old world view had 9,552 and 6%. The difference is mostly tea shops, juice
+8,859 shops, 10% in chains; the old world view had 9,552 and 6%. The difference is mostly tea shops, juice
 stalls, dessert shops and eateries left out, and local chains without a Wikidata item added. Highlands Coffee (285) leads 50 districts,
 Trung Nguyên 20, Milano 12 and The Coffee House 10. In 386 districts there are only independents, and 211 have no coffee shop
 mapped. About 2,000 of the shops have no name in OpenStreetMap; as elsewhere they count as independents. Of the main chains
@@ -208,6 +208,50 @@ they say canteen or restaurant.
 Natural Earth's border was off here too: about 430 places Natural Earth had in China (Móng Cái, Trà Cổ, Lũng Cú, Bản Giốc),
 with six cafés, and one in Cambodia moved to Vietnam, and 20 places around Bavet, Cambodia (casinos, hotels), left it. No café on the
 Cambodian, Lao or Chinese side was taken in.
+
+## China
+
+Mainland China: 2,848 counties, county-level cities and city districts from geoBoundaries ADM3, which is OpenStreetMap as of 2017.
+geoBoundaries' ADM2 also looks like counties (2,391) but merges all the districts of each city into one unit and misspells many
+names, so it is no use here. ADM3 matches the official number of units per province in 2017 closely. City districts merged or
+renamed since (Hangzhou's in 2021, for example) are the old ones, and the central districts of Dalian and of Hohhot are one unit
+each in the file. Prefecture-level cities and provinces for the labels come from OCHA's file. Three pairs of counties in one
+province have the same name in pinyin (Wei, Qi, Yiliang), so those labels name the prefecture-level city too. The file mislabels
+Yixing as a second Taixing; the script corrects it by position.
+
+**What is in and out.** Hong Kong and Macau are separate units in the world view, as before, so the file's units there are left
+out. Taiwan is its own detailed country and keeps all its shops and townships, including Kinmen, Matsu and Pratas; the Chinese
+file doesn't overlap them. The island groups of the South China Sea are not in the regions: the file's one unit there (the
+Paracels) is left out, as Vietnam's two archipelago districts are, and no café is mapped there. Weizhou Island was missing and
+is added from Natural Earth.
+
+**Borders.** Several borders are disputed and the map takes no position on them; it follows Natural Earth's de facto lines, like
+the rest of the world view. The source file covers about 72,000 km² that Natural Earth gives India (67,300 km² of it Arunachal
+Pradesh, the rest six pieces of 150 to 1,600 km² in the west) and about 2,500 km² that it gives Bhutan. Those pieces are cut
+off at Natural Earth's line, which keeps about 1,000 mapped places, six of them cafés, in India. Slivers under 100 km² are left as they are.
+Aksai Chin is on the Chinese side in Natural Earth and in the file, and stays there. **An Indian boundary file may well cover it, so
+check for overlap when India is added** (`cn` comes first in `countries.py`, so it would win).
+
+9,545 shops, 51% in chains; the old world view had 10,277 and 44%. The difference is mostly eateries, tea and dessert shops and
+places mapped as a café by mistake left out, and local chains added. Starbucks (2,051) leads 287 regions, Luckin (1,593) 205, Cotti 23 and Lucky Cup 13. In
+246 regions there are only independents, and in 2,039 of the 2,848 no coffee shop is mapped at all: OpenStreetMap is thin in China, and
+these numbers are far below the real ones (Luckin says it has over 20,000 shops). Starbucks looks bigger than Luckin only
+because it is mapped better. About 2,300 shops have no name and count as independents. Lucky Cup, Wagas, M Stand and the smaller chains
+have under 100 shops, so the regions they lead are grey ("Other chain").
+
+**Tea chains don't count**, though some sell a coffee or two: Mixue (1,400 places), Heytea, Chagee, Nayuki, Guming, ChaPanda, CoCo,
+Auntea Jenny. More than a third of the `amenity=cafe` places are left out, mostly these. Lucky Cup, Mixue's sister brand, sells coffee and counts.
+
+**Calls that could go the other way:** Wagas (a café-restaurant), 85°C (as in Taiwan), KCOFFEE (KFC's coffee brand, only where it is mapped as
+its own café; many are counters in a KFC), Lavazza's cafés, Yichi Garden, and the older coffee-and-steak chains (UBC 上岛, 两岸, 迪欧)
+all count. "Coffee Time" is ignored, as elsewhere. "蓝山" (Blue Mountain) and "云南小粒咖啡" (a kind of bean) are common names, not chains.
+Local chains need only three places here, because chains are mapped so thinly.
+
+Known loose ends: some shops are mapped twice (two of WeLucky's five are one shop). Reclaimed land newer than Natural Earth and the
+2017 file (Zhuhai's Yeli Island, Hainan's Haihua Island) and a few small islands are in no region; three cafés there, one a Starbucks, are lost.
+
+Natural Earth's border was off here too: Suifenhe and Heihe (Russia), and parts of Zhuhai (Macau) and Shenzhen (Hong Kong), were on the
+wrong side. That added about 50 coffee shops to China, one of them (unnamed, in Hekou) from Vietnam.
 
 ## Philippines
 

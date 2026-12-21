@@ -1,0 +1,261 @@
+{
+ "colors": {
+  "Q12621301": [
+   "atwosomeplace",
+   "#8b0f2a"
+  ],
+  "Q37158": [
+   "starbucks",
+   "#00704a"
+  ],
+  "Q56811344": [
+   "luckincoffee",
+   "#1f3c88"
+  ],
+  "Q123370986": [
+   "cotticoffee",
+   "#0033a0"
+  ],
+  "Q111338344": [
+   "mannercoffee",
+   "#d9a406"
+  ],
+  "Q608845": [
+   "costa",
+   "#6d1f37"
+  ],
+  "Q175106": [
+   "timhortons",
+   "#c8102e"
+  ],
+  "Q135657515": [
+   "luckycup",
+   "#00acc1"
+  ],
+  "Q116056845": [
+   "mstand",
+   "#1b998b"
+  ],
+  "Q104668297": [
+   "wagas",
+   "#7cb342"
+  ],
+  "Q4644852": [
+   "85cbakerycafe",
+   "#d81b4f"
+  ],
+  "Q7122398": [
+   "pacificcoffee",
+   "#3f88c5"
+  ],
+  "Q1094101": [
+   "peets",
+   "#4e2a1e"
+  ],
+  "Q135678114": [
+   "kcoffee",
+   "#e57373"
+  ],
+  "Q107639197": [
+   "arabica",
+   "#222222"
+  ],
+  "Q3114287": [
+   "mccafe",
+   "#a6192e"
+  ],
+  "Q847743": [
+   "dunkin",
+   "#e11383"
+  ],
+  "Q2666365": [
+   "gloriajeans",
+   "#7b1f23"
+  ],
+  "Q24965819": [
+   "jamaicablue",
+   "#1f4e9c"
+  ],
+  "Q5017149": [
+   "caffebene",
+   "#6d1b7b"
+  ],
+  "Q4928917": [
+   "bluebottle",
+   "#00a3e0"
+  ],
+  "Q543750": [
+   "lavazza",
+   "#0d2c6c"
+  ]
+ },
+ "names": {
+  "Q12621301": "A Twosome Place",
+  "Q123370986": "Cotti Coffee",
+  "Q4644852": "85°C Bakery Cafe",
+  "Q56811344": "Luckin Coffee",
+  "Q135657515": "Lucky Cup",
+  "Q608845": "Costa",
+  "Q111338344": "Manner Coffee",
+  "Q5017149": "Caffe Bene",
+  "Q4928917": "Blue Bottle Coffee"
+ },
+ "merge": {
+  "Q71150001": "Q37158"
+ },
+ "aliases": {
+  "85": "Q4644852",
+  "starbucks": "Q37158",
+  "starbucks coffee": "Q37158",
+  "starbucks reserve": "Q37158",
+  "星巴克": "Q37158",
+  "星巴克咖啡": "Q37158",
+  "星巴克臻选": "Q37158",
+  "星巴克甄选": "Q37158",
+  "luckin": "Q56811344",
+  "luckin coffee": "Q56811344",
+  "luckincoffee": "Q56811344",
+  "瑞幸": "Q56811344",
+  "瑞幸咖啡": "Q56811344",
+  "瑞辛咖啡": "Q56811344",
+  "lucking coffee": "Q56811344",
+  "cotti": "Q123370986",
+  "cotti coffee": "Q123370986",
+  "cotticoffee": "Q123370986",
+  "库迪": "Q123370986",
+  "库迪咖啡": "Q123370986",
+  "库底咖啡": "Q123370986",
+  "manner": "Q111338344",
+  "manner coffee": "Q111338344",
+  "costa": "Q608845",
+  "costa coffee": "Q608845",
+  "咖世家": "Q608845",
+  "tims": "Q175106",
+  "tim hortons": "Q175106",
+  "tims天好咖啡": "Q175106",
+  "tims咖啡": "Q175106",
+  "天好咖啡": "Q175106",
+  "幸运咖": "Q135657515",
+  "lucky cup": "Q135657515",
+  "m stand": "Q116056845",
+  "mstand": "Q116056845",
+  "wagas": "Q104668297",
+  "wagas沃歌斯": "Q104668297",
+  "沃歌斯": "Q104668297",
+  "85度c": "Q4644852",
+  "85c": "Q4644852",
+  "85 degree": "Q4644852",
+  "pacific coffee": "Q7122398",
+  "太平洋咖啡": "Q7122398",
+  "peets": "Q1094101",
+  "peets coffee": "Q1094101",
+  "皮爷咖啡": "Q1094101",
+  "kcoffee": "Q135678114",
+  "肯悦咖啡": "Q135678114",
+  "arabica": "Q107639197",
+  "mccafe": "Q3114287",
+  "mccafé": "Q3114287",
+  "dunkin": "Q847743",
+  "dunkin唐恩都乐": "Q847743",
+  "lavazza": "Q543750",
+  "拉瓦萨": "Q543750"
+ },
+ "exclude_re": "网咖([^啡]|$)|上网咖啡|网吧|网络|internet|cyber|e-?sport|电竞|漫画|动漫|manga|猫咖([^啡]|$)|撸猫|猫舍|猫主题|狗咖([^啡]|$)|宠物|萌宠|\\bcats? ?(caf|cof)|dog ?caf|桌游|剧本|board ?game|女仆|maid ?caf|nespresso|肯德基|麦当劳|mcdonald|\\bkfc\\b|ikea|宜家|巴黎贝甜|paris ?baguette|多乐之日|tous les|好利来|holiland|味多美|满记|honeymoon|许留山|vending|自动售|hard rock|蜜雪|mixue|喜茶|hey ?tea|霸王茶姬|chagee|奈雪|奈的青|nai ?xue|古茗|茶百道|cha ?panda|coco ?都可|都可|\\| coco$|coco ?fresh|沪上阿姨|一点点|1點點|1点点|益禾堂|益和堂|书亦|茉莉奶白|爷爷不泡茶|茶颜|甜啦啦|丘大叔|贡茶|gong ?cha|大益|快乐柠檬|happy ?lemon|鹿角巷|the alley|一芳|卡旺卡|柠季|7分甜|七分甜|快可立|quickly|茶话弄|乐乐茶|吾饮良品|\\bkoi\\b|linlee|林里|小狮同学|minges|gaga|venchi|godiva|magnum|梦龙|lady ?m\\b|tutti ?frutti|goose island|米村|喜家德|李先生|\\| qingfeng|虎胖|咖喱|咖利|海鲜大咖|卤咖|俏江南",
+ "generic_tokens": [
+  "咖啡",
+  "咖啡馆",
+  "咖啡厅",
+  "咖啡店",
+  "咖啡屋",
+  "咖啡坊",
+  "咖啡吧",
+  "咖啡书屋",
+  "珈琲",
+  "咖",
+  "cafe",
+  "café",
+  "coffee",
+  "caffe",
+  "the",
+  "shop",
+  "house",
+  "and",
+  "co",
+  "roasters",
+  "roastery",
+  "roaster",
+  "bar",
+  "kitchen",
+  "bistro",
+  "espresso",
+  "自家烘焙",
+  "烘焙",
+  "工作室",
+  "studio",
+  "早午餐",
+  "brunch",
+  "甜点",
+  "甜品",
+  "精品",
+  "精品咖啡",
+  "手冲",
+  "小馆",
+  "餐厅",
+  "西餐厅",
+  "西餐",
+  "餐馆",
+  "食堂",
+  "店",
+  "馆",
+  "屋",
+  "lab",
+  "space",
+  "茶馆",
+  "校园",
+  "学院",
+  "图书馆",
+  "书店",
+  "书屋",
+  "书吧",
+  "时光",
+  "生活",
+  "奶茶",
+  "一杯",
+  "街头",
+  "经典",
+  "云南",
+  "云南小粒",
+  "小粒",
+  "老挝冰",
+  "老挝",
+  "冰",
+  "庄园",
+  "花园",
+  "主题",
+  "pacific",
+  "angel",
+  "lucky",
+  "time",
+  "black",
+  "green",
+  "blue",
+  "moon",
+  "sun",
+  "home",
+  "corner",
+  "city",
+  "art",
+  "book",
+  "books"
+ ],
+ "local_require_re": "咖|珈琲|coffee|caf[eé]|caffe|espresso|barista|kaff?ee",
+ "local_min": 3,
+ "not_chains": [
+  "蓝山",
+  "啡厅"
+ ],
+ "ignore_qids": [
+  "Q23461429",
+  "Q5140932"
+ ]
+}

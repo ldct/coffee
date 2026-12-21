@@ -1,0 +1,348 @@
+[
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 2051,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "luckincoffee",
+"name": "Luckin Coffee",
+"wikidata": "Q56811344",
+"color": "#1f3c88",
+"count": 1593,
+"logo": "/logos/luckincoffee.png"
+},
+{
+"id": "cotticoffee",
+"name": "Cotti Coffee",
+"wikidata": "Q123370986",
+"color": "#0033a0",
+"count": 280,
+"logo": "/logos/cotticoffee.png"
+},
+{
+"id": "mannercoffee",
+"name": "Manner Coffee",
+"wikidata": "Q111338344",
+"color": "#d9a406",
+"count": 124
+},
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#6d1f37",
+"count": 106,
+"logo": "/logos/costa.png"
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 82,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "luckycup",
+"name": "Lucky Cup",
+"wikidata": "Q135657515",
+"color": "#00acc1",
+"count": 76
+},
+{
+"id": "85cbakerycafe",
+"name": "85°C Bakery Cafe",
+"wikidata": "Q4644852",
+"color": "#d81b4f",
+"count": 60,
+"logo": "/logos/85cbakerycafe.png"
+},
+{
+"id": "wagas",
+"name": "Wagas",
+"wikidata": "Q104668297",
+"color": "#7cb342",
+"count": 57
+},
+{
+"id": "mstand",
+"name": "M Stand",
+"wikidata": "Q116056845",
+"color": "#1b998b",
+"count": 57
+},
+{
+"id": "pacificcoffee",
+"name": "Pacific Coffee",
+"wikidata": "Q7122398",
+"color": "#3f88c5",
+"count": 45
+},
+{
+"id": "peets",
+"name": "Peet's Coffee",
+"wikidata": "Q1094101",
+"color": "#4e2a1e",
+"count": 26,
+"logo": "/logos/peets.png"
+},
+{
+"id": "ubccoffeecn",
+"name": "UBC Coffee 上岛咖啡",
+"color": "#795548",
+"count": 25
+},
+{
+"id": "maancoffee",
+"name": "Maan Coffee",
+"color": "#8d6e63",
+"count": 24
+},
+{
+"id": "kcoffee",
+"name": "KCOFFEE",
+"wikidata": "Q135678114",
+"color": "#e57373",
+"count": 24
+},
+{
+"id": "arabica",
+"name": "% Arabica",
+"wikidata": "Q107639197",
+"color": "#222222",
+"count": 20,
+"logo": "/logos/arabica.png"
+},
+{
+"id": "caffebene",
+"name": "Caffe Bene",
+"wikidata": "Q5017149",
+"color": "#6d1b7b",
+"count": 14,
+"logo": "/logos/caffebene.png"
+},
+{
+"id": "liangancoffee",
+"name": "两岸咖啡",
+"color": "#5d8a66",
+"count": 13
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 13,
+"logo": "/logos/mccafe.png"
+},
+{
+"id": "zoocoffee",
+"name": "Zoo Coffee",
+"color": "#f4a300",
+"count": 12
+},
+{
+"id": "beanstar",
+"name": "BeanStar",
+"color": "#5c6bc0",
+"count": 11
+},
+{
+"id": "gridcoffee",
+"name": "Grid Coffee",
+"color": "#ef6c00",
+"count": 10
+},
+{
+"id": "mancatcoffee",
+"name": "Mancat Coffee",
+"color": "#ab47bc",
+"count": 10
+},
+{
+"id": "nowwacoffee",
+"name": "NOWWA Coffee",
+"color": "#ff5252",
+"count": 9
+},
+{
+"id": "lavazza",
+"name": "Lavazza",
+"wikidata": "Q543750",
+"color": "#0d2c6c",
+"count": 9
+},
+{
+"id": "yichigarden",
+"name": "Yichi Garden 一尺花园",
+"color": "#7cb342",
+"count": 7
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 7,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "lanwancoffee",
+"name": "蓝湾咖啡",
+"color": "#0288d1",
+"count": 6
+},
+{
+"id": "sculptingintime",
+"name": "Sculpting in Time",
+"color": "#8e24aa",
+"count": 6
+},
+{
+"id": "seesawcoffee",
+"name": "Seesaw Coffee",
+"color": "#26a69a",
+"count": 6
+},
+{
+"id": "momicafe",
+"name": "Momi Café 猫的天空之城",
+"color": "#29b6f6",
+"count": 5
+},
+{
+"id": "thescientist",
+"name": "The Scientist",
+"color": "#455a64",
+"count": 5
+},
+{
+"id": "weluckycoffee",
+"name": "WeLucky Coffee",
+"color": "#ec407a",
+"count": 5
+},
+{
+"id": "beiguicoffee",
+"name": "北归咖仓",
+"color": "#00897b",
+"count": 4
+},
+{
+"id": "metalhands",
+"name": "Metal Hands",
+"color": "#9e9d24",
+"count": 4
+},
+{
+"id": "voyagecoffee",
+"name": "Voyage Coffee",
+"color": "#3949ab",
+"count": 4
+},
+{
+"id": "jamaicablue",
+"name": "Jamaica Blue",
+"wikidata": "Q24965819",
+"color": "#1f4e9c",
+"count": 4,
+"logo": "/logos/jamaicablue.png"
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 4,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "algebraist",
+"name": "Algebraist",
+"color": "#c0a16b",
+"count": 3
+},
+{
+"id": "chanducoffee",
+"name": "躔度咖啡",
+"color": "#ffd8b1",
+"count": 3
+},
+{
+"id": "diocoffee",
+"name": "迪欧咖啡",
+"color": "#6d4c41",
+"count": 3
+},
+{
+"id": "gelincoffee",
+"name": "格林咖啡",
+"color": "#fabed4",
+"count": 3
+},
+{
+"id": "suotucoffee",
+"name": "所图咖啡",
+"color": "#000075",
+"count": 3
+},
+{
+"id": "upcoffee",
+"name": "UP Coffee 矢量咖啡",
+"color": "#546e7a",
+"count": 3
+},
+{
+"id": "wingcoffee",
+"name": "咖啡之翼",
+"color": "#d4a017",
+"count": 3
+},
+{
+"id": "lcncoffeebox",
+"name": "Coffee Box",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lcnf55d6c32",
+"name": "三口咖啡",
+"color": "#f032e6",
+"local": true,
+"count": 3
+},
+{
+"id": "lcn4fa1102c",
+"name": "贝瑞咖啡",
+"color": "#800000",
+"local": true,
+"count": 3
+},
+{
+"id": "lcn64a3c6b8",
+"name": "邮局咖啡",
+"color": "#42d4f4",
+"local": true,
+"count": 3
+},
+{
+"id": "atwosomeplace",
+"name": "A Twosome Place",
+"wikidata": "Q12621301",
+"color": "#8b0f2a",
+"count": 3,
+"logo": "/logos/atwosomeplace.png"
+},
+{
+"id": "bluebottle",
+"name": "Blue Bottle Coffee",
+"wikidata": "Q4928917",
+"color": "#00a3e0",
+"count": 3
+}
+]

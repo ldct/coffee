@@ -1,0 +1,218 @@
+[
+ {
+  "id": "zoocoffee",
+  "name": "Zoo Coffee",
+  "re": "zoo\\s*coffee",
+  "color": "#f4a300"
+ },
+ {
+  "id": "maancoffee",
+  "name": "Maan Coffee",
+  "re": "maan\\s*coffee|^\\s*漫咖啡",
+  "color": "#8d6e63"
+ },
+ {
+  "id": "ubccoffeecn",
+  "name": "UBC Coffee 上岛咖啡",
+  "re": "上岛咖啡|ubc\\s*coffee",
+  "color": "#795548"
+ },
+ {
+  "id": "liangancoffee",
+  "name": "两岸咖啡",
+  "re": "^\\s*两岸咖啡",
+  "color": "#5d8a66"
+ },
+ {
+  "id": "seesawcoffee",
+  "name": "Seesaw Coffee",
+  "re": "seesaw",
+  "color": "#26a69a"
+ },
+ {
+  "id": "gridcoffee",
+  "name": "Grid Coffee",
+  "re": "grid\\s*coffee",
+  "color": "#ef6c00"
+ },
+ {
+  "id": "beanstar",
+  "name": "BeanStar",
+  "re": "bean\\s*star|比星咖啡",
+  "color": "#5c6bc0"
+ },
+ {
+  "id": "thescientist",
+  "name": "The Scientist",
+  "re": "^\\s*the scientist",
+  "color": "#455a64"
+ },
+ {
+  "id": "mancatcoffee",
+  "name": "Mancat Coffee",
+  "re": "mancat|漫猫(书)?咖",
+  "color": "#ab47bc"
+ },
+ {
+  "id": "yichigarden",
+  "name": "Yichi Garden 一尺花园",
+  "re": "一尺花园",
+  "color": "#7cb342"
+ },
+ {
+  "id": "algebraist",
+  "name": "Algebraist",
+  "re": "algebraist|代数学家",
+  "color": "#c0a16b"
+ },
+ {
+  "id": "diocoffee",
+  "name": "迪欧咖啡",
+  "re": "迪欧咖啡",
+  "color": "#6d4c41"
+ },
+ {
+  "id": "sculptingintime",
+  "name": "Sculpting in Time",
+  "re": "雕刻时光|sculpting\\s*in\\s*time",
+  "color": "#8e24aa"
+ },
+ {
+  "id": "momicafe",
+  "name": "Momi Café 猫的天空之城",
+  "re": "猫的天空之城|^\\s*momi\\s*caf[eé]",
+  "color": "#29b6f6"
+ },
+ {
+  "id": "caffebene",
+  "name": "Caffe Bene",
+  "re": "caff?[eé][´']?\\s*bene|咖啡陪你|coffee\\s*bene",
+  "color": "#6d1b7b"
+ },
+ {
+  "id": "nowwacoffee",
+  "name": "NOWWA Coffee",
+  "re": "nowwa|挪瓦",
+  "color": "#ff5252"
+ },
+ {
+  "id": "upcoffee",
+  "name": "UP Coffee 矢量咖啡",
+  "re": "矢量咖啡",
+  "color": "#546e7a"
+ },
+ {
+  "id": "beiguicoffee",
+  "name": "北归咖仓",
+  "re": "北归咖仓",
+  "color": "#00897b"
+ },
+ {
+  "id": "metalhands",
+  "name": "Metal Hands",
+  "re": "metal\\s*hands|铁手(咖啡|珈琲)",
+  "color": "#9e9d24"
+ },
+ {
+  "id": "voyagecoffee",
+  "name": "Voyage Coffee",
+  "re": "^\\s*voyage\\s*(coffee|caf)",
+  "color": "#3949ab"
+ },
+ {
+  "id": "lanwancoffee",
+  "name": "蓝湾咖啡",
+  "re": "^\\s*蓝湾咖啡",
+  "color": "#0288d1"
+ },
+ {
+  "id": "wingcoffee",
+  "name": "咖啡之翼",
+  "re": "咖啡之翼",
+  "color": "#d4a017"
+ },
+ {
+  "id": "timhortons",
+  "name": "Tim Hortons",
+  "re": "^\\s*tims|天好咖啡",
+  "color": "#c8102e"
+ },
+ {
+  "id": "starbucks",
+  "name": "Starbucks",
+  "re": "^\\s*(星巴克|starbucks)",
+  "color": "#00704a"
+ },
+ {
+  "id": "luckincoffee",
+  "name": "Luckin Coffee",
+  "re": "瑞幸|luckin\\b",
+  "color": "#1f3c88"
+ },
+ {
+  "id": "cotticoffee",
+  "name": "Cotti Coffee",
+  "re": "库迪|cotti",
+  "color": "#0033a0"
+ },
+ {
+  "id": "mstand",
+  "name": "M Stand",
+  "re": "^\\s*m\\s*stand",
+  "color": "#1b998b"
+ },
+ {
+  "id": "bluebottle",
+  "name": "Blue Bottle Coffee",
+  "re": "blue\\s*bottle",
+  "color": "#00a3e0"
+ },
+ {
+  "id": "85cbakerycafe",
+  "name": "85°C Bakery Cafe",
+  "re": "^\\s*85\\s*(度|°|℃|c\\b|degree)",
+  "color": "#d81b4f"
+ },
+ {
+  "id": "arabica",
+  "name": "% Arabica",
+  "re": "^\\s*(% ?arabica|arabica ?%|%$)",
+  "color": "#222222"
+ },
+ {
+  "id": "kcoffee",
+  "name": "KCOFFEE",
+  "re": "肯悦|^\\s*k\\s*coffee",
+  "color": "#e57373"
+ },
+ {
+  "id": "atwosomeplace",
+  "name": "A Twosome Place",
+  "re": "^\\s*twosome",
+  "color": "#8b0f2a"
+ },
+ {
+  "id": "weluckycoffee",
+  "name": "WeLucky Coffee",
+  "re": "we\\s*lucky\\s*(coffee|咖啡)",
+  "color": "#ec407a"
+ },
+ {
+  "id": "suotucoffee",
+  "name": "所图咖啡",
+  "re": "^所图咖啡",
+  "color": "#000075"
+ },
+ {
+  "id": "gelincoffee",
+  "name": "格林咖啡",
+  "re": "^格林咖啡",
+  "color": "#fabed4"
+ },
+ {
+  "id": "chanducoffee",
+  "name": "躔度咖啡",
+  "re": "^躔度咖啡",
+  "color": "#ffd8b1"
+ }
+]

@@ -235,6 +235,35 @@ WHERE ((amenity = 'cafe' AND (coffee OR (NOT list_has_any(cz, ['bubble_tea','tea
   AND NOT regexp_matches(txt, ?)
 """
 
+# Mainland China: more than a third of amenity=cafe isn't a coffee shop, mostly hand-shaken tea and bubble tea (Mixue, Heytea, Chagee, Nayuki, ChaPanda, Guming...). A café
+# is left out if its name says tea, milk tea, juice, ice, dessert, bakery or food, or its cuisine is one of those, unless it also says coffee
+# (咖啡, 咖, coffee, café) or is a coffee chain; tea brands without such a word, and internet (网咖), cat and board-game cafés, are in
+# exclude_re. Unnamed cafés count, as elsewhere. Restaurants, fast food, bars and bakeries count only as coffee chains (Shanghai and Beijing
+# branches are often mapped as restaurants) or, for restaurants and fast food, if the name says coffee and nothing about food or drink.
+CN_CHAIN = "星巴克|starbucks|瑞幸|luckin|库迪|cotti|幸运咖|lucky ?cup|挪瓦|nowwa|manner|\\bm ?stand|咖世家|\\bcosta\\b|tims|tim ?hortons|天好咖啡|太平洋咖啡|pacific ?coffee|" \
+           "皮爷|peet|% ?arabica|seesaw|肯悦|\\bk ?coffee|85 ?度 ?c|85 ?°|85c|\\bwagas\\b|mccaf[eé]|麦咖啡|blue ?bottle|grid ?coffee|比星|唐恩都乐|dunkin|" \
+           "algebraist|代数学家|一尺花园|上岛咖啡|两岸咖啡|名典咖啡|迪欧咖啡|maan ?coffee"
+CN_COFFEE = CN_CHAIN + "|咖啡|咖[^喱利]|咖$|珈琲|cof+e|cof+i|caf+[eé]|caffè|espresso|barista|roaster|latte|kaff?ee|кофе|커피|카페"
+CN_STRICT = "咖啡|咖吧|珈琲|cof+e+|espresso|roaster"          # for restaurants: "cafe" alone is usually a restaurant
+CN_NOT = "茶|\\bteas?\\b|[a-z]tea\\b|\\btea ?(house|room|bar)|2tea|teabucks|\\bcha\\b|奶|乳|柠檬|檸檬|lemon|果汁|鲜果|水果|juice|smoothie|饮|飲|冰|雪|\\bice\\b|gelato|甜|糖|仙草|豆花|豆浆|双皮|芋圆|酸奶|yogh?urt|dessert|bubble|boba|matcha|抹茶|" \
+         "蛋糕|面包|麵包|烘焙|西饼|饼|糕|bakery|cake|\\bbread|餐|饭|飯|面馆|拉面|面庄|米线|米粉|粉店|火锅|烧烤|烤|小吃|包子|馒头|饺|寿司|壽司|披萨|砂锅|锅|煲|豆腐|熏酱|海鲜|川味|香辣|厨|馄饨|粥|汤|串|鸡|鸭|鱼|虾|肉|牛|羊|菜|食|酒|" \
+         "restaurant|\\bfoods?\\b|noodle|pizza|burger|kitchen|\\bbar\\b|\\bpub\\b|bistro|\\bbbq\\b|grill|seafood|vegan|muslim|лапш|столов|шашл|ресторан|пельмен|чифан|кафе|малатан|пекарн|пиц|" \
+         "patisserie|boulangerie|\\bbagel|taproom|malatan|bibimbap|cookie|steak|\\bbakers?\\b|braised|eatery|canteen|canyin|cuisine|d[ai]+ry queen|jazz club|cigar|бургер|пивн|йогурт|утка|шведск|西点|菓子|东南亚|米行|\\bspa\\b|vape|" \
+         "网吧|棋牌|桌球|台球|健身|足浴|足道|宾馆|酒店|民宿|客栈|公寓|会所|会馆|公司|超市|便利|小区|公园|广场|大厦|花园$|식당|" \
+         "电信|移动|联通|营业厅|圆通|速递|快递|充值|出租|售楼|接待|学院|号楼|驾校|琴行|装饰|饰|造型|美容|电动车|机车|服务中心|服务站|居民委|管理处|养老院|图书馆|自习|安全局|国安局|热力"
+CN_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, coalesce(cuisine, []) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{CN_COFFEE}') coffee, regexp_matches(txt, '{CN_CHAIN}') chain, regexp_matches(txt, '{CN_STRICT}') strictly, regexp_matches(txt, '{CN_NOT}') other FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (coffee OR (NOT other AND coalesce(shop,'') NOT IN ('beverages','tea','bakery','confectionery')
+                                         AND (len(cz) = 0 OR list_has_any(cz, ['coffee_shop','coffee','cafe'])))))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (strictly AND NOT other)))
+    OR ((amenity IN ('bar','pub') OR shop IN ('bakery','pastry','beverages')) AND chain))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 # Germany: amenity=cafe is mostly real cafés: coffee shops and the traditional Café-Konditorei (coffee and cake: kept, that is the
 # German café), but also bakery cafés, Eiscafés (ice-cream parlours), shisha lounges, internet cafés, canteens (Cafeteria) and
 # café-restaurants. Left out: ice cream (cuisine ice_cream without coffee_shop/cake, or an Eiscafé / Gelateria name, or one of the
@@ -406,6 +435,21 @@ COUNTRIES = {
         name_prefix="quan ca phe|quan cafe|quan caphe|quan coffee|tiem ca phe|tiem cafe|ca phe|cafe|caphe|cf|quan|tiem",   # "Quán cà phê Milano" -> "milano"
         curated="maps/coffee-vn.curated.json",
         select=VN_SELECT,
+    ),
+    "cn": dict(
+        name="China",
+        a3="CHN", short="China", center=[104.5, 35.5], zoom=3.5, aggMaxZoom=7, regionNoun="county/district",
+        outline="regions",           # union of the counties and districts (they follow the coastline); mainland only
+        # geoBoundaries gbOpen CHN ADM3 (OpenStreetMap, 2017): 2,848 districts, county-level cities, counties and banners; labels
+        # "Xihu District, Hangzhou", "Kunshan City, Jiangsu" (prep_cn_boundary.py)
+        regions=dict(file="data/boundary/cn-counties.geojson", label="{label}", simplify=0.012),
+        nsi_include=("001", "cn", "142", "030"),
+        nsi_extra_names=("name:en", "brand:en", "name:zh", "brand:zh", "name:zh-Hans"),
+        prefer_en=True,
+        unicode_names=True,          # keep Chinese characters; no spaces between words, so longest-prefix matching like Japan
+        branch_suffix="店|分店|门店|旗舰店|概念店|总店",   # "瑞幸咖啡 万达广场店" -> "瑞幸咖啡"
+        curated="maps/coffee-cn.curated.json",
+        select=CN_SELECT,
     ),
     "ph": dict(
         name="Philippines",

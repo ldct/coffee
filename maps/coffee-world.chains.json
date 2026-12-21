@@ -147,13 +147,6 @@
 "count": 118
 },
 {
-"id": "mannercoffee",
-"name": "Manner Coffee",
-"wikidata": "Q111338344",
-"color": "#800000",
-"count": 113
-},
-{
 "id": "365",
 "name": "365",
 "wikidata": "Q135921692",
@@ -166,13 +159,6 @@
 "wikidata": "Q61804826",
 "color": "#42d4f4",
 "count": 96
-},
-{
-"id": "pacificcoffee",
-"name": "Pacific Coffee",
-"wikidata": "Q7122398",
-"color": "#3f88c5",
-"count": 87
 },
 {
 "id": "coffeeberry",
@@ -273,13 +259,6 @@
 "count": 65
 },
 {
-"id": "luckycup",
-"name": "Lucky Cup",
-"wikidata": "Q135657515",
-"color": "#000075",
-"count": 64
-},
-{
 "id": "cafefrei",
 "name": "Cafe Frei",
 "wikidata": "Q105210995",
@@ -294,25 +273,11 @@
 "count": 60
 },
 {
-"id": "mstand",
-"name": "M Stand",
-"wikidata": "Q116056845",
-"color": "#1b998b",
-"count": 57
-},
-{
 "id": "teremokcafe",
 "name": "Teremok Cafe",
 "wikidata": "Q109996560",
 "color": "#469990",
 "count": 57
-},
-{
-"id": "wagas",
-"name": "Wagas",
-"wikidata": "Q104668297",
-"color": "#000075",
-"count": 55
 },
 {
 "id": "doubleb",
@@ -637,13 +602,6 @@
 "count": 24
 },
 {
-"id": "kcoffee",
-"name": "KCOFFEE",
-"wikidata": "Q135678114",
-"color": "#7d5ba6",
-"count": 24
-},
-{
 "id": "30ml",
 "name": "30ML",
 "wikidata": "Q140987197",
@@ -931,20 +889,6 @@
 "count": 8
 },
 {
-"id": "honeymoondessert",
-"name": "Honeymoon Dessert",
-"wikidata": "Q11326608",
-"color": "#f032e6",
-"count": 8
-},
-{
-"id": "kfc",
-"name": "KFC",
-"wikidata": "Q524757",
-"color": "#800000",
-"count": 8
-},
-{
 "id": "ladonuteria",
 "name": "La Donuteria",
 "wikidata": "Q136734522",
@@ -1005,6 +949,13 @@
 "name": "Coffee-star",
 "wikidata": "Q128149124",
 "color": "#6b8e23",
+"count": 7
+},
+{
+"id": "kfc",
+"name": "KFC",
+"wikidata": "Q524757",
+"color": "#800000",
 "count": 7
 },
 {
@@ -1078,13 +1029,6 @@
 "count": 6
 },
 {
-"id": "woolworths",
-"name": "Woolworths",
-"wikidata": "Q8033997",
-"color": "#b8336a",
-"count": 6
-},
-{
 "id": "torrador",
 "name": "Torrador",
 "wikidata": "Q116645762",
@@ -1096,6 +1040,13 @@
 "name": "Nü Health Food",
 "wikidata": "Q130400175",
 "color": "#800000",
+"count": 6
+},
+{
+"id": "woolworths",
+"name": "Woolworths",
+"wikidata": "Q8033997",
+"color": "#b8336a",
 "count": 6
 },
 {
@@ -1208,13 +1159,6 @@
 "name": "Cacau Show",
 "wikidata": "Q9671713",
 "color": "#3cb44b",
-"count": 3
-},
-{
-"id": "q96323645",
-"name": "味多美",
-"wikidata": "Q96323645",
-"color": "#4363d8",
 "count": 3
 },
 {
