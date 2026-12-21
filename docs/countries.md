@@ -161,6 +161,54 @@ Known loose ends: the Doi Chaang rule had to be tightened so it doesn't match th
 named after the mountain. "Delicafe" (~9 places, spread out) might be a chain; nobody checked. Inthanin's
 logo is a red flower and is probably right.
 
+## Vietnam
+
+706 districts from geoBoundaries ADM2 (OCHA / Government of Viet Nam). Vietnam merged its 63 provinces and abolished the
+districts in 2025. The old districts are a good size for this map, so we use them, with the 63 old provinces in the labels. The file is dated 2020 but is really a bit older: it has 708 of the 713 districts of the
+late 2010s, without the five split off in 2015 (Phú Riềng, Long Mỹ town, Ia H'Drai, Duyên Hải town, Kỳ Anh town, which are
+part of the districts they came from), and it still has Quận 2, Quận 9 and Thủ Đức apart. The number of districts per province
+is otherwise right.
+
+The shapes' names have no diacritics, and 22 names occur in more than one province (ten districts are called Châu Thành).
+OCHA's gazetteer has the same 708 units with Vietnamese names, provinces and areas, so `prep_vn_boundary.py` joins the two on
+name and area. Natural Earth puts 18 districts in the wrong province (Cần Thơ's in Hậu Giang, Mê Linh in Vĩnh Phúc), so it is
+only used as a check.
+
+The two archipelago districts (Hoàng Sa, Trường Sa) are left out: the file draws them as about 190 reef outlines up to 900 km
+from the mainland, and no shop is mapped there. Places on those islands stay with whatever country Natural Earth gives them.
+Côn Đảo, Phú Quốc, Phú Quý, Lý Sơn, Cồn Cỏ and Bạch Long Vĩ are in.
+
+8,860 shops, 10% in chains; the old world view had 9,552 and 6%. The difference is mostly tea shops, juice
+stalls, dessert shops and eateries left out, and local chains without a Wikidata item added. Highlands Coffee (285) leads 50 districts,
+Trung Nguyên 20, Milano 12 and The Coffee House 10. In 386 districts there are only independents, and 211 have no coffee shop
+mapped. About 2,000 of the shops have no name in OpenStreetMap; as elsewhere they count as independents. Of the main chains
+here only Highlands, Starbucks and Coffee Bean have the 100 shops a chain needs for its own colour in the region view, so the districts other Vietnamese chains
+lead are grey ("Other chain").
+
+**Trung Nguyên** is a chain (Trung Nguyên Legend, the E-Coffee franchise) and also a roaster whose signs hang on many
+independent cafés. OpenStreetMap doesn't say which is which. A place counts (73) if it is called Trung Nguyên or E-Coffee, or
+has the brand tag; one with its own name in front ("Cherry Garden - Trung Nguyên E Coffee") is an independent. Some of the 73
+are surely independents with only the sign. Milano (43) and Napoli (10) are cheap franchises with the same doubt, treated the
+same way. MeTrang, Tigon and "Cafe Buôn Ma Thuột" (eight in Cần Thơ) look like suppliers or a generic name and aren't chains.
+
+**Phúc Long and Katinat count** though they sell as much tea as coffee: both call themselves coffee and tea houses. Phê La
+(oolong tea) and La Boong don't. "Giải khát" (refreshments) stalls count, because coffee is the usual thing to order there;
+juice and sugar-cane stalls don't. About 50 cafés in the Central Highlands called "Dl …" or "Dly …" are dealers (đại lý) in
+farm produce and are out.
+
+Vietnamese needed one code change: đ doesn't decompose like the other letters and was simply dropped from names, so
+`letters` maps it to d (it does nothing for other countries). Also, `\b` in DuckDB's regexes only knows ASCII, so "trà" has no
+word boundary after it; `VN_SELECT` matches whole words on a copy of the name with single spaces. Diacritics carry meaning
+(chè is a dessert, phở is noodles but phố is a street), so the name is tested both with and without them.
+
+Known loose ends: some shops are mapped twice (Nhẹ Cafe's 6 are 4 shops). One
+"Cafe Công" (a person's name) counts as Cộng. Coffee Time is ignored, as in Thailand and Malaysia. Cafés in Nha Trang with Russian names count unless
+they say canteen or restaurant.
+
+Natural Earth's border was off here too: about 430 places Natural Earth had in China (Móng Cái, Trà Cổ, Lũng Cú, Bản Giốc),
+with six cafés, and one in Cambodia moved to Vietnam, and 20 places around Bavet, Cambodia (casinos, hotels), left it. No café on the
+Cambodian, Lao or Chinese side was taken in.
+
 ## Philippines
 
 1,647 cities and municipalities from geoBoundaries PHL ADM3, with the City of Manila split into its 14

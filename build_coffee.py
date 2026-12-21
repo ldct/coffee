@@ -12,6 +12,7 @@ GENERIC = set(ov["generic_tokens"])
 UNI = C.get("unicode_names", False)
 BRANCH = C.get("branch_suffix", "店|号店|支店")   # (unicode_names) branch suffixes: "渋谷店", "강남점"
 BRANCH_PRE = C.get("branch_prefix")             # (unicode_names) words that start a branch name, dropped with the rest: "สาขา…" (Thai "branch …")
+LETTERS = str.maketrans(C.get("letters", {}))      # letters NFKD doesn't take apart, for the ASCII names: "đ" -> "d" (Vietnam)
 NAME_PRE = C.get("name_prefix")                 # generic words in front of the name, dropped when normalising: "Restoran …", "Kedai Kopi …" (Malaysia)
 MERGE = ov.get("merge", {})            # duplicate wikidata ids for one brand -> canonical id
 NOT_CHAINS = set(ov.get("not_chains", []))
@@ -21,7 +22,7 @@ IGNORE = set(ov.get("ignore_qids", []))      # wikidata ids that are wrong here 
 def norm(s):
     if not isinstance(s, str) or not s: return ""
     s = re.sub(r"\s+[-–@|(].*$", "", s)                          # "Commonplace Coffee - Nova Place" -> "Commonplace Coffee"
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("&", " and ")
+    s = unicodedata.normalize("NFKD", s.translate(LETTERS)).encode("ascii", "ignore").decode().lower().replace("&", " and ")
     s = re.sub(r"[^a-z0-9 ]+", "", s.replace("'", ""))
     s = re.sub(r"\s+", " ", s).strip()
     return re.sub(rf"^({NAME_PRE}) (?=\S)", "", s) if NAME_PRE else s

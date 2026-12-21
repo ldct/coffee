@@ -1,0 +1,301 @@
+[
+{
+"id": "highlandscoffee",
+"name": "Highlands Coffee",
+"wikidata": "Q5759361",
+"color": "#b71c1c",
+"count": 285
+},
+{
+"id": "thecoffeehouse",
+"name": "The Coffee House",
+"wikidata": "Q60775742",
+"color": "#f58220",
+"count": 91
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 80,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "trungnguyenlegend",
+"name": "Trung Nguyên Legend",
+"wikidata": "Q3541154",
+"color": "#9a6324",
+"count": 73
+},
+{
+"id": "congcaphe",
+"name": "Cộng Cà Phê",
+"wikidata": "Q63864181",
+"color": "#4b5320",
+"count": 50
+},
+{
+"id": "milanocoffee",
+"name": "Milano Coffee",
+"color": "#5c6bc0",
+"count": 43
+},
+{
+"id": "phuclong",
+"name": "Phúc Long",
+"color": "#7cb342",
+"count": 43
+},
+{
+"id": "katinat",
+"name": "Katinat",
+"color": "#0d3b66",
+"count": 31
+},
+{
+"id": "ahacafe",
+"name": "Aha Cafe",
+"color": "#f9a825",
+"count": 30
+},
+{
+"id": "coffeebean",
+"name": "The Coffee Bean & Tea Leaf",
+"wikidata": "Q1141384",
+"color": "#5c2d91",
+"count": 18,
+"logo": "/logos/coffeebean.png"
+},
+{
+"id": "vivastar",
+"name": "Viva Star Coffee",
+"color": "#ef6c00",
+"count": 15
+},
+{
+"id": "kafacafe",
+"name": "Kafa Café",
+"color": "#4e342e",
+"count": 13
+},
+{
+"id": "napolicoffee",
+"name": "Napoli Coffee",
+"color": "#8e24aa",
+"count": 10
+},
+{
+"id": "laviet",
+"name": "Là Việt Coffee",
+"color": "#6d4c41",
+"count": 9
+},
+{
+"id": "cheesecoffee",
+"name": "Cheese Coffee",
+"color": "#ffb300",
+"count": 7
+},
+{
+"id": "passiocoffee",
+"name": "Passio Coffee",
+"color": "#d84315",
+"count": 7
+},
+{
+"id": "thuccoffee",
+"name": "Thức Coffee",
+"color": "#fdd835",
+"count": 7
+},
+{
+"id": "nhecafe",
+"name": "Nhẹ Cafe",
+"color": "#80cbc4",
+"count": 6
+},
+{
+"id": "twitterbeans",
+"name": "Twitter Beans Coffee",
+"color": "#1e88e5",
+"count": 6
+},
+{
+"id": "anancoffee",
+"name": "AnAn Coffee",
+"color": "#00838f",
+"count": 5
+},
+{
+"id": "effoc",
+"name": "Effoc Coffee",
+"color": "#5e35b1",
+"count": 5
+},
+{
+"id": "everyhalf",
+"name": "Every Half Coffee Roasters",
+"color": "#37474f",
+"count": 5
+},
+{
+"id": "kingcoffee",
+"name": "King Coffee",
+"color": "#b8860b",
+"count": 5
+},
+{
+"id": "laikacafe",
+"name": "Laika Café",
+"color": "#ad1457",
+"count": 5
+},
+{
+"id": "ankinhbac",
+"name": "An Kinh Bắc",
+"color": "#3e8e7e",
+"count": 4
+},
+{
+"id": "eggyolkcoffee",
+"name": "Eggyolk Coffee",
+"color": "#fbc02d",
+"count": 4
+},
+{
+"id": "heliocoffee",
+"name": "Helio Coffee",
+"color": "#f4511e",
+"count": 4
+},
+{
+"id": "hoianroastery",
+"name": "Hoi An Roastery",
+"color": "#795548",
+"count": 4
+},
+{
+"id": "thegreencoffee",
+"name": "The Green Coffee",
+"color": "#43a047",
+"count": 4
+},
+{
+"id": "waynescoffee",
+"name": "Wayne's Coffee",
+"wikidata": "Q2637272",
+"color": "#808000",
+"count": 4
+},
+{
+"id": "anhlinhcoffee",
+"name": "AnhLinh Coffee",
+"color": "#6b8e23",
+"count": 3
+},
+{
+"id": "aroicafe",
+"name": "Aroi Café",
+"color": "#26a69a",
+"count": 3
+},
+{
+"id": "connectcoffee",
+"name": "Connect Coffee",
+"color": "#3f88c5",
+"count": 3
+},
+{
+"id": "dreambeans",
+"name": "Dream Beans Coffee",
+"color": "#6d1b7b",
+"count": 3
+},
+{
+"id": "guta",
+"name": "GUTA Café",
+"color": "#e53935",
+"count": 3
+},
+{
+"id": "hongancoffee",
+"name": "HongAn Coffee",
+"color": "#c56a3a",
+"count": 3
+},
+{
+"id": "kopeecoffee",
+"name": "KOPee Coffee",
+"color": "#1b998b",
+"count": 3
+},
+{
+"id": "lamantcafe",
+"name": "L'amant Café",
+"color": "#880e4f",
+"count": 3
+},
+{
+"id": "maxxhanoi",
+"name": "Maxx Café (Hanoi)",
+"color": "#546e7a",
+"count": 3
+},
+{
+"id": "okkiocaffe",
+"name": "Okkio Caffe",
+"color": "#455a64",
+"count": 3
+},
+{
+"id": "ongbau",
+"name": "Ông Bầu",
+"color": "#bf360c",
+"count": 3
+},
+{
+"id": "runam",
+"name": "Runam",
+"color": "#8d6e63",
+"count": 3
+},
+{
+"id": "terracecafe",
+"name": "Terrace Cafe",
+"color": "#7b1fa2",
+"count": 3
+},
+{
+"id": "threeoclock",
+"name": "Three O'Clock",
+"color": "#3949ab",
+"count": 3
+},
+{
+"id": "timelinecoffee",
+"name": "Timeline Coffee",
+"color": "#7d5ba6",
+"count": 3
+},
+{
+"id": "woodenhousebacninh",
+"name": "The Wooden House",
+"color": "#a1887f",
+"count": 3
+},
+{
+"id": "lvnjomabakerycafe",
+"name": "Joma Bakery Cafe",
+"color": "#bfef45",
+"local": true,
+"count": 3
+},
+{
+"id": "lvnthomssourdoughbakeryandc",
+"name": "Thom's Sourdough Bakery & Coffee",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+}
+]

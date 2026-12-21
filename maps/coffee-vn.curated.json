@@ -1,0 +1,260 @@
+[
+ {
+  "id": "phuclong",
+  "name": "Phúc Long",
+  "color": "#7cb342",
+  "re": "\\bph[uú]c long\\b"
+ },
+ {
+  "id": "milanocoffee",
+  "name": "Milano Coffee",
+  "color": "#5c6bc0",
+  "re": "^(qu[aá]n )?(c[aà] ?ph[eê] |caf[eé] |cf )?milano( cof+e+| caf[eé]| c[aà] ph[eê])?( [-–(].*| star| boo| ph[uù] m[yỹ]| ho[aà] ninh| d[iĩ] an)?$"
+ },
+ {
+  "id": "ahacafe",
+  "name": "Aha Cafe",
+  "color": "#f9a825",
+  "re": "^(c[aà] ph[eê] |caf[eé] )?aha( caf[eé]| cof+ee| v[aă]n kh[eê])?$"
+ },
+ {
+  "id": "katinat",
+  "name": "Katinat",
+  "color": "#0d3b66",
+  "re": "\\bkatinat\\b"
+ },
+ {
+  "id": "vivastar",
+  "name": "Viva Star Coffee",
+  "color": "#ef6c00",
+  "re": "^(c[aà] ph[eê] )?viva (star|reserve|to go)"
+ },
+ {
+  "id": "kafacafe",
+  "name": "Kafa Café",
+  "color": "#4e342e",
+  "re": "^(c[aà] ph[eê] )?kafa( caf[eé])?$"
+ },
+ {
+  "id": "napolicoffee",
+  "name": "Napoli Coffee",
+  "color": "#8e24aa",
+  "re": "^(c[aà] ph[eê] )?napol[iy]( cof+ee)?$"
+ },
+ {
+  "id": "laviet",
+  "name": "Là Việt Coffee",
+  "color": "#6d4c41",
+  "re": "^l[aà] vi[eệ]t\\b"
+ },
+ {
+  "id": "thuccoffee",
+  "name": "Thức Coffee",
+  "color": "#fdd835",
+  "re": "^(c[aà] ph[eê] |caf[eé] )?thức( cof+ee| caf[eé])?$"
+ },
+ {
+  "id": "cheesecoffee",
+  "name": "Cheese Coffee",
+  "color": "#ffb300",
+  "re": "^(c[aà] ph[eê] cheese|cheese cof+ee)"
+ },
+ {
+  "id": "passiocoffee",
+  "name": "Passio Coffee",
+  "color": "#d84315",
+  "re": "^(c[aà] ph[eê] )?passio\\b"
+ },
+ {
+  "id": "kingcoffee",
+  "name": "King Coffee",
+  "color": "#b8860b",
+  "re": "^king cof+ee"
+ },
+ {
+  "id": "effoc",
+  "name": "Effoc Coffee",
+  "color": "#5e35b1",
+  "re": "\\beffoc\\b"
+ },
+ {
+  "id": "anancoffee",
+  "name": "AnAn Coffee",
+  "color": "#00838f",
+  "re": "^(c[aà] ph[eê] )?anan( cof+ee)?$"
+ },
+ {
+  "id": "twitterbeans",
+  "name": "Twitter Beans Coffee",
+  "color": "#1e88e5",
+  "re": "^twitter ?beans"
+ },
+ {
+  "id": "laikacafe",
+  "name": "Laika Café",
+  "color": "#ad1457",
+  "re": "^(c[aà] ph[eê] )?la[iï]ka( caf[eé].*)?$"
+ },
+ {
+  "id": "everyhalf",
+  "name": "Every Half Coffee Roasters",
+  "color": "#37474f",
+  "re": "^every half"
+ },
+ {
+  "id": "heliocoffee",
+  "name": "Helio Coffee",
+  "color": "#f4511e",
+  "re": "^(c[aà] ph[eê] )?helio( cof+ee)?$"
+ },
+ {
+  "id": "thegreencoffee",
+  "name": "The Green Coffee",
+  "color": "#43a047",
+  "re": "^the green cof+ee"
+ },
+ {
+  "id": "terracecafe",
+  "name": "Terrace Cafe",
+  "color": "#7b1fa2",
+  "re": "^c[aà] ph[eê] terrace$"
+ },
+ {
+  "id": "threeoclock",
+  "name": "Three O'Clock",
+  "color": "#3949ab",
+  "re": "\\bthree o.?.?clock"
+ },
+ {
+  "id": "guta",
+  "name": "GUTA Café",
+  "color": "#e53935",
+  "re": "^guta\\b"
+ },
+ {
+  "id": "ongbau",
+  "name": "Ông Bầu",
+  "color": "#bf360c",
+  "re": "\\bông bầu\\b"
+ },
+ {
+  "id": "hoianroastery",
+  "name": "Hoi An Roastery",
+  "color": "#795548",
+  "re": "^hoi an roast[ea]ry"
+ },
+ {
+  "id": "runam",
+  "name": "Runam",
+  "color": "#8d6e63",
+  "re": "\\brunam\\b"
+ },
+ {
+  "id": "maxxhanoi",
+  "name": "Maxx Café (Hanoi)",
+  "color": "#546e7a",
+  "re": "^c[aà] ph[eê] maxx$"
+ },
+ {
+  "id": "anhlinhcoffee",
+  "name": "AnhLinh Coffee",
+  "color": "#6b8e23",
+  "re": "^anhlinh cof"
+ },
+ {
+  "id": "hongancoffee",
+  "name": "HongAn Coffee",
+  "color": "#c56a3a",
+  "re": "^hongan cof"
+ },
+ {
+  "id": "lamantcafe",
+  "name": "L'amant Café",
+  "color": "#880e4f",
+  "re": "l.amant\\b"
+ },
+ {
+  "id": "aroicafe",
+  "name": "Aroi Café",
+  "color": "#26a69a",
+  "re": "^c[aà] ph[eê] aroi$"
+ },
+ {
+  "id": "kopeecoffee",
+  "name": "KOPee Coffee",
+  "color": "#1b998b",
+  "re": "\\bkopee\\b"
+ },
+ {
+  "id": "okkiocaffe",
+  "name": "Okkio Caffe",
+  "color": "#455a64",
+  "re": "^okkio\\b"
+ },
+ {
+  "id": "eggyolkcoffee",
+  "name": "Eggyolk Coffee",
+  "color": "#fbc02d",
+  "re": "^eggyolk"
+ },
+ {
+  "id": "ankinhbac",
+  "name": "An Kinh Bắc",
+  "color": "#3e8e7e",
+  "re": "^an kinh bắc"
+ },
+ {
+  "id": "woodenhousebacninh",
+  "name": "The Wooden House",
+  "color": "#a1887f",
+  "re": "^the wooden house$"
+ },
+ {
+  "id": "connectcoffee",
+  "name": "Connect Coffee",
+  "color": "#3f88c5",
+  "re": "^(c[aà] ph[eê] connect|connect cof+ee)$"
+ },
+ {
+  "id": "skylinecoffeehanoi",
+  "name": "Skyline Coffee",
+  "color": "#26418f",
+  "re": "^skyline coffee$"
+ },
+ {
+  "id": "timelinecoffee",
+  "name": "Timeline Coffee",
+  "color": "#7d5ba6",
+  "re": "^timeline( cof+ee)?$"
+ },
+ {
+  "id": "tacaphe",
+  "name": "Ta Cà Phê",
+  "color": "#9e9d24",
+  "re": "^ta cà phê"
+ },
+ {
+  "id": "trungnguyenlegend",
+  "name": "Trung Nguyên Legend",
+  "color": "#9a6324",
+  "re": "^(c[aà] ?ph[eê]|caf[eé]|cf|quán|làng|tiệm|công ty| |-)*tru(ng|ong) nguy[eê]n( cof| caf| legend| e.?cof| |-|$)|^e.coffee( việt nam)?$"
+ },
+ {
+  "id": "thecoffeehouse",
+  "name": "The Coffee House",
+  "color": "#f58220",
+  "re": "^the cof+e+ house\\b"
+ },
+ {
+  "id": "nhecafe",
+  "name": "Nhẹ Cafe",
+  "color": "#80cbc4",
+  "re": "^nhẹ cafe"
+ },
+ {
+  "id": "dreambeans",
+  "name": "Dream Beans Coffee",
+  "color": "#6d1b7b",
+  "re": "dream beans"
+ }
+]

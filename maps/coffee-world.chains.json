@@ -168,13 +168,6 @@
 "count": 96
 },
 {
-"id": "thecoffeehouse",
-"name": "The Coffee House",
-"wikidata": "Q60775742",
-"color": "#e6194b",
-"count": 91
-},
-{
 "id": "pacificcoffee",
 "name": "Pacific Coffee",
 "wikidata": "Q7122398",
@@ -397,20 +390,6 @@
 "wikidata": "Q117236699",
 "color": "#b8336a",
 "count": 47
-},
-{
-"id": "waynescoffee",
-"name": "Wayne's Coffee",
-"wikidata": "Q2637272",
-"color": "#808000",
-"count": 46
-},
-{
-"id": "congcaphe",
-"name": "Cộng Cà Phê",
-"wikidata": "Q63864181",
-"color": "#e6194b",
-"count": 46
 },
 {
 "id": "chaipoint",
@@ -1288,17 +1267,17 @@
 "count": 3
 },
 {
-"id": "odinfoodcafe",
-"name": "Odin Foodcafé",
-"wikidata": "Q133457369",
-"color": "#469990",
-"count": 3
-},
-{
 "id": "flocafe",
 "name": "Flocafé",
 "wikidata": "Q5459945",
 "color": "#7d5ba6",
+"count": 3
+},
+{
+"id": "odinfoodcafe",
+"name": "Odin Foodcafé",
+"wikidata": "Q133457369",
+"color": "#469990",
 "count": 3
 },
 {

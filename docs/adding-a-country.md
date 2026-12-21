@@ -59,7 +59,8 @@ Copy the closest existing entry. The fields that need thought:
 - `nsi_include`: which Name Suggestion Index entries apply. Lower-case ISO2 plus the M49 region codes that
   cover the country ("001" world, "150" Europe, "142" Asia, "035" South-East Asia, "053" Australia/NZ…).
 - Non-Latin names: see Japan's settings (`unicode_names`, `prefer_en`, `nsi_extra_names`) and the
-  `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia.
+  `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia. Latin letters that don't decompose (đ) go in `letters`
+  (Vietnam). In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter.
 - `aggMaxZoom`: where regions give way to dots. Smaller regions want a higher number (US 5, Japan 7).
 
 ## 4. Overrides and curated chains

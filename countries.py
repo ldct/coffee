@@ -100,6 +100,38 @@ AUNZ_SELECT = americas_select("coffee|espresso|starbucks|gloria jean|coffee club
 TH_SELECT = americas_select("coffee|espresso|กาแฟ|คอฟฟี่|starbucks|สตาร์บัคส์|amazon|อเมซอน|punthai|พันธุ์ไทย|black canyon|แบล็คแคนยอน|"
                             "inthanin|อินทนิล|doi chaang|ดอยช้าง|chao doi|ชาวดอย|wawee|วาวี|arabitia|d''oro|coffee club|dunkin|tom n toms|barista")
 
+# Vietnam: amenity=cafe is mostly ordinary street cafés and coffee shops ("cà phê", also spelt cafe, café, caphe, cf), which count, but
+# also milk tea and lemon tea (trà sữa, trà chanh), juice and smoothies (nước ép, sinh tố), dessert (chè, kem) and eateries (quán ăn,
+# cơm, phở, bún, bánh mì…). A café with such a name is left out unless the name also says coffee, and so are karaoke, billiards and
+# gaming places; one whose cuisine is only tea, dessert or food too. Matched twice, on the name with diacritics (chè = dessert, che =
+# to cover; phở = noodles, phố = street; ga = station, gà = chicken) and without (many names are typed that way). "Giải khát"
+# (refreshments) stalls sell coffee and count. Restaurants and fast food count if the name says coffee / cà phê ("cafe" alone is
+# usually a restaurant for tourists) and nothing about food, or they are a coffee chain. Tea chains, internet cafés etc. are in exclude_re.
+VN_COFFEE = "cof+e|\\bca ?phe\\b|caphe|\\bca fe\\b|\\bka ?phe|espresso|expresso|cappuc|capuc|barista|roaster|latte\\b|кофе"      # no diacritics
+VN_CAFE = VN_COFFEE + "|caf+e|\\bkaf+[ei]|\\bcf\\b|\\bcfe|\\bcafs?\\b|кафе"
+VN_CHAINS = "highlands|starbucks|trung nguyen|phuc long|katinat|ong bau|three o.?clock|viva (star|reserve|to go)|urban station|\\bmilano\\b|\\bguta\\b|dunkin|mccaf|arabica"
+VN_NOT = " (trà|chá|chè|kem|bún|lẩu|ốc|m[ìỳ]|gà|bò|chay|bia|xôi|cháo|bếp|vịt|cơm|phở) |sữa (chua|đậu)|đá bào|tàu hủ|tào phớ|đậu (hủ|nành)|rau (má|câu)|sinh tố|nước (ép|mía|dừa|mát|đá)|bánh|" \
+         "nướng|hải sản|hủ tiếu|ăn vặt|quán ăn|tiệm ăn|đồ ăn|ẩm thực|nhậu|căn tin|nhà hàng|nhà nghỉ|trường (tiểu|trung) học|thẩm mỹ|công ty|bất động sản|sàn gỗ|столов|пиц|ресторан|стейк|茶"
+VN_NOT_A = "\\bteas?\\b|tea(house|room|pub|press|fox)|[a-z]tea\\b|\\b(may|cing|qing|min|zao|ma)(cha| cha)\\b|\\b(hong )?tra (sua|chanh|da|dao|tac|tien|hoa|cuc|quan|that|dau)\\b|\\bcha tra|boba|matcha|" \
+           " che |ice ?cream|gelato|yogh?urt|dessert|bingsu|flan\\b|sua chua|soya|sinh to\\b|nuoc (ep|mia|dua)|juice|smoothie|\\bdonut|waffle|crepe|bakery|patisserie|cake|banh (mi|xeo|trang|canh|ngot)|" \
+           "\\bcom (tam|ga|nieu|van phong|bac|binh dan)|\\bpho (bo|ga|24)\\b|\\bbun (bo|cha|rieu)|\\blau (de|bo|ga)\\b|hai san|\\bbo ne\\b|\\bbep\\b|quan an\\b|tiem an\\b|do an\\b|an vat|quan chay|nha hang|" \
+           "restaurant|\\bfood|cuisine|canteen|kitchen|eatery|buffet|hot ?pot|grill|pizza|burger|\\bbbq\\b|steak|seafood|noodle|sushi|vegan|vegetarian|bubble|milk ?tea|karaoke|billiard|\\bbida|\\bbi a\\b|\\bbeer|" \
+           "\\bbar\\b|\\bpub\\b|cocktail|massage|\\bspa\\b|hotel|hostel|homestay|gaming|\\bgames?\\b|\\bnet\\b|internet|cyber|e-?sport|pickleball"
+VN_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, nfc_normalize(lower(coalesce(brand,'') || ' | ' || coalesce(name[1],''))) txt, coalesce(cuisine, []) cz FROM pois),
+a AS (SELECT *, ' ' || regexp_replace(txt, '[^\\pL\\pN]+', ' ', 'g') || ' ' words, replace(strip_accents(txt), 'đ', 'd') plain FROM r),   -- RE2's \\b is ASCII-only
+s AS (SELECT *, regexp_matches(plain, '{VN_COFFEE}') coffee, regexp_matches(plain, '{VN_CAFE}') cafe, regexp_matches(plain, '{VN_CHAINS}') chain,
+             regexp_matches(words, '{VN_NOT}') OR regexp_matches(plain, '{VN_NOT_A}') other FROM a)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (cafe OR chain
+                              OR (NOT other AND coalesce(shop,'') NOT IN ('beverages','tea','bakery')
+                                  AND (list_contains(cz,'coffee_shop') OR len(cz) = 0 OR list_has_any(cz, ['coffee','cafe'])))))
+    OR coalesce(shop,'') LIKE '%coffee%'
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (coffee AND NOT other))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience')
+  AND NOT regexp_matches(txt || ' | ' || plain, ?)
+"""
+
 # Philippines: amenity=cafe is mostly coffee shops, but also milk tea shops (on every corner, often with tea puns: "Serendipitea"),
 # carinderias, canteens and other eateries, and internet cafés (pisonet). Like Taiwan, a café whose name says tea, or whose cuisine
 # is tea / bubble tea or Filipino food, is left out unless it also says coffee; tea brands without such a word, eateries and internet
@@ -361,6 +393,19 @@ COUNTRIES = {
         branch_prefix="สาขา|branch\\b",   # "คาเฟ่ อเมซอน สาขาบางนา" -> "คาเฟ่ อเมซอน"
         curated="maps/coffee-th.curated.json",
         select=TH_SELECT,
+    ),
+    "vn": dict(
+        name="Vietnam",
+        a3="VNM", short="Vietnam", center=[107.0, 16.0], zoom=4.8, aggMaxZoom=7, regionNoun="district",
+        outline="regions",           # union of the districts (they follow the coastline)
+        # geoBoundaries gbOpen VNM ADM2 (OCHA / Government of Viet Nam): the districts of before the 2025 reform, without the two
+        # archipelago districts; labels "Hoàn Kiếm, Hà Nội", "Quận 1, Hồ Chí Minh" (prep_vn_boundary.py)
+        regions=dict(file="data/boundary/vn-districts.geojson", label="{label}", simplify=0.0025),
+        nsi_include=("001", "vn", "142", "035"),
+        letters={"đ": "d", "Đ": "D", "Ð": "D", "ð": "d"},   # the last two are Icelandic eths, often typed for đ
+        name_prefix="quan ca phe|quan cafe|quan caphe|quan coffee|tiem ca phe|tiem cafe|ca phe|cafe|caphe|cf|quan|tiem",   # "Quán cà phê Milano" -> "milano"
+        curated="maps/coffee-vn.curated.json",
+        select=VN_SELECT,
     ),
     "ph": dict(
         name="Philippines",
