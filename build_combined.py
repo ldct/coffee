@@ -3,21 +3,36 @@ Run after build_coffee.py + build_regions.py for every country; no OSM data is r
 
 Writes, with chains numbered by their position in web/coffee/chains.json (0 = independent, i = chains[i-1]):
   web/coffee/chains.json      id, name, colour, logo, count, and alt: other names the chain's shops commonly go by
-  web/coffee/CC/points.bin    [u32 n][f32 lon*n][f32 lat*n][u16 chain*n], loaded by the page when CC's dots come into view
+  web/coffee/CC/points.bin    [u32 n][f32 lon*n][f32 lat*n][u16 chain*n], loaded by the page when CC's dots come into view;
+                              shops in Z-order (Morton code of lon/lat), so neighbours in the file are neighbours on the map
   web/coffee/CC/names.json    [[name, osm ref], ...] in the same order, for the list and the text filter
+  web/coffee/CC/details/K.json  website, opening hours and cuisine of shops K*DCHUNK .. (K+1)*DCHUNK-1 in that order, for the
+                              popup (they are not in the tiles): per shop 0 (none) or [website, opening_hours, cuisine], "" = missing
   web/coffee/CC/regions.json  {"start": id of CC's first region, "regions": [[label lon, label lat, shops, [chain, count, ...]], ...]}:
                               precomputed chain counts per region, for the region colours and the share bar at low zoom
   web/coffee/countries.geojson  one feature per country (id = index), outline for the world view, properties
-                              {cc, name, n, counts: [chain, count, ...], rstart, rcount, cells: [1° cells with shops, lat+90)*360 + lon+180]}
+                              {cc, name, n, counts: [chain, count, ...], rstart, rcount, cells: [1° cells with shops, lat+90)*360 + lon+180],
+                              dchunk: shops per details file}
   web/coffee/regions.pmtiles  region shapes (layer "regions", feature id = region id, properties name, cc), via tippecanoe
-and data/coffee-all.ndjson (for tippecanoe -> web/coffee/coffee.pmtiles)."""
-import json, os, struct, subprocess, numpy as np, shapely
+and data/coffee-all.ndjson (for tippecanoe -> web/coffee/coffee.pmtiles; name, osm, chain and cc only, the details are fetched
+from CC/details/ when a popup opens)."""
+import json, os, shutil, struct, subprocess, numpy as np, shapely
 from collections import Counter, defaultdict
 from shapely.geometry import shape, mapping
 
 from countries import COUNTRIES
 CCS = [(cc, C["name"]) for cc, C in COUNTRIES.items()]
 OUT = "web/coffee"
+DCHUNK = 256          # shops per details file: 2 to 5 KB with brotli
+DETAILS = ("website", "opening_hours", "cuisine")   # only shown in the popup: kept out of the tiles
+
+def zorder(lon, lat):   # Morton code of 16-bit lon/lat, so sorting by it keeps nearby shops together
+    def spread(v):
+        v = v.astype(np.uint64)
+        for sh, m in ((8, 0x00FF00FF), (4, 0x0F0F0F0F), (2, 0x33333333), (1, 0x55555555)): v = (v | (v << np.uint64(sh))) & np.uint64(m)
+        return v
+    x = np.clip((lon.astype(float) + 180) / 360 * 65535, 0, 65535); y = np.clip((lat.astype(float) + 90) / 180 * 65535, 0, 65535)
+    return spread(x) | (spread(y) << np.uint64(1))
 os.makedirs(OUT, exist_ok=True)
 
 # chains: join on id, add up counts, order by total
@@ -47,10 +62,22 @@ with open("data/regions-all.ndjson", "w") as rfh:
         lon = np.frombuffer(buf, np.float32, n, 4); lat = np.frombuffer(buf, np.float32, n, 4 + 4 * n)
         remap = np.array([0] + [pos[c["id"]] for c in per[cc]], np.uint16)
         ci = remap[np.frombuffer(buf, np.uint16, n, 4 + 8 * n)]
-        with open(f"{O}/points.bin", "wb") as fh:
-            fh.write(struct.pack("<I", n)); fh.write(lon.tobytes()); fh.write(lat.tobytes()); fh.write(ci.tobytes())
         names = json.load(open(f"{D}/names.json"))
-        json.dump(names, open(f"{O}/names.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        T = {"node": "n", "way": "w", "relation": "r"}
+        props = [json.loads(line)["properties"] for line in open(f"data/coffee-{cc}.ndjson")]
+        assert len(props) == n and all(T[p["osm"].split("/")[0]] + p["osm"].split("/")[1] == ref for p, (_, ref) in zip(props, names)), cc
+        perm = np.argsort(zorder(lon, lat), kind="stable")      # files in Z-order; everything below uses the original order
+        with open(f"{O}/points.bin", "wb") as fh:
+            fh.write(struct.pack("<I", n)); fh.write(lon[perm].tobytes()); fh.write(lat[perm].tobytes()); fh.write(ci[perm].tobytes())
+        json.dump([names[i] for i in perm], open(f"{O}/names.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        shutil.rmtree(f"{O}/details", ignore_errors=True); os.makedirs(f"{O}/details")
+        det = []
+        for i in perm:
+            d = [props[i].get(k) or "" for k in DETAILS]
+            while d and not d[-1]: d.pop()
+            det.append(d or 0)
+        for k in range(0, n, DCHUNK):
+            json.dump(det[k:k + DCHUNK], open(f"{O}/details/{k // DCHUNK}.json", "w"), ensure_ascii=False, separators=(",", ":"))
         for c, (nm, _) in zip(ci.tolist(), names):
             if c and nm: shopnames[c][nm.strip().lower()] += 1
         gj = json.load(open(f"{D}/counties.geojson"))
@@ -70,7 +97,7 @@ with open("data/regions-all.ndjson", "w") as rfh:
         g = json.loads(json.dumps(mapping(outline)), parse_float=lambda x: round(float(x), 2))
         cells = np.unique(np.minimum(np.floor(lat.astype(float) + 90), 179).astype(int) * 360 + np.minimum(np.floor(lon.astype(float) + 180), 359).astype(int))
         countries.append({"type": "Feature", "id": k, "properties": {"cc": cc, "name": label, "n": n, "counts": pairs(ci), "rstart": nreg,
-                          "rcount": len(regs), "cells": cells.tolist()}, "geometry": g})
+                          "rcount": len(regs), "cells": cells.tolist(), "dchunk": DCHUNK}, "geometry": g})
         nreg += len(regs); N += n
         print(cc, n, "points,", len(regs), "regions")
 assert nreg < 2 ** 32
@@ -97,5 +124,6 @@ with open("data/coffee-all.ndjson", "w") as fh:
     for cc, _ in CCS:
         for line in open(f"data/coffee-{cc}.ndjson"):
             f = json.loads(line); f["properties"]["cc"] = cc
+            for k in DETAILS: f["properties"].pop(k, None)
             fh.write(json.dumps(f, ensure_ascii=False) + "\n")
 print(N, "points,", len(chains), "chains,", nreg, "regions")

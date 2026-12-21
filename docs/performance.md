@@ -15,10 +15,22 @@ Then, per country, only once it is in view (a country is in view if one of its c
 | region shapes, `regions.pmtiles` | tiles in view, from zoom 2 | up to ~180 KB a tile; ~350 KB for the US view |
 | region counts, `CC/regions.json` | from zoom 2 (`worldMaxZoom` − 0.5) | 4 to 35 KB (US) |
 | shops and names, `CC/points.bin` + `CC/names.json` | from `aggMaxZoom` − 0.75 | US 1.3 MB, most countries 100 to 500 KB |
-| shop dots, `coffee.pmtiles` | tiles in view, from `aggMaxZoom` | ~1 MB for a dense view |
+| shop dots, `coffee.pmtiles` | tiles in view, from `aggMaxZoom` | ~0.55 MB for a dense view |
+| a shop's website, hours and cuisine, `CC/details/K.json` | when its popup opens | 0.2 to 4.7 KB (256 shops) |
 
 Measured with Chrome on the VM (bytes on the wire, without the basemap and logos): US at zoom 3.6 0.61 MB, the
-world at zoom 1.2 0.23 MB, western Europe at zoom 5.5 0.51 MB, the US east coast at zoom 6 (dots) 2.8 MB.
+world at zoom 1.2 0.23 MB, western Europe at zoom 5.5 0.51 MB, the US east coast at zoom 6 (dots) 1.83 MB, of which
+`coffee.pmtiles` is 0.54 MB and the US and Canadian shops and names 1 MB.
+
+The shop tiles carry only what the map draws or filters on: `name` (labels from zoom 15, and the text filter), `chain`,
+`cc` (which country's dot layer) and `osm` (to find the shop's details). Website, opening hours and cuisine were 48% of
+the property bytes but only appear in the popup, so they are in `CC/details/K.json` instead: shops K×256 to K×256+255
+in `points.bin` order, which `build_combined.py` sorts in Z-order (Morton code of lon/lat) so a chunk covers a small area
+and clicking around a town usually needs one or two of them. The popup finds the shop's index from its OSM ref in
+`names.json` (already loaded with the dots), shows the name and chain at once with "loading…", and fills in the rest
+when the chunk arrives (normally well under a second). Dropping them cut the zoom-6 east coast view's `coffee.pmtiles`
+from 0.91 MB to 0.54 MB, and the file from 127 MB to 93 MB. The Singapore map is plain GeoJSON with every property and
+doesn't use this.
 
 Logos (`web/logos/`, 554 PNGs of up to 128 px, 2.3 MB in all, about 4 KB each) load only when something shows them:
 the share bar and the list use plain `<img>` tags, and the map's badges are made when the icon layer (zoom 12.5+)
@@ -68,8 +80,12 @@ SwiftShader: `node shot.js URL out.png WAIT_MS 'JS expression'` (screenshot, con
 
 - **Smaller shapes.** TopoJSON stores each shared border once instead of twice. Less important now that shapes are
   tiled; tippecanoe already simplifies per zoom (`--detect-shared-borders` keeps neighbours' edges identical).
-- **Names before they're needed.** `names.json` (US 0.8 MB) loads with the shops, but is only needed for the list
-  and the text filter. It could wait until either is used.
+- **Names before they're needed.** `names.json` (US 0.54 MB) loads with the shops, but is only needed for the list,
+  the text filter and finding a shop's popup details. It could wait until one of them is used (the popup would then
+  need another way to find the shop's index, e.g. the index as a tile property instead of `osm`).
+- **Slimmer tiles still.** `coffee.pmtiles` is now mostly names and OSM refs. Names are only drawn from zoom 15; below
+  that they're only there for the text filter, which could filter by `chain` and the shop indices from `names.json`
+  instead.
 
 ## Limits to keep in mind
 

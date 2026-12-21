@@ -50,9 +50,9 @@ python build_db.py CC
 python build_coffee.py CC
 python build_regions.py CC
 
-# 4. once all the countries are built: merge them into web/coffee/ (chains joined by id, per-country shops and region
-#    counts in web/coffee/CC/, region shapes as web/coffee/regions.pmtiles via tippecanoe, country outlines and totals
-#    for the world view) and data/coffee-all.ndjson, then the shop vector tiles
+# 4. once all the countries are built: merge them into web/coffee/ (chains joined by id, per-country shops, region
+#    counts and popup details (website, hours, cuisine; CC/details/) in web/coffee/CC/, region shapes as web/coffee/regions.pmtiles via tippecanoe, country outlines and totals
+#    for the world view) and data/coffee-all.ndjson (without the popup details), then the shop vector tiles
 python build_combined.py
 # 4b. every other country, country level only -> data/rg_world/ (~350 MB fetched, under a minute), web/coffee/world.json
 python extract_world.py

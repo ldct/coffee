@@ -26,13 +26,37 @@ function badgeHTML(c) {
   if (c === INDIE) return `<span class="badge" style="--c:${c.color};background-image:url(${CFG.icon})"></span>`;
   return `<span class="badge txt" style="--c:${c.color}">${esc(initials(c.name))}</span>`;
 }
-function popup(f) {
+const detailsHTML = p => (p.cuisine ? `<div>Cuisine: ${esc(p.cuisine)}</div>` : '') + (p.opening_hours ? `<div>Hours: ${esc(p.opening_hours)}</div>` : '') +
+  (p.website ? `<div><a href="${esc(p.website)}" target="_blank" rel="noopener">website</a></div>` : '');
+function popup(f, pending) {   // pending: the details (cuisine, hours, website) aren't in f and are being fetched
   const p = f.properties, c = chainOf(f), title = p.name || p.brand || '(unnamed)';
   return `<div class="pop"><h3>${badgeHTML(c)} ${esc(title)}</h3>
-  ${c !== INDIE ? `<div>Chain: ${esc(c.name)}</div>` : ''}${p.cuisine ? `<div>Cuisine: ${esc(p.cuisine)}</div>` : ''}
-  ${p.opening_hours ? `<div>Hours: ${esc(p.opening_hours)}</div>` : ''}
-  ${p.website ? `<div><a href="${esc(p.website)}" target="_blank" rel="noopener">website</a></div>` : ''}
+  ${c !== INDIE ? `<div>Chain: ${esc(c.name)}</div>` : ''}${pending ? '<div class="pop-more">loading…</div>' : detailsHTML(p)}
   <div><a href="https://www.openstreetmap.org/${esc(p.osm)}" target="_blank" rel="noopener">view / edit on OSM</a></div></div>`;
+}
+// The shop tiles only carry name, osm, chain and cc; on the combined map a shop's website, hours and cuisine are in
+// CC/details/K.json (dchunk shops per file, in points.bin order), fetched when its popup opens. The shop's index comes from its
+// OSM ref in names.json, which is loaded (or loads now) with the country's shops.
+async function shopDetails(f) {
+  const p = f.properties, c = CCS && CCS.find(c => c.cc === p.cc);
+  if (!c || !c.dchunk || !p.osm) return null;
+  if (!c.storeP) ensureLoaded(c, c.aggMaxZoom);
+  await c.storeP;
+  const st = c.store; if (!st) throw new Error(`${c.cc} shops not loaded`);
+  if (!st.idx) { st.idx = new Map(); st.names.forEach(([, ref], i) => st.idx.set(ref, i)); }
+  const [t, id] = p.osm.split('/'), i = st.idx.get({node: 'n', way: 'w', relation: 'r'}[t] + id);
+  if (i == null) return null;
+  const k = Math.floor(i / c.dchunk), det = c.det = c.det || {};
+  det[k] = det[k] || fetchLogged(`${c.cc}/details/${k}.json`, 'json').catch(err => { delete det[k]; throw err; });
+  const d = (await det[k])[i % c.dchunk] || [];
+  return {website: d[0], opening_hours: d[1], cuisine: d[2]};
+}
+function openPopup(f) {
+  const pop = new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(f, TILES)).addTo(map);
+  if (!TILES) return;
+  const fill = html => { const el = pop.getElement() && pop.getElement().querySelector('.pop-more'); if (el) el.outerHTML = html; };
+  shopDetails(f).then(d => fill(d ? detailsHTML(d) : ''),
+                      err => { console.warn('shop details failed:', err); fill('<div class="pop-more">details couldn’t be loaded</div>'); });
 }
 
 // ---------- map ----------
@@ -129,7 +153,7 @@ async function initMap() {
     'text-size': 12, 'text-offset': [0, 1.9], 'text-anchor': 'top', 'text-optional': true, 'text-font': ['Noto Sans Regular']},
     paint: {'text-color': '#3b2314', 'text-halo-color': '#fff', 'text-halo-width': 1.5}});
   for (const {id: l} of SHOP_LAYERS) {
-    map.on('click', l, e => new maplibregl.Popup().setLngLat(e.features[0].geometry.coordinates).setHTML(popup(e.features[0])).addTo(map));
+    map.on('click', l, e => openPopup(e.features[0]));
     map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
     map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
   }
@@ -166,7 +190,7 @@ function makeStore(props, lon, lat, ci, names, feats) {
 function featureOf(st, i) {
   if (st.feats) return st.feats[i];
   const T = {n: 'node', w: 'way', r: 'relation'}, [name, ref] = st.names[i];
-  return {properties: {name: name || undefined, osm: T[ref[0]] + '/' + ref.slice(1), chain: st.ci[i] ? CH[st.ci[i]].id : undefined},
+  return {properties: {name: name || undefined, osm: T[ref[0]] + '/' + ref.slice(1), chain: st.ci[i] ? CH[st.ci[i]].id : undefined, cc: st.cc},
           geometry: {coordinates: [st.lon[i], st.lat[i]]}};
 }
 
@@ -391,14 +415,7 @@ function renderList(items, zoomIn) {   // a number (too many to list, or zoomIn:
   list.replaceChildren(...feats.map(f => {
     const li = document.createElement('li'), c = chainOf(f);
     li.innerHTML = `${badgeHTML(c)}<span>${esc(label(f) || '(unnamed)')}<small>${esc(c !== INDIE ? c.name : (f.properties.cuisine || ''))}</small></span>`;
-    li.onclick = () => { if (!map) return; map.flyTo({center: f.geometry.coordinates, zoom: 16});
-      if (!TILES) { new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(f)).addTo(map); return; }
-      // tile mode: full properties live in the vector tiles; pick them up once the map has arrived
-      map.once('idle', () => {
-        const hit = map.querySourceFeatures('boba', {sourceLayer: CFG.layer}).find(t => t.properties.osm === f.properties.osm);
-        new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popup(hit || f)).addTo(map);
-      });
-    };
+    li.onclick = () => { if (!map) return; map.flyTo({center: f.geometry.coordinates, zoom: 16}); openPopup(f); };
     return li;
   }));
 }
@@ -426,7 +443,7 @@ Promise.all([TILES ? null : fetchLogged('data.geojson', 'json'), fetchLogged('ch
     window.COUNTRIES_GJ = cgj;
     CCS.forEach((c, k) => {
       const p = cgj.features[k].properties; if (p.cc !== c.cc) throw new Error('countries.geojson out of order');
-      Object.assign(c, {k, n: p.n, counts: p.counts, rstart: p.rstart, rcount: p.rcount,
+      Object.assign(c, {k, n: p.n, counts: p.counts, rstart: p.rstart, rcount: p.rcount, dchunk: p.dchunk,
                         cx: Int16Array.from(p.cells, v => v % 360 - 180), cy: Int16Array.from(p.cells, v => Math.floor(v / 360) - 90)});
     });
     n = CCS.reduce((s, c) => s + c.n, 0);
