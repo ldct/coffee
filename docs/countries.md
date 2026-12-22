@@ -424,6 +424,40 @@ supplier. On On Kafe, Mozart Cafe (Ankara) and Fredonia (Marmaris) are local cha
 
 Turkish needed no code change: the dotless ı was dropped from names like Vietnam's đ, so `letters` maps it to i (İ is taken apart correctly).
 
+## South Africa
+
+213 municipalities (205 local, 8 metropolitan) from geoBoundaries ADM3, which is the Municipal Demarcation Board's file of 2020; ADM2 is the 52 districts.
+The file is clean: official counts per province, no gaps or overlaps, coastline followed, Robben Island in, Prince Edward Islands not in it. About fifteen
+names were misspelt or old (Mafikeng, Ventersdorp/Tlokwe, Greater Tubatse/Fetakgomo) and are fixed. Emalahleni exists in two provinces, so labels carry the province.
+The metros are one region each. Cape Town, Johannesburg and Tshwane hold half the shops, and that is a limit of this level. The board also publishes wards, but
+they are numbered, not named, and there are over 4,000.
+
+**Lesotho** is a hole in South Africa. `build_combined.py` used to fill every hole in a country's outline, so Lesotho would have been painted over
+at world zoom and a click there would have opened both countries' popups. It now keeps holes over 1 square degree. The largest hole in any other country is
+0.37 (a gap in the simplified US counties), so no other outline changed. A smaller enclave would need a lower limit or a check against Natural Earth.
+
+**Borders** follow the source: Qacha's Nek in Lesotho, which Natural Earth partly had in South Africa, moved out, and the rest camps on the South African side of the
+Kgalagadi park (Twee Rivieren, Nossob) moved in from Botswana. Ficksburg, Ladybrand, Musina, Komatipoort and Alexander Bay are in; Maseru, Maputsoe,
+Beitbridge, Ressano Garcia and Oranjemund are out.
+
+1,545 shops, 27% in chains; the old world view had 1,720 and 17%. The rise is mostly Mugg & Bean branches mapped as restaurants, untagged Vida e Caffè
+and Seattle branches, and the chains without a Wikidata item. Mugg & Bean (97) leads 22 municipalities, Vida e Caffè (76) and Bootlegger (83) 8 each. Bootlegger leads Cape Town, Mugg & Bean the other
+metros. In 67 municipalities there are only independents, and in 93 no coffee shop is mapped, mostly in the former homelands and the Northern Cape. Every
+local chain has under 100 shops, so the regions they lead are grey ("Other chain").
+
+**Mugg & Bean counts** although it serves full meals: it calls itself a coffee shop, OpenStreetMap's tag for it is `cafe` with `coffee_shop`, and 68 of its 97
+branches are mapped that way. Tashas, News Cafe, Life Grand Cafe, Cappuccinos, Papachino's and Nino's are restaurants or bars first and are out.
+
+**Cafe as a corner shop.** A South African "cafe" can be a shop that sells bread, airtime and fried food. Names that say so are out (Corner Cafe, spaza, tuck shop,
+supermarket, take away), but "Central Cafe" or "Kareedouw Cafe" can't be told apart from a coffee shop and count. So do the 100 cafés without a name. Farm
+stalls and tea gardens are out unless the name or cuisine says coffee, like tea rooms in the UK; some of them do serve coffee and cake.
+
+**Petrol stations.** Vida e Caffè and Seattle Coffee Company have branches in Shell and Caltex shops, which count as real chains. Torrador (7) is what Vida e Caffè
+runs at most Shell stations and has its own name and Wikidata item, so it stays separate from Vida. Wild Bean (BP) is out, as in Australia.
+
+**Same names.** "The Daily" (7 of the 11) is taken to be The Daily Coffee Café, a franchise with about 30 branches. "Dulce" is Dulcé Café, "Plato" is Platō Coffee. The three
+Costas may not all be the British chain, but nothing says otherwise. Naked, Co.fi and Roast Republic repeat two or three times without proof of being chains.
+
 ## France
 
 Départements from geoBoundaries (IGN), and the outline of metropolitan France is their union. Overseas

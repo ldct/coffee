@@ -24,6 +24,7 @@ means different things in different countries, and it was wrong more often than 
 | China | 2,391 old counties, cities' districts merged | 2,848 counties and districts (ADM3) |
 | India | 735 districts, one of them the part of Kashmir outside India's control | the other 734, cut back at the disputed borders |
 | Turkey | 999 units according to the API, but the file has the official 973 | same |
+| South Africa | 52 districts | 213 municipalities (ADM3) |
 | Philippines | 87 provinces | 1,647 municipalities (ADM3) |
 | South Korea | 228 units, one missing | 250 si/gun/gu (KOSTAT) |
 | Taiwan | 368 townships | same |

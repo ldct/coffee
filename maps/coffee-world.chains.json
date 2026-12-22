@@ -126,13 +126,6 @@
 "count": 97
 },
 {
-"id": "wildbeancafe",
-"name": "Wild Bean Cafe",
-"wikidata": "Q61804826",
-"color": "#42d4f4",
-"count": 91
-},
-{
 "id": "coffeeberry",
 "name": "Coffee Berry",
 "wikidata": "Q115323784",
@@ -154,18 +147,18 @@
 "count": 83
 },
 {
+"id": "wildbeancafe",
+"name": "Wild Bean Cafe",
+"wikidata": "Q61804826",
+"color": "#42d4f4",
+"count": 81
+},
+{
 "id": "pravdacoffee",
 "name": "Pravda Coffee",
 "wikidata": "Q139555237",
 "color": "#f58231",
 "count": 81
-},
-{
-"id": "bootleggercoffeecompany",
-"name": "Bootlegger Coffee Company",
-"wikidata": "Q116646503",
-"color": "#263238",
-"count": 80
 },
 {
 "id": "stolle",
@@ -200,13 +193,6 @@
 "name": "Santagloria",
 "wikidata": "Q54606497",
 "color": "#800000",
-"count": 71
-},
-{
-"id": "muggbean",
-"name": "Mugg & Bean",
-"wikidata": "Q6932113",
-"color": "#4363d8",
 "count": 71
 },
 {
@@ -264,13 +250,6 @@
 "wikidata": "Q98642885",
 "color": "#7d5ba6",
 "count": 55
-},
-{
-"id": "vidaecaffe",
-"name": "Vida e Caffè",
-"wikidata": "Q7927650",
-"color": "#c2185b",
-"count": 53
 },
 {
 "id": "casadopaodequeijo",
@@ -348,13 +327,6 @@
 "wikidata": "Q130279387",
 "color": "#e6194b",
 "count": 38
-},
-{
-"id": "seattlecoffeecompany",
-"name": "Seattle Coffee Company",
-"wikidata": "Q116646221",
-"color": "#0277bd",
-"count": 36
 },
 {
 "id": "viva",
@@ -634,13 +606,6 @@
 "name": "Франс.уа",
 "wikidata": "Q122361953",
 "color": "#9a6324",
-"count": 18
-},
-{
-"id": "platocoffee",
-"name": "Plato Coffee",
-"wikidata": "Q130216194",
-"color": "#f58231",
 "count": 18
 },
 {
@@ -928,27 +893,6 @@
 "name": "Tanker",
 "wikidata": "Q132157518",
 "color": "#e6194b",
-"count": 6
-},
-{
-"id": "nuhealthfood",
-"name": "Nü Health Food",
-"wikidata": "Q130400175",
-"color": "#800000",
-"count": 6
-},
-{
-"id": "woolworths",
-"name": "Woolworths",
-"wikidata": "Q8033997",
-"color": "#b8336a",
-"count": 6
-},
-{
-"id": "torrador",
-"name": "Torrador",
-"wikidata": "Q116645762",
-"color": "#3f88c5",
 "count": 6
 },
 {

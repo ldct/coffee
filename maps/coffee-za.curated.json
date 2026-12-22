@@ -1,0 +1,104 @@
+[
+ {
+  "id": "vidaecaffe",
+  "name": "Vida e Caffè",
+  "re": "\\bvid[ae] [aeéè] ? ?caff?[eèé]",
+  "color": "#c2185b"
+ },
+ {
+  "id": "muggbean",
+  "name": "Mugg & Bean",
+  "re": "\\bmugg?s? ?(&|and|.?n.?) ?bean",
+  "color": "#4363d8"
+ },
+ {
+  "id": "platocoffee",
+  "name": "Platō Coffee",
+  "re": "^plat[oō]( coffee|$)",
+  "color": "#f58231"
+ },
+ {
+  "id": "lzamotherland",
+  "name": "Motherland Coffee Company",
+  "re": "^motherland coffee",
+  "color": "#6d4c41"
+ },
+ {
+  "id": "lzathedaily",
+  "name": "The Daily Coffee Café",
+  "re": "^the daily( coffee( caf[eé])?)?$",
+  "color": "#00897b"
+ },
+ {
+  "id": "lzaxpresso",
+  "name": "Xpresso Café",
+  "re": "^xpresso( caf[eé])?$",
+  "color": "#e65100"
+ },
+ {
+  "id": "lzadulce",
+  "name": "Dulcé Café",
+  "re": "^dulc[eé]( \\(.*\\)|('s)? caf[eé])?$",
+  "color": "#ad1457"
+ },
+ {
+  "id": "lzafego",
+  "name": "Fego Caffé",
+  "re": "^fego\\b",
+  "color": "#7b1fa2"
+ },
+ {
+  "id": "lzahouseofcoffees",
+  "name": "House of Coffees",
+  "re": "^house of coffees",
+  "color": "#5d4037"
+ },
+ {
+  "id": "lzawiesenhof",
+  "name": "Wiesenhof",
+  "re": "^wiesenhof",
+  "color": "#2e7d32"
+ },
+ {
+  "id": "lzashift",
+  "name": "Shift Espresso Bar",
+  "re": "^shift e[sx]presso",
+  "color": "#455a64"
+ },
+ {
+  "id": "lzafather",
+  "name": "Father Coffee",
+  "re": "^father (coffee|espresso)",
+  "color": "#212121"
+ },
+ {
+  "id": "lzatruth",
+  "name": "Truth Coffee",
+  "re": "^truth[ .]coffee",
+  "color": "#8d6e63"
+ },
+ {
+  "id": "lzabeanthere",
+  "name": "Bean There Coffee Company",
+  "re": "^bean there",
+  "color": "#c0392b"
+ },
+ {
+  "id": "lzabeansaboutcoffee",
+  "name": "Beans About Coffee",
+  "re": "beans about coffee",
+  "color": "#ef6c00"
+ },
+ {
+  "id": "lzadeluxe",
+  "name": "Deluxe Coffeeworks",
+  "re": "^deluxe( coffeeworks)?$",
+  "color": "#1565c0"
+ },
+ {
+  "id": "lzammcoffee",
+  "name": "MM Coffee",
+  "re": "^mm coffee",
+  "color": "#795548"
+ }
+]

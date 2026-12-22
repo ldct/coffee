@@ -341,6 +341,37 @@ WHERE ((amenity = 'cafe' AND (coffee OR ((list_has_any(cz, ['coffee_shop','coffe
   AND NOT regexp_matches(txt, ?)
 """
 
+# South Africa: amenity=cafe is mostly coffee shops and brunch cafés, but "cafe" (or "kafee") is also the old word for a corner shop that sells
+# bread, airtime and takeaways, and OSM has some of those as cafés, along with farm stalls (padstal), tea gardens, bakeries, bubble tea and sweets. So a
+# café counts unless its name (ZA_NOT) or cuisine says it is one of these and neither says coffee ("Farmstall Coffee Shop" counts); plain "Corner Cafe"
+# and "… Cafe & Take Away" don't. Restaurants and fast food count if they are a coffee-led chain (ZA_CHAIN: above all Mugg & Bean, a quarter of whose branches
+# are mapped as restaurants), say coffee and nothing about food, or have coffee_shop as a cuisine without a meal. Other café-named restaurants don't.
+# Chains that aren't coffee shops (Tashas, News Cafe, Kauai, Nü, Vovo Telo, WCafe, Wild Bean...) are in exclude_re. Matched on the name without accents.
+ZA_CHAIN = "\\bmugg?s? ?(&|and|.?n.?) ?bean|bootlegger.?s? (coffee|durb|rand)|\\bvid[ae] [ae] ? ?caff?e|seattle coffee|\\bplato coffee|torrador|starbucks|dunkin|mccafe|motherland coffee|" \
+           "house of coffees|wiesenhof|\\bfego\\b|(^|\\| )dulce( cafe)?$|the daily( coffee|$)|\\bxpresso|gloria jean|\\bcosta( coffee|$)|second cup|father coffee"
+ZA_COFFEE = "cof+e|coffe|kof+ie|kof+e+|kaffee|kaf+eine|caf+eine|\\besp?resso|expresso|presso\\b|barista|coffea|\\blatte\\b|cortado|cappuc+ino|\\bbrew(s|ed)?\\b|\\bbeans?\\b|" + ZA_CHAIN
+ZA_STRICT = "cof+e|kof+ie|kaffee|espresso|barista|" + ZA_CHAIN
+ZA_NOT = "baker|bakkery|bakkerij|bakehouse|patisser|boulang|croissant|\\bcakes?\\b|cooki|\\bsweet|chocol|cinnebon|cinnabon|donut|doughnut|ice ?cream|gelat|froz|yogh?urt|waffle|pancake|scone|dessert|" \
+         "\\bjuice|smoothie|\\bteas?\\b|tea ?(garden|room|house|shop|cafe)|teetuin|chapatea|karak|\\bchai|matcha|" \
+         "padstal|padstall|farm ?stal|toeriste ?stal|farm ?shop|farmers? market|trading post|butcher|biltong|spaza|tuck ?shop|super ?mark|super ?save|big save|mini ?mark|\\bstore\\b|\\bcash\\b|coke spons|" \
+         "(corner|cnr|coner) cafe$|take ?-?aways?|take ?-?out|fast ?food|\\bfish|\\bchips\\b|\\bpies?\\b|pizza|burger|\\bkota\\b|vetkoek|sushi|braai|bagels?\\b|sandwich|\\bmilk ?bar|milkshake|\\bgrill|restaura|" \
+         "\\bbar( |$)|\\bpub\\b|tavern|canteen|cafeteria|kantien|hotel|guest ?house|hostel|\\bsalon\\b|\\bspa\\b|wellness|canna|motorcycle|furniture|field office|information|info hub|permanently closed|\\bspares\\b|\\bengen\\b|info cafe|muz sal|\\bcats?\\b"
+ZA_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(strip_accents(coalesce(brand,'') || ' | ' || trim(coalesce(name[1],'')))) txt, list_transform(coalesce(cuisine, []), lambda x: lower(trim(x))) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{ZA_CHAIN}') chain, regexp_matches(txt, '{ZA_COFFEE}') coffee, regexp_matches(txt, '{ZA_STRICT}') strictly, regexp_matches(txt, '{ZA_NOT}') other,
+             list_has_any(cz, ['coffee_shop','coffee','coffee_shop,_light meals']) coffee_cz,
+             list_has_any(cz, ['pizza','burger','grill','chicken','sushi','steak_house','barbecue','fish_and_chips','seafood','fish','curry','indian','italian','japanese','mexican','fine_dining','african','pasta','buffet']) meal FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (chain OR ((coffee OR coffee_cz) AND NOT list_contains(cz,'bubble_tea'))
+                              OR (NOT other AND NOT meal AND NOT list_has_any(cz, ['bubble_tea','tea','ice_cream','sorbet','juice','smoothie','dessert','cake','waffle','pancake','bakery','german_bakery',
+                                                                                   'bagel','sandwich','health_food','frozen_yogurt','chocolate','donut','pies_and_coffee'])
+                                  AND coalesce(shop,'') NOT IN ('bakery','convenience','supermarket','farm','biltong','butcher','tea','confectionery','furniture','sports'))))
+    OR (coalesce(shop,'') LIKE '%coffee%' AND coalesce(amenity,'') NOT IN ('restaurant','fast_food','bar','pub'))
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (NOT other AND NOT meal AND (strictly OR coffee_cz)))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 # Germany: amenity=cafe is mostly real cafés: coffee shops and the traditional Café-Konditorei (coffee and cake: kept, that is the
 # German café), but also bakery cafés, Eiscafés (ice-cream parlours), shisha lounges, internet cafés, canteens (Cafeteria) and
 # café-restaurants. Left out: ice cream (cuisine ice_cream without coffee_shop/cake, or an Eiscafé / Gelateria name, or one of the
@@ -594,6 +625,17 @@ COUNTRIES = {
         letters={"ı": "i"},          # NFKD leaves the dotless i as it is, so it was dropped (İ does decompose)
         curated="maps/coffee-tr.curated.json",
         select=TR_SELECT,
+    ),
+    "za": dict(
+        name="South Africa",
+        a3="ZAF", short="South Africa", center=[24.7, -28.8], zoom=5.0, aggMaxZoom=6.5, regionNoun="municipality",
+        outline="regions",           # union of the municipalities (they follow the coastline; Lesotho is a hole in it)
+        # geoBoundaries gbOpen ZAF ADM3 (Municipal Demarcation Board via OCHA, 2020): 205 local and 8 metropolitan municipalities; labels
+        # "City of Cape Town, Western Cape", "Emalahleni, Mpumalanga" (prep_za_boundary.py)
+        regions=dict(file="data/boundary/za-municipalities.geojson", label="{label}", simplify=0.005),
+        nsi_include=("001", "za", "002", "202", "018"),
+        curated="maps/coffee-za.curated.json",
+        select=ZA_SELECT,
     ),
     "fr": dict(
         name="France",

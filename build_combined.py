@@ -92,7 +92,8 @@ with open("data/regions-all.ndjson", "w") as rfh:
                                   "geometry": f["geometry"]}, ensure_ascii=False) + "\n")
         json.dump({"start": nreg, "regions": regs}, open(f"{O}/regions.json", "w"), ensure_ascii=False, separators=(",", ":"))
         outline = shapely.union_all([shape(f["geometry"]).buffer(0) for f in gj["features"]]).simplify(0.05)
-        parts = [shapely.Polygon(p.exterior) for p in getattr(outline, "geoms", [outline]) if p.area > 0.02]   # no slivers/small islands
+        parts = [shapely.Polygon(p.exterior, [r for r in p.interiors if shapely.Polygon(r).area > 1])   # no gaps or lakes, but Lesotho stays a hole in South Africa
+                 for p in getattr(outline, "geoms", [outline]) if p.area > 0.02]   # no slivers/small islands
         outline = shapely.MultiPolygon(parts)
         g = json.loads(json.dumps(mapping(outline)), parse_float=lambda x: round(float(x), 2))
         cells = np.unique(np.minimum(np.floor(lat.astype(float) + 90), 179).astype(int) * 360 + np.minimum(np.floor(lon.astype(float) + 180), 359).astype(int))
