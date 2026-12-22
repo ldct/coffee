@@ -1,0 +1,224 @@
+[
+ {
+  "id": "cafecoffeeday",
+  "name": "Café Coffee Day",
+  "color": "#d71920",
+  "re": "\\bccds?\\b(?! brand)|caf+[eé]e?\\s+(cof+e[ey]?|caffee)\\s+day|coffee cafe day|^(d. )?cof+e[ey]?\\s?day( |$)|कॅफे कॉफी डे|कैफे कॉफी डे"
+ },
+ {
+  "id": "indiancoffeehouse",
+  "name": "Indian Coffee House",
+  "color": "#7a4b2a",
+  "re": "\\bind(ia|ai)n?\\s+cof+ee?\\s?house|\\bICH\\b|इंडियन कॉफी|इण्डियन कॉफी|ഇന്ത്യൻ കോഫി|இந்தியன் காபி|ইন্ডিয়ান কফি"
+ },
+ {
+  "id": "bluetokai",
+  "name": "Blue Tokai",
+  "color": "#1f8a9e",
+  "re": "blue ?tokai"
+ },
+ {
+  "id": "thirdwavecoffee",
+  "name": "Third Wave Coffee",
+  "color": "#d9a441",
+  "re": "^(the )?third ?wave"
+ },
+ {
+  "id": "baristaindia",
+  "name": "Barista",
+  "color": "#f58220",
+  "re": "^barr?ista($| lavazza| caf[eé]| coffee| dinner| gharuan)"
+ },
+ {
+  "id": "costa",
+  "name": "Costa",
+  "color": "#6d1f37",
+  "re": "^costa coffee"
+ },
+ {
+  "id": "nescafe",
+  "name": "Nescafé",
+  "color": "#b22222",
+  "re": "^nes ?caf[eé]"
+ },
+ {
+  "id": "arakucoffee",
+  "name": "Araku Coffee",
+  "color": "#2e6b4f",
+  "re": "^araku( |$)"
+ },
+ {
+  "id": "hattikaapi",
+  "name": "Hatti Kaapi",
+  "color": "#8a5a00",
+  "re": "^hatti (kaa?p+i|coffee)"
+ },
+ {
+  "id": "nothingbeforecoffee",
+  "name": "Nothing Before Coffee",
+  "color": "#222222",
+  "re": "^nothing before coffee"
+ },
+ {
+  "id": "cafedurga",
+  "name": "Cafe Durga",
+  "color": "#c2185b",
+  "re": "^cafe durga\\b|^कॅफे दुर्गा"
+ },
+ {
+  "id": "cothascoffee",
+  "name": "Cothas Coffee",
+  "color": "#6b8e23",
+  "re": "^cothas"
+ },
+ {
+  "id": "sardarjibakhsh",
+  "name": "Sardar-Ji-Bakhsh Coffee",
+  "color": "#5d4037",
+  "re": "sardar.?ji.?bak"
+ },
+ {
+  "id": "subko",
+  "name": "Subko",
+  "color": "#37474f",
+  "re": "\\bsubko\\b"
+ },
+ {
+  "id": "roasterycoffeehouse",
+  "name": "Roastery Coffee House",
+  "color": "#455a64",
+  "re": "^roastery coffee house|^roastery$"
+ },
+ {
+  "id": "abcoffee",
+  "name": "abCoffee",
+  "color": "#111111",
+  "re": "^ab[ .]?coffee"
+ },
+ {
+  "id": "sendhoorcoffee",
+  "name": "Sendhoor Coffee",
+  "color": "#7b3f00",
+  "re": "^sendhoor"
+ },
+ {
+  "id": "by2coffee",
+  "name": "By2Coffee",
+  "color": "#e07b00",
+  "re": "^by ?(2|two) ?cof+ee"
+ },
+ {
+  "id": "madrascoffeehouse",
+  "name": "Madras Coffee House",
+  "color": "#7f1d1d",
+  "re": "^madras coffee house"
+ },
+ {
+  "id": "coffeebrewery",
+  "name": "The Coffee Brewery",
+  "color": "#4e342e",
+  "re": "^(the\\s+)?coffee brewery"
+ },
+ {
+  "id": "cafepeter",
+  "name": "Cafe Peter",
+  "color": "#00695c",
+  "re": "^cafe peter$"
+ },
+ {
+  "id": "chennapatnamfiltercoffee",
+  "name": "Chennapatnam Filter Coffee",
+  "color": "#a0522d",
+  "re": "^chennapat+a?nam filter"
+ },
+ {
+  "id": "brewinguntoldstories",
+  "name": "Brewing Untold Stories",
+  "color": "#469990",
+  "re": "^brewing untold"
+ },
+ {
+  "id": "beanlore",
+  "name": "Beanlore",
+  "color": "#911eb4",
+  "re": "^beanlore"
+ },
+ {
+  "id": "mocha",
+  "name": "Mocha",
+  "color": "#8e44ad",
+  "re": "^mocha( caf[eé]| coffees.*)?$"
+ },
+ {
+  "id": "mitticafe",
+  "name": "Mitti Cafe",
+  "color": "#c56a3a",
+  "re": "^mitti caf"
+ },
+ {
+  "id": "paperandpie",
+  "name": "Paper & Pie",
+  "color": "#2f4f4f",
+  "re": "^paper (&|and) pie"
+ },
+ {
+  "id": "kioskkaffee",
+  "name": "Kiosk Kaffee",
+  "color": "#1b998b",
+  "re": "^kiosk kaffee"
+ },
+ {
+  "id": "beanstop",
+  "name": "Bean Stop",
+  "color": "#3f88c5",
+  "re": "^bean stop"
+ },
+ {
+  "id": "coffeemechanics",
+  "name": "Coffee Mechanics",
+  "color": "#546e7a",
+  "re": "^coffee mechanics"
+ },
+ {
+  "id": "buddysespresso",
+  "name": "Buddy's Espresso",
+  "color": "#b8336a",
+  "re": "\\bbuddy.?s espresso"
+ },
+ {
+  "id": "kalmanekoffees",
+  "name": "Kalmane Koffees",
+  "color": "#6d4c41",
+  "re": "^kalmane"
+ },
+ {
+  "id": "greenrcafe",
+  "name": "greenr",
+  "color": "#2e8b57",
+  "re": "^greenr\\b"
+ },
+ {
+  "id": "slaycoffee",
+  "name": "SLAY Coffee",
+  "color": "#000000",
+  "re": "^slay( coffee)?$"
+ },
+ {
+  "id": "dibellacoffee",
+  "name": "Di Bella Coffee",
+  "color": "#a93226",
+  "re": "di bella"
+ },
+ {
+  "id": "cafeturtle",
+  "name": "Café Turtle",
+  "color": "#708238",
+  "re": "^caf[eé] turtle"
+ },
+ {
+  "id": "filtercoffee",
+  "name": "The Filter Coffee",
+  "color": "#a0522d",
+  "re": "^the filter coffee$"
+ }
+]

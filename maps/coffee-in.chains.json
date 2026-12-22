@@ -1,0 +1,287 @@
+[
+{
+"id": "cafecoffeeday",
+"name": "Café Coffee Day",
+"wikidata": "Q5017235",
+"color": "#d71920",
+"count": 484
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 197,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "indiancoffeehouse",
+"name": "Indian Coffee House",
+"wikidata": "Q3595301",
+"color": "#7a4b2a",
+"count": 107
+},
+{
+"id": "thirdwavecoffee",
+"name": "Third Wave Coffee",
+"wikidata": "Q137711794",
+"color": "#d9a441",
+"count": 80
+},
+{
+"id": "baristaindia",
+"name": "Barista",
+"wikidata": "Q644735",
+"color": "#f58220",
+"count": 76
+},
+{
+"id": "bluetokai",
+"name": "Blue Tokai",
+"wikidata": "Q137711807",
+"color": "#1f8a9e",
+"count": 68
+},
+{
+"id": "nescafe",
+"name": "Nescafé",
+"wikidata": "Q503191",
+"color": "#b22222",
+"count": 51
+},
+{
+"id": "costa",
+"name": "Costa",
+"wikidata": "Q608845",
+"color": "#6d1f37",
+"count": 34,
+"logo": "/logos/costa.png"
+},
+{
+"id": "dunkin",
+"name": "Dunkin'",
+"wikidata": "Q847743",
+"color": "#e11383",
+"count": 18,
+"logo": "/logos/dunkin.png"
+},
+{
+"id": "timhortons",
+"name": "Tim Hortons",
+"wikidata": "Q175106",
+"color": "#c8102e",
+"count": 15,
+"logo": "/logos/timhortons.png"
+},
+{
+"id": "cafedurga",
+"name": "Cafe Durga",
+"color": "#c2185b",
+"count": 14
+},
+{
+"id": "madrascoffeehouse",
+"name": "Madras Coffee House",
+"color": "#7f1d1d",
+"count": 12
+},
+{
+"id": "nothingbeforecoffee",
+"name": "Nothing Before Coffee",
+"color": "#222222",
+"count": 9
+},
+{
+"id": "filtercoffee",
+"name": "The Filter Coffee",
+"color": "#a0522d",
+"count": 8
+},
+{
+"id": "hattikaapi",
+"name": "Hatti Kaapi",
+"color": "#8a5a00",
+"count": 8
+},
+{
+"id": "paperandpie",
+"name": "Paper & Pie",
+"color": "#2f4f4f",
+"count": 8
+},
+{
+"id": "arakucoffee",
+"name": "Araku Coffee",
+"color": "#2e6b4f",
+"count": 7
+},
+{
+"id": "coffeebrewery",
+"name": "The Coffee Brewery",
+"color": "#4e342e",
+"count": 7
+},
+{
+"id": "sendhoorcoffee",
+"name": "Sendhoor Coffee",
+"color": "#7b3f00",
+"count": 7
+},
+{
+"id": "linmaverickandfarmercoffee",
+"name": "Maverick and Farmer Coffee",
+"color": "#800000",
+"local": true,
+"count": 7
+},
+{
+"id": "coffeebean",
+"name": "The Coffee Bean & Tea Leaf",
+"wikidata": "Q1141384",
+"color": "#5c2d91",
+"count": 7,
+"logo": "/logos/coffeebean.png"
+},
+{
+"id": "cafepeter",
+"name": "Cafe Peter",
+"color": "#00695c",
+"count": 6
+},
+{
+"id": "cothascoffee",
+"name": "Cothas Coffee",
+"color": "#6b8e23",
+"count": 6
+},
+{
+"id": "dibellacoffee",
+"name": "Di Bella Coffee",
+"color": "#a93226",
+"count": 6
+},
+{
+"id": "beanstop",
+"name": "Bean Stop",
+"color": "#3f88c5",
+"count": 5
+},
+{
+"id": "buddysespresso",
+"name": "Buddy's Espresso",
+"color": "#b8336a",
+"count": 5
+},
+{
+"id": "by2coffee",
+"name": "By2Coffee",
+"color": "#e07b00",
+"count": 5
+},
+{
+"id": "subko",
+"name": "Subko",
+"color": "#37474f",
+"count": 5
+},
+{
+"id": "chennapatnamfiltercoffee",
+"name": "Chennapatnam Filter Coffee",
+"color": "#a0522d",
+"count": 4
+},
+{
+"id": "coffeemechanics",
+"name": "Coffee Mechanics",
+"color": "#546e7a",
+"count": 4
+},
+{
+"id": "greenrcafe",
+"name": "greenr",
+"color": "#2e8b57",
+"count": 4
+},
+{
+"id": "kalmanekoffees",
+"name": "Kalmane Koffees",
+"color": "#6d4c41",
+"count": 4
+},
+{
+"id": "kioskkaffee",
+"name": "Kiosk Kaffee",
+"color": "#1b998b",
+"count": 4
+},
+{
+"id": "mitticafe",
+"name": "Mitti Cafe",
+"color": "#c56a3a",
+"count": 4
+},
+{
+"id": "mocha",
+"name": "Mocha",
+"color": "#8e44ad",
+"count": 4
+},
+{
+"id": "sardarjibakhsh",
+"name": "Sardar-Ji-Bakhsh Coffee",
+"color": "#5d4037",
+"count": 4
+},
+{
+"id": "abcoffee",
+"name": "abCoffee",
+"color": "#111111",
+"count": 3
+},
+{
+"id": "beanlore",
+"name": "Beanlore",
+"color": "#911eb4",
+"count": 3
+},
+{
+"id": "brewinguntoldstories",
+"name": "Brewing Untold Stories",
+"color": "#469990",
+"count": 3
+},
+{
+"id": "cafeturtle",
+"name": "Café Turtle",
+"color": "#708238",
+"count": 3
+},
+{
+"id": "roasterycoffeehouse",
+"name": "Roastery Coffee House",
+"color": "#455a64",
+"count": 3
+},
+{
+"id": "slaycoffee",
+"name": "SLAY Coffee",
+"color": "#000000",
+"count": 3
+},
+{
+"id": "gloriajeans",
+"name": "Gloria Jean's",
+"wikidata": "Q2666365",
+"color": "#7b1f23",
+"count": 3,
+"logo": "/logos/gloriajeans.png"
+},
+{
+"id": "mccafe",
+"name": "McCafé",
+"wikidata": "Q3114287",
+"color": "#a6192e",
+"count": 3,
+"logo": "/logos/mccafe.png"
+}
+]

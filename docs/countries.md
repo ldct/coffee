@@ -229,8 +229,7 @@ is added from Natural Earth.
 the rest of the world view. The source file covers about 72,000 km² that Natural Earth gives India (67,300 km² of it Arunachal
 Pradesh, the rest six pieces of 150 to 1,600 km² in the west) and about 2,500 km² that it gives Bhutan. Those pieces are cut
 off at Natural Earth's line, which keeps about 1,000 mapped places, six of them cafés, in India. Slivers under 100 km² are left as they are.
-Aksai Chin is on the Chinese side in Natural Earth and in the file, and stays there. **An Indian boundary file may well cover it, so
-check for overlap when India is added** (`cn` comes first in `countries.py`, so it would win).
+Aksai Chin is on the Chinese side in Natural Earth and in the file, and stays there; India's file covers it too and is cut back (see India).
 
 9,545 shops, 51% in chains; the old world view had 10,277 and 44%. The difference is mostly eateries, tea and dessert shops and
 places mapped as a café by mistake left out, and local chains added. Starbucks (2,051) leads 287 regions, Luckin (1,593) 205, Cotti 23 and Lucky Cup 13. In
@@ -340,6 +339,49 @@ BPS's borders with Malaysia, Timor-Leste and Papua New Guinea are better than Na
 and border posts with Indonesian names, moved from Timor-Leste to Indonesia. No coffee shop in Malaysia moved, and Batam
 is in Indonesia. About 3,000 places on small islands and the coast (Gili, Bunaken, Nusa Lembongan) that Natural Earth put
 in the open sea are now in Indonesia.
+
+## India
+
+734 districts from geoBoundaries ADM2, which comes from the government's Local Government Directory (2021). The unit count is right,
+but the file mixes census spellings and old names (Allahabad, Gurgaon, Bangalore, "Hydrabad"), so `prep_in_boundary.py` has a table of the
+official names of 2021; Aurangabad, Osmanabad, Ahmednagar and Hoshangabad were renamed later and keep the names in the file. Seven names
+exist in two states (Aurangabad, Balrampur, Bijapur, Bilaspur, Hamirpur, Pratapgarh, Raigarh), so every label has the state. The states come from
+Natural Earth, and the script checks the number of districts in each. Charkhi Dadri (still in Bhiwani), Noklak and the many districts created
+since 2021 are missing. The Andaman and Nicobar Islands and Lakshadweep are in.
+
+**Borders.** Several are disputed and the map takes no position on them; as with China it follows Natural Earth's de facto lines. The source file
+covers about 77,000 km² that Natural Earth gives Pakistan (one unit named "DATA NOT AVAILABLE"), 37,900 km² that it gives China (31,000 of
+it Aksai Chin, 5,200 the Shaksgam valley, the rest five pieces of 160 to 660 km²) and the Siachen Glacier (2,100 km²), which Natural Earth shows as a
+unit of its own. Those are cut off. Smaller overlaps with China's regions go to China's, which come first in `countries.py`. The 1,300 km² of
+that unnamed unit on the Indian side of Natural Earth's line went to the neighbouring districts. No coffee shop changed between India, China and Pakistan;
+one each moved from Nepal, Bhutan and Myanmar to India, all in border towns (Sunauli, Jaigaon, Moreh).
+
+The other land borders are *not* cut to Natural Earth's line, although the file runs over it by 100 km² or more in 16 places. Those are strips 2 to 4 km
+wide where Natural Earth is drawn coarsely: its line puts the Indian towns of Moreh, Raxaul and Karimganj in Myanmar, Nepal and Bangladesh, and
+Bangladeshi, Nepali and Bhutanese towns (Kakarbhitta, Samdrup Jongkhar) in India. The exception is southwest Bhutan, where the file is the
+one that's off: it had most of Phuentsholing in India, so that town is cut out by hand and the stretch around Samtse and Gomtu uses Natural Earth's line.
+
+7,454 shops, 18% in chains; the old world view had 11,088 and 8%. The difference is tea stalls and tea chains, bakeries, juice bars and
+eateries left out, and Third Wave, Blue Tokai and the restaurant-tagged Indian Coffee Houses joined up. Café Coffee Day (484) leads 106 districts,
+Indian Coffee House (107) 20, mostly in Kerala and Madhya Pradesh, and Starbucks (197) 13. In 220 districts there are only independents, and in
+342, mostly in the north and the north-east, no coffee shop is mapped. Bengaluru has 873, more than any other district.
+
+**Tea chains don't count**, as elsewhere, even though chai is what most Indian cafés sell: Chaayos (58), Chai Point (45, a top-five chain in the old
+world view), Chai Sutta Bar, Dessi Cuppa, Tea Time, Tea Post and the amruttulya shops. A tea stall counts only if its name says coffee too.
+
+**Indian Coffee House** is run by a dozen or so separate workers' co-operatives, but it is one well-known name and shown as one chain. It
+is mostly mapped as a restaurant, which is why the old world view had only half of them. Places named after it by others can't be told apart.
+
+**Calls that could go the other way:** Nescafé (kiosks, mostly on campuses, that carry only that name) counts as a chain, although a Nescafé or Lavazza sign
+at another café doesn't. Cafe Durga (cold coffee, Pune) and Madras Coffee House count as chains; Kumbakonam Degree Coffee, Madras Filter Coffee
+and Irani Cafe are common names and don't. Unnamed cafés (about 1,360) count as independents, though many must be tea stalls.
+Shops that sell ground coffee (`shop=coffee`, "Coffee Works") count, as roasters do elsewhere. A `cuisine` of `regional` or `indian` without
+`coffee_shop` is taken as an eatery. German Bakery and other bakeries are out, and so are Theobroma, Glen's Bakehouse, The Chocolate Room and Smoor.
+
+Café Coffee Day has closed many branches since 2019, and OpenStreetMap may still show some of them; none is marked closed in the data, so they all count.
+Barista has the id `baristaindia`, because the US map's `barista` is a chain from Portland. That US chain wrongly carries the Indian
+chain's Wikidata id, so the few Baristas in Sri Lanka and Nepal in the world view still show as the Portland one. Four juice shops in Kerala are tagged as Joe & The
+Juice; the tag is ignored. Third Wave, Barista, Blue Tokai and Nescafé have under 100 shops, so the regions they lead are grey ("Other chain").
 
 ## France
 

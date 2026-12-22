@@ -22,6 +22,7 @@ means different things in different countries, and it was wrong more often than 
 | Canada | 76 economic regions | 293 census divisions (StatCan) |
 | Germany | 38 Regierungsbezirke | 401 Kreise (BKG) |
 | China | 2,391 old counties, cities' districts merged | 2,848 counties and districts (ADM3) |
+| India | 735 districts, one of them the part of Kashmir outside India's control | the other 734, cut back at the disputed borders |
 | Philippines | 87 provinces | 1,647 municipalities (ADM3) |
 | South Korea | 228 units, one missing | 250 si/gun/gu (KOSTAT) |
 | Taiwan | 368 townships | same |

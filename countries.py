@@ -264,6 +264,38 @@ WHERE ((amenity = 'cafe' AND (coffee OR (NOT other AND coalesce(shop,'') NOT IN 
   AND NOT regexp_matches(txt, ?)
 """
 
+# India: amenity=cafe covers coffee shops and cafés, but also tea stalls (chai, tapri, chayakkada), juice, lassi and milk booths, bakeries, sweet shops,
+# canteens and eateries ("hotel" means a restaurant). A café is left out if its name says one of those or a food, or its cuisine is one, unless it
+# also says coffee (or kaapi, or coffee in an Indian script) or is a coffee chain; "cafe" itself doesn't settle it, but "X Cafe & Restaurant" is just a
+# café. Unnamed cafés count, as elsewhere. Restaurants and fast food count only as coffee chains (Indian Coffee House is mostly mapped as a
+# restaurant) or if the name says coffee and nothing about food. Tea chains (Chai Point, Chaayos, Chai Sutta Bar...), internet cafés ("cyber cafe"),
+# hookah lounges, petrol-station cafés and coffee vending machines are out via exclude_re. (\b is ASCII-only here.)
+IN_CHAIN = "starbucks|\\bccd\\b|caf+[eé]e? +cof+ee? +day|(^|\\| )cof+ee? ?day( |$)|barista lavazza|(^|\\| )barista( caf[eé]| coffee|$)|\\bcosta( coffee| caf[eé]|$)|tim hortons|blue tokai|third wave|" \
+           "dunkin|mccaf[eé]|nescaf[eé]|gloria jean|coffee bean (&|and) tea|ind(ia|ai)n? cof+ee? ?house|araku|hatti (kaa?p+i|coffee)|\\bcafe durga\\b|कॅफे दुर्गा"
+IN_COFFEE = IN_CHAIN + "|cof+e|cof+i|cofy|\\bkaa?p+[iy]\\b|kaapi|kof+e+|kaff?ee?\\b|kahve|espresso|latte\\b|barista|roaster|coffea|कॉफ|कॉफ़|कॅाफ|कोफी|காபி|காஃபி|காப்பி|ಕಾಫಿ|ಕಾಪಿ|കോഫി|കാപ്പി|కాఫీ|কফি|কॉফি|કોફી|ਕੌਫੀ|କଫି"
+IN_CAFE = "caf+[eé]|कैफे|कैफ़े|कॅफे|கஃபே|ಕೆಫೆ|കഫേ|కేఫ్|ক্যাফে"
+IN_TEA = "\\btea([^mk]|$)|[a-z]tea\\b|\\btee stall|chai([^tn]|$)|\\bcha+[iy]?a?\\b|chaha|chaya|theneer|teneer|\\btap+a?ri|sutta|lipton|\\bkulhad|चाय|चहा|चाहा|टी |டீ|தேநீர்|ಟೀ|ಚಹಾ|ಚಾಯ್|ചായ|ടീ|టీ|చాయ్|ছা|চা |ચા |ਚਾਹ|چائے"
+IN_NOT = IN_TEA + "|juice|jucie|\\bjoos|lassi|shake|smoothie|sugar ?cane|shar?bat|sherbet|\\bsoda|cool ?bar|cool ?(drink|point|corner|land|spot|zone)|cold ?drink|coconut|\\bmilk|milma|aavin|amul|nandini|dairy|doodh|jigar ?thanda|" \
+         "ice[ -]?cream|gelat|kulfi|falooda|faluda|frozen|dessert|waffle|wafle|pancake|\\bcakes?|cup ?cake|pastr|patisserie|chocola|cookie|dough?nut|\\bdonut|brownie|sweet|mithai|" \
+         "baker|bac?k+[ea]ry|creamery|part?iss|kwality|\\bfruits?\\b|misthan|\\bhotal|\\bbh?ajj?i|sh?arbath?|mishta|bakes?\\b|bakehouse|baking|\\bbread|confection|\\bhotel|\\bmess\\b|canteen|cafeter|dhaba|bha[vw]an|bhoj|tiff[ie]n|darshini|upa?har|udupi|\\bdos+a|idli|idly|\\bvada|\\bpav\\b|misal|\\bpoha|thali|bir[iy]+ani|meals|kitchen|rasoi|khana|" \
+         "\\bfoods?|snack|nasta|nashta|chaat|\\bchat\\b|samosa|kachori|\\bmomos?|maggie?\\b|noodle|chinese|pizza|burger|sandwich|\\brolls?\\b|frank(ie|y)|shawarma|k[ea]+bab|tandoor|chicken|mutton|\\bfish|sea ?food|\\beggs?\\b|omelet|parath|\\broti|soup|salad|grill|" \
+         "\\bbbq|barbe|eatery|eateries|diner|dine|tadka|masala|cuisine|catering|\\bbar\\b|\\bpubs?\\b|brewery|\\bbeer|wine|kirana|general store|stores?\\b|\\bmart\\b|super ?market|\\bpaa?n\\b|cigar|tobacco|kudumba|" \
+         "chips\\b|patties|thattu ?kada|\\bpohe|pani ?puri|golgappa|breakfast|thando+r|juicy|juise|sanack|choco|\\bice\\b|\\bcamp|travels|\\btours|\\bltd|limited|\\bcsc\\b|\\bonline|complex|होटल|ढाबा|बेकरी|बेकर्स|जूस|रस|मिठाई|भोजन|नाश्ता|वडा|மெஸ்|ஹோட்டல்|பேக்கரி|உணவ|ಹೋಟೆಲ್|ಬೇಕರಿ|ಉಪಹಾರ|ഹോട്ടൽ|ബേക്കറി|കൂൾ|హోటల్|బేకరీ|টি |হোটেল|মিষ্টি"
+IN_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt, list_transform(coalesce(cuisine, []), lambda x: lower(trim(x))) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{IN_CHAIN}') chain, regexp_matches(txt, '{IN_COFFEE}') coffee, regexp_matches(txt, '{IN_CAFE}') cafe, regexp_matches(regexp_replace(txt, 'cof+ee? ?bar', 'coffee', 'g'), '{IN_NOT}') other FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (coffee OR ((list_contains(cz,'coffee_shop') OR NOT list_has_any(cz, ['bubble_tea','milk_tea','tea','tea_shop','chai','ice_cream','juice',
+                                              'fruit_juice','dessert','cake','waffle','frozen_yogurt','chocolate','indian','south_indian','north_indian','regional','local','chinese','biryani','kebab',
+                                              'pizza','burger','chicken','noodle','momo','fast_food','breakfast','asian','thai','korean','japanese','snack','snacks','vegetarian']))
+                                         AND coalesce(shop,'') NOT IN ('beverages','tea','bakery','pastry','confectionery','chocolate','sweets','dairy','tobacco')
+                                         AND NOT other AND NOT (regexp_matches(txt, 'rest[ao]+u?r[ae]+nt|\\brest[ao]o?\\b|\\brestro|रेस्ट') AND NOT cafe))))
+    OR (coalesce(shop,'') LIKE '%coffee%' AND (coffee OR NOT other))
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (coffee AND NOT other AND NOT regexp_matches(txt, 'rest[ao]+u?r[ae]+nt|\\brest[ao]o?\\b')))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience','supermarket')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 # Germany: amenity=cafe is mostly real cafés: coffee shops and the traditional Café-Konditorei (coffee and cake: kept, that is the
 # German café), but also bakery cafés, Eiscafés (ice-cream parlours), shisha lounges, internet cafés, canteens (Cafeteria) and
 # café-restaurants. Left out: ice cream (cuisine ice_cream without coffee_shop/cake, or an Eiscafé / Gelateria name, or one of the
@@ -495,6 +527,17 @@ COUNTRIES = {
         nsi_include=("001", "id", "142", "035"),
         curated="maps/coffee-id.curated.json",
         select=ID_SELECT,
+    ),
+    "in": dict(
+        name="India",
+        a3="IND", short="India", center=[82.5, 22.0], zoom=3.9, aggMaxZoom=6.5, regionNoun="district",
+        outline="regions",           # union of the districts (they follow the coastline), cut back to Natural Earth's de facto borders
+        # geoBoundaries gbOpen IND ADM2 (Local Government Directory via Pathways Data, 2021): 734 districts; labels "Pune, Maharashtra",
+        # "South Delhi, Delhi" (prep_in_boundary.py)
+        regions=dict(file="data/boundary/in-districts.geojson", label="{label}", simplify=0.008),
+        nsi_include=("001", "in", "142", "034"),
+        curated="maps/coffee-in.curated.json",
+        select=IN_SELECT,
     ),
     "fr": dict(
         name="France",
