@@ -63,20 +63,6 @@
 "count": 219
 },
 {
-"id": "havanna",
-"name": "Havanna",
-"wikidata": "Q2900869",
-"color": "#e6194b",
-"count": 209
-},
-{
-"id": "cafemartinez",
-"name": "Café Martínez",
-"wikidata": "Q16540032",
-"color": "#4e342e",
-"count": 185
-},
-{
 "id": "freshcorner",
 "name": "Fresh Corner",
 "wikidata": "Q129256375",
@@ -89,13 +75,6 @@
 "wikidata": "Q60632476",
 "color": "#fbc02d",
 "count": 152
-},
-{
-"id": "bonafide",
-"name": "Bonafide",
-"wikidata": "Q62122746",
-"color": "#800000",
-"count": 149
 },
 {
 "id": "85",
@@ -553,13 +532,6 @@
 "count": 22
 },
 {
-"id": "full",
-"name": "Full",
-"wikidata": "Q126681765",
-"color": "#911eb4",
-"count": 21
-},
-{
 "id": "stach",
 "name": "STACH",
 "wikidata": "Q124807442",
@@ -924,13 +896,6 @@
 "count": 5
 },
 {
-"id": "briochedoree",
-"name": "Brioche Dorée",
-"wikidata": "Q2925606",
-"color": "#d7263d",
-"count": 4
-},
-{
 "id": "dermann",
 "name": "Der Mann",
 "wikidata": "Q74356398",
@@ -1036,17 +1001,17 @@
 "count": 3
 },
 {
-"id": "flocafe",
-"name": "Flocafé",
-"wikidata": "Q5459945",
-"color": "#7d5ba6",
-"count": 3
-},
-{
 "id": "odinfoodcafe",
 "name": "Odin Foodcafé",
 "wikidata": "Q133457369",
 "color": "#469990",
+"count": 3
+},
+{
+"id": "flocafe",
+"name": "Flocafé",
+"wikidata": "Q5459945",
+"color": "#7d5ba6",
 "count": 3
 },
 {

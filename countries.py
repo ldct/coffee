@@ -72,6 +72,43 @@ CA_SELECT = americas_select("coffee|espresso|tim hortons|starbucks|second cup|co
                             "van houtte|caf[eé] d[eé]p[oô]t|presse caf[eé]|balzac|bridgehead|jj bean|good earth|calories|tim horton")
 MX_SELECT = americas_select("coffee|espresso|cafeter[ií]a|starbucks|cielito querido|punta del cielo|italian coffee|tim hortons|juan valdez|"
                             "finca santa veracruz|caffenio|andatti")
+# Argentina: amenity=cafe covers coffee shops, the traditional porteño cafés, café-bars and confiterías (coffee, pastries and sandwiches at a table: Argentina's
+# Café-Konditorei), which all count, also when they are just called "Bar X"; but also petrol-station shops (exclude_re), ice cream parlours, bakeries, tea houses,
+# kiosks, canteens (buffet), beach clubs, roadside stops (parador) and eateries. So a café is left out if its name (AR_NOT) or cuisine says one of those, unless it
+# also says café or coffee_shop is a cuisine; ice cream, kiosks and hotels (AR_NEVER) are out even then. Restaurants and fast food count if they are
+# a coffee chain, or the name says coffee / cafetería (not just "café", which restaurants and pizzerias use too) or coffee_shop is a cuisine, and nothing says a meal;
+# bars don't count. shop=coffee does, confectionery and chocolate shops (Havanna, Bonafide) don't. Matched on the name without accents.
+AR_CHAIN = "caf+e martinez|\\| martinez$|havanna|\\| havana$|bonaf+ide|starbucks|mccafe|juan valde[sz]|dunkin|tiendas? de cafe( n1)?$|the cof+e+ ?store|\\| tostado( cafe club)?$|fonte? d.{0,2} ?oro|" \
+           "establecimiento general de cafe|cafe delirante|cafe registrado|usina cafetera|\\| lattente|import coffee|negro.{1,3}cueva de cafe|sao medialunas|\\| (parador )?atalaya|\\| nucha$"
+AR_COFFEE = "cof+e|cofe+\\b|cafeter|cafe de especialidad|espres+o\\b|expresso\\b|barista|roaster|tostador|tostadero|\\blatte\\b|cap+uc+ino|kaffe|koffie|casa de cafe|cafe al paso|molienda|" + AR_CHAIN
+AR_CAFE = "caf+e|cafi\\b|\\bkaf+e|kafe\\b|\\bfeca\\b|" + AR_COFFEE
+AR_NEVER = "helad|gelat|ice ?cream|yogh?urt|\\bgrido\\b|freddo|persicco|cremolat+i|la veneciana|rapa ?nui|munchi|shelato|chocorisimo|\\bchungo|\\| iceland|faricci|bianco (&|y|e) nero|" \
+           "kiosc|kiosk|drugstore|mini ?mercado|mini ?market|autoservicio|supermerc|internet|\\bcyber|ciber ?cafe|locutorio|\\bcats?\\b|board ?game|juegos de mesa|\\bpeloter|" \
+           "hotel|hostel|hosteria|bed & b|lavadero|sanitarios|ferreteria|tattoo|tcg|vending|expendedora|boba|bubble|burbuj"
+AR_NOT = "panader|panific|\\bbaker|backerei|boulang|medialuna|\\bpan (de|y|&|caliente)|\\bpain (du|de)|waffle|crepe?r|\\bcrepes?\\b|donut|dona(s|t)\\b|churr|cubanitos|chocolat|alfajor|cup ?cake|cookie|bagel|" \
+         "casa de te\\b|salon de te\\b|\\bte (y|&|con) |\\bty te\\b|\\btea|hebras|tisanas|\\bmate(ra|s|ria)?\\b|yerba|licuad|\\bjuice|jugos|jugueria|smoothie|\\bacai\\b|oakberry|" \
+         "pizz|parril+a|burger|hamburg|empanad|sandwic|lomit|\\blomos?\\b|panch(o|er)|sushi|asad(o|or|itos)|\\bgrill|brochette|\\bpastas?\\b|trattor|rotiser|fiambrer|minutas|vianda|comidas?\\b|comedor|cantina|bodegon|restaur|" \
+         "resto\\b|restobar|\\btacos?\\b|arepa|\\bsalad|\\bwok\\b|gluten|cervec|birra|\\bbeer|\\bpub\\b|vermu|vinoteca|\\bvinos\\b|\\bwine|cocktail|karaoke|\\bpool\\b|billar|bowling|boliche|" \
+         "buff?et|facultad|universidad|colegio|escuela|aulas|estudiantes?$|\\bclub (atletic|social|deport|independ|atlanta|buenos)|asociacion|jockey|sede |predio|hospital|camping|balneario|parador|refugio|cabana|estancia|complejo|" \
+         "regaler|vivero|librer|museo|teatro|market\\b|mercado|gimnasio|combustible|almacen de pizz|open 25|zona franca|banca|\\bservicio"
+AR_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(strip_accents(coalesce(brand,'') || ' | ' || trim(replace(coalesce(name[1],''), chr(160), ' ')))) txt, list_transform(coalesce(cuisine, []), lambda x: lower(strip_accents(trim(x)))) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{AR_CHAIN}') chain, regexp_matches(txt, '{AR_COFFEE}') coffee, regexp_matches(txt, '{AR_CAFE}') cafe, regexp_matches(txt, '{AR_NEVER}') never,
+             regexp_matches(txt, '{AR_NOT}') other, list_has_any(cz, ['coffee_shop','coffee','cafe','cafeteria','cafetaria','cafe_de_especialidad']) coffee_cz,
+             list_has_any(cz, ['pizza','italian_pizza','burger','grill','chicken','barbecue','steak_house','empanada','empanadas','pasta','noodles','noodle','italian','argentinian','regional','international','american','spanish',
+                               'local','fish','seafood','sushi','asian','hot_dog','hotdog','fries','friture','diner','tapas','minutas','lunch','buffet','comida_preparada','mexican','japanese','arab','vegetarian','vegan']) meal,
+             list_has_any(cz, ['ice_cream','tea','teahouse','bubble_tea','juice','sandwich','bagel','waffle','crepe','pancake','savory_pancakes','donut','chocolate','chocolates','churro','bakery','salad','wine','alcohol','beer','acai']) notcoffee FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (chain OR (NOT never AND NOT (list_has_any(cz, ['ice_cream','bubble_tea','teahouse']) AND NOT (cafe OR coffee_cz))
+                                        AND (((coffee OR cafe OR coffee_cz) AND coalesce(shop,'') NOT IN ('convenience','kiosk','ice_cream'))
+                                             OR coffee
+                                             OR (NOT other AND NOT meal AND NOT notcoffee
+                                                 AND coalesce(shop,'') NOT IN ('bakery','convenience','kiosk','ice_cream','tea','chocolate','confectionery','supermarket','car','mobile_phone','video_games','garden_centre','clothes','wine'))))))
+    OR (coalesce(shop,'') LIKE '%coffee%' AND coalesce(amenity,'') NOT IN ('restaurant','fast_food','bar','pub','ice_cream','cafe') AND NOT never)
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (NOT never AND NOT other AND NOT meal AND (coffee OR (coffee_cz AND NOT notcoffee))))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant')
+  AND NOT regexp_matches(txt, ?)
+"""
 # UK and Ireland: amenity=cafe is mostly coffee shops, tea rooms and greasy spoons, so the US selection, with the local coffee
 # chains for fast-food places. Pret A Manger counts (it is one of the big three or four coffee sellers on the high street);
 # Greggs (a bakery), supermarket, garden-centre, IKEA and pub cafés don't (exclude_re / ignore_qids in the overrides).
@@ -449,6 +486,17 @@ COUNTRIES = {
         nsi_include=("001", "mx", "013", "419", "019"),
         curated="maps/coffee-mx.curated.json",
         select=MX_SELECT,
+    ),
+    "ar": dict(
+        name="Argentina",
+        a3="ARG", short="Argentina", center=[-64.5, -39.0], zoom=3.8, aggMaxZoom=7, regionNoun="department",
+        outline="regions",           # union of the departments (they follow the coastline)
+        # geoBoundaries gbOpen ARG ADM2 (IGN via OCHA, 2020): 377 departments, 135 partidos of Buenos Aires province, the city's 15 comunas; labels
+        # "Rosario, Santa Fe", "Capital, Salta", "Comuna 14 (Palermo), Ciudad de Buenos Aires" (prep_ar_boundary.py)
+        regions=dict(file="data/boundary/ar-departments.geojson", label="{label}", simplify=0.004),
+        nsi_include=("001", "ar", "019", "419", "005"),
+        curated="maps/coffee-ar.curated.json",
+        select=AR_SELECT,
     ),
     "jp": dict(
         name="Japan",

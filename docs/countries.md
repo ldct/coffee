@@ -81,6 +81,45 @@ Cielito Querido, D'Volada, La Flor de Córdoba, Tierra Garat, Bola de Oro. "Ital
 Coffee Company" and so on are merged with aliases. Santa Clara is an ice-cream chain with cafés and is left
 out; it would otherwise rank third.
 
+## Argentina
+
+527 regions: 377 departments, the 135 partidos of Buenos Aires province and the 15 comunas of the city of Buenos Aires, from geoBoundaries ADM2 (the
+Instituto Geográfico Nacional's file of 2020 via OCHA). The API says 526 units, the file has 525, and the comunas are already in it. Itatí (Corrientes) is merged into San Luis del
+Palmar, and Tolhuin (Tierra del Fuego, split off in 2017) into Río Grande and Ushuaia; `prep_ar_boundary.py` cuts both out with the shapes of Georef, the
+government's address service, which is also from the IGN. Georef's own shapes are too coarse to use for everything (gaps and overlaps of a few hundred metres), but its names and
+provinces are right, and about 25 names in the first file aren't (Anelo, Pilnaniyeu, La Capital for Juan Martín de Pueyrredón). geoBoundaries' ADM1 is traced from a Wikimedia picture and no use.
+Many names repeat (eleven departments are called Capital, five each 25 de Mayo and 9 de Julio), so labels carry the province. A comuna's label names its best-known barrios, because few people know the
+numbers. The city holds 1,517 of the shops, the province around it 1,023.
+
+**What is in and out.** The Falkland Islands / Malvinas, South Georgia and the South Sandwich Islands are disputed between Argentina and the UK. The map takes no position; it follows
+Natural Earth, like the rest of the world view, where they are separate units. They are not in the geoBoundaries file; Georef has them and the Antarctic sector as two departments, which are left out.
+
+**Borders.** Part of the border with Chile in the Southern Patagonian Ice Field has not been settled, and Natural Earth shows that part as a unit of its own. The source file goes further
+west, so the regions stop at Natural Earth's line there (2,154 km² of ice, no shop). Everywhere else the source is better than Natural Earth, which had Villa O'Higgins (Chile), a bit of
+Foz do Iguaçu (Brazil) and Asunción's riverside in Argentina, and parts of Puerto Iguazú, Alba Posse and Bernardo de Irigoyen (Argentina) in Brazil. Two cafés came in from Brazil (one, at the Iguazú falls, has Havanna's tag), two went
+to Chile and one to Paraguay. Clorinda, Posadas, La Quiaca, Paso de los Libres, Gualeguaychú, Colón, Concordia and Martín García are in; Encarnación, Villazón, Uruguaiana, Fray Bentos, Paysandú and Salto are out.
+
+4,209 shops, 22% in chains; the old world view had 5,054 and 14%. The difference is petrol-station shops (over 150), ice cream parlours, bakeries, tea houses, kiosks and
+eateries left out, and the chains without a Wikidata item added. Bonafide (144) leads 39 departments, Café Martínez (197) 31, Havanna (191) 22 and Starbucks (132) 12, among them Retiro,
+Palermo and Recoleta. In 168 departments there are only independents, and in 243, mostly in the north and the pampas, no coffee shop is mapped. 434 shops have no name and count as independents.
+All other chains have under 100 shops, so the twelve departments they lead are grey ("Other chain"), except the one McCafé leads.
+
+**Traditional cafés count.** The porteño café, the café-bar and the confitería (coffee, pastries and sandwiches at a table) are where Argentines drink coffee, so everything mapped as a
+café counts unless its name or cuisine says it is something else. "Bar Británico" and "Bar Seddon" count, and so does a pastelería, like the Konditorei in Germany. A few cafés
+notables mapped as `bar` or `restaurant` are lost, because nothing in the data sets them apart from other bars.
+
+**Petrol stations.** Full (YPF), Spot! (Axion), Shell Select and the Automóvil Club's cafés are out, as elsewhere. Full would have been the fifth-largest chain.
+
+**Sweets makers with cafés.** Havanna (alfajores), Bonafide (chocolate, and a coffee roaster) and Balcarce (desserts) count where a branch is mapped as a café; the
+handful mapped only as a confectionery shop don't. SÃO (croissants and coffee, Mar del Plata), Nucha and Sablé Paris (pâtisserie cafés) and Atalaya (the coffee-and-croissant stop on the road to the coast) count too.
+Out are Le Pain Quotidien (17, as in France, Mexico and Turkey), Le Blé (22), Brioche Dorée and Gontran Cherrier as bakeries, La Panera Rosa as a restaurant, Tea Connection (12) as a tea house,
+Maru Botana (cakes) and the takeaway croissant shops (Medialunas del Abuelo, Calentitas). Le Blé is the closest call: it serves coffee at tables, but sells itself as a bakery.
+Wales came to Chubut, so there are Welsh tea houses in Gaiman; they are out like the other tea houses.
+
+**Same names.** Four places called Costa have the British chain's tag and aren't it (two are in a small town in Santa Cruz), so the tag is ignored, as are Coffee Time's and Espresso House's. One of the Balcarces
+(Salta) may just be named after its street. "Havana" and "Martínez" alone are taken as Havanna and Café Martínez. Rita, La Tolva, Negro and Pani repeat within
+Buenos Aires and are taken to be chains; Alma, Ambar, Molina, Cuadra, Crisol and Cafeto repeat without proof and aren't.
+
 ## Japan
 
 Municipalities from geoBoundaries, prefecture names from Natural Earth. This is where the non-Latin name

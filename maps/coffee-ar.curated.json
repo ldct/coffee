@@ -1,0 +1,152 @@
+[
+ {
+  "id": "lartiendadecafe",
+  "name": "Tienda de Café",
+  "re": "^tiendas? de caf[eé]( n1)?$|\\btienda de caf[eé]$",
+  "color": "#6d4c41"
+ },
+ {
+  "id": "larthecoffeestore",
+  "name": "The Coffee Store",
+  "re": "^the cof+e+ ?store",
+  "color": "#00695c"
+ },
+ {
+  "id": "lartostado",
+  "name": "Tostado Café Club",
+  "re": "^tostado( caf[eé] club)?$",
+  "color": "#e65100"
+ },
+ {
+  "id": "larbalcarce",
+  "name": "Balcarce",
+  "re": "^(caf[eé] )?balcarce$",
+  "color": "#1565c0"
+ },
+ {
+  "id": "larlafontedoro",
+  "name": "La Fonte D'Oro",
+  "re": "^la\\sfonte?\\sd.{0,2}\\s?oro",
+  "color": "#c9a227"
+ },
+ {
+  "id": "lardelirante",
+  "name": "Delirante",
+  "re": "^(caf[eé] )?delirante\\.?$",
+  "color": "#7b1fa2"
+ },
+ {
+  "id": "larnucha",
+  "name": "Nucha",
+  "re": "^nucha$",
+  "color": "#ad1457"
+ },
+ {
+  "id": "larkopi",
+  "name": "Kopi",
+  "re": "^kopi( caf[eé])?$",
+  "color": "#455a64"
+ },
+ {
+  "id": "larimportcoffee",
+  "name": "Import Coffee Co",
+  "re": "^import( coffee.*)?$",
+  "color": "#37474f"
+ },
+ {
+  "id": "larestablecimiento",
+  "name": "Establecimiento General de Café",
+  "re": "^establecimiento general de caf[eé]",
+  "color": "#2e7d32"
+ },
+ {
+  "id": "larsao",
+  "name": "SÃO Medialunas y Café",
+  "re": "^s[aãăä]o( medialunas.*)?$",
+  "color": "#0288d1"
+ },
+ {
+  "id": "larlomoro",
+  "name": "Lomoro Café",
+  "re": "^lomoro( caf[eé])?$",
+  "color": "#8d6e63"
+ },
+ {
+  "id": "larcafesur",
+  "name": "Café Sur",
+  "re": "^caf[eé] sur$",
+  "color": "#00838f"
+ },
+ {
+  "id": "larlatolva",
+  "name": "La Tolva",
+  "re": "^la tolva$",
+  "color": "#5d4037"
+ },
+ {
+  "id": "larrita",
+  "name": "Rita",
+  "re": "^rita( caf[eé])?$",
+  "color": "#d81b60"
+ },
+ {
+  "id": "larcuervo",
+  "name": "Cuervo Café",
+  "re": "^cuervo( caf[eé].*)?$",
+  "color": "#212121"
+ },
+ {
+  "id": "larlattente",
+  "name": "Lattente",
+  "re": "^lattente",
+  "color": "#f57c00"
+ },
+ {
+  "id": "larusinacafetera",
+  "name": "Usina Cafetera",
+  "re": "^usina cafetera",
+  "color": "#558b2f"
+ },
+ {
+  "id": "larregistrado",
+  "name": "Café Registrado",
+  "re": "^(caf[eé] )?registrado$",
+  "color": "#303f9f"
+ },
+ {
+  "id": "larnegro",
+  "name": "Negro Cueva de Café",
+  "re": "^negro( cueva de caf[eé])?$",
+  "color": "#000000"
+ },
+ {
+  "id": "larsableparis",
+  "name": "Sablé Paris",
+  "re": "^sabl[eé] paris$",
+  "color": "#9c27b0"
+ },
+ {
+  "id": "larcroquemadame",
+  "name": "Croque Madame",
+  "re": "^croque madame",
+  "color": "#c62828"
+ },
+ {
+  "id": "larpani",
+  "name": "Pani",
+  "re": "^pani$",
+  "color": "#ec407a"
+ },
+ {
+  "id": "laratalaya",
+  "name": "Atalaya",
+  "re": "^(parador )?atalaya( este| retorno| general guido)?$",
+  "color": "#f9a825"
+ },
+ {
+  "id": "lartrescumbres",
+  "name": "Tres Cumbres Alfajores & Café",
+  "re": "^tres cumbres",
+  "color": "#546e7a"
+ }
+]
