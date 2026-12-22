@@ -8,5 +8,5 @@ the way they are, and what to watch out for.
   problems). Read the country's section before changing its rules.
 - [adding-a-country.md](adding-a-country.md): the steps, and the mistakes that cost time last time.
 
-Numbers here were measured on 19 December 2026, with 15 detailed countries and 239,253 shops on the map.
-They will drift as the data is rebuilt.
+Shop counts and download sizes are from 22 December 2026, with 25 detailed countries and 307,898 shops on the map; the timings
+in performance.md are from 19 December, with 15 countries. They will drift as the data is rebuilt.

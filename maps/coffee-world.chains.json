@@ -35,13 +35,6 @@
 "count": 280
 },
 {
-"id": "coffeeisland",
-"name": "Coffee Island",
-"wikidata": "Q60867333",
-"color": "#ffb300",
-"count": 271
-},
-{
 "id": "stopcafe",
 "name": "Stop Cafe",
 "wikidata": "Q130868061",
@@ -96,13 +89,6 @@
 "wikidata": "Q135921692",
 "color": "#d7263d",
 "count": 97
-},
-{
-"id": "coffeeberry",
-"name": "Coffee Berry",
-"wikidata": "Q115323784",
-"color": "#3f88c5",
-"count": 85
 },
 {
 "id": "vivari",
@@ -285,13 +271,6 @@
 "wikidata": "Q110044050",
 "color": "#b8336a",
 "count": 39
-},
-{
-"id": "4all",
-"name": "4all",
-"wikidata": "Q130279387",
-"color": "#e6194b",
-"count": 38
 },
 {
 "id": "wildbeancafe",
@@ -840,13 +819,6 @@
 "count": 5
 },
 {
-"id": "q106776278",
-"name": "Βενέτη",
-"wikidata": "Q106776278",
-"color": "#f58231",
-"count": 5
-},
-{
 "id": "maxbrenner",
 "name": "Max Brenner",
 "wikidata": "Q955687",
@@ -872,13 +844,6 @@
 "name": "Café Cappuccino",
 "wikidata": "Q117317760",
 "color": "#2f4f4f",
-"count": 4
-},
-{
-"id": "leonidas",
-"name": "Leonidas",
-"wikidata": "Q80335",
-"color": "#f032e6",
 "count": 4
 },
 {
@@ -917,6 +882,13 @@
 "count": 3
 },
 {
+"id": "leonidas",
+"name": "Leonidas",
+"wikidata": "Q80335",
+"color": "#f032e6",
+"count": 3
+},
+{
 "id": "cacaushow",
 "name": "Cacau Show",
 "wikidata": "Q9671713",
@@ -938,17 +910,17 @@
 "count": 3
 },
 {
-"id": "panishop",
-"name": "Panishop",
-"wikidata": "Q108472015",
-"color": "#c56a3a",
-"count": 3
-},
-{
 "id": "viena",
 "name": "Viena",
 "wikidata": "Q11954717",
 "color": "#3f88c5",
+"count": 3
+},
+{
+"id": "panishop",
+"name": "Panishop",
+"wikidata": "Q108472015",
+"color": "#c56a3a",
 "count": 3
 },
 {
@@ -963,13 +935,6 @@
 "name": "Lipóti Pékség",
 "wikidata": "Q128245525",
 "color": "#d7263d",
-"count": 3
-},
-{
-"id": "flocafe",
-"name": "Flocafé",
-"wikidata": "Q5459945",
-"color": "#7d5ba6",
 "count": 3
 },
 {

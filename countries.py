@@ -504,6 +504,43 @@ WHERE ((amenity = 'cafe' AND (coffee OR (NOT other AND NOT (soft AND NOT cafe) A
   AND NOT regexp_matches(txt, ?)
 """
 
+# Greece: amenity=cafe covers coffee shops, to-go espresso bars, sit-down kafeteries, café-bars and the kafeneio, the traditional coffee house, which all count, and
+# so does a zacharoplasteio (cakes and coffee) mapped as a café, like the Konditorei in Germany. It also covers beach bars, tavernas and ouzeri, bakeries, bougatsa and crêpe
+# shops, ice cream parlours, snack bars, canteens (kylikeio), food trucks (kantina) and convenience shops: left out if the name (GR_NOT) or cuisine says so, unless the name
+# also says coffee / café / kafeneio or coffee_shop is a cuisine; ice cream, internet and betting cafés, playrooms and hotels (GR_NEVER) are out even then. "Bar" alone in the name is out,
+# "cafe bar" and "espresso bar" are in. Restaurants and fast food count if they are a coffee chain (Gregory's and Everest too, coffee-and-snack chains like Pret), or the name says coffee (not just "καφέ" or
+# "καφενείο", which restaurants use too) and nothing says a meal; bars don't count. Matched on the name in lower case without accents and in Latin letters (GR_LATIN), so that \b works.
+def GR_LATIN(x):                 # "ΚΑΦΕΝΕΊΟ" -> "kafeneio", "Γρηγόρης" -> "grigoris"; the same letters as GR_LETTERS
+    x = f"translate(lower(strip_accents({x})), 'αβγδεζηικλμνξοπρσςτυφω', 'avgdeziiklmnxoprsstyfo')"
+    return f"replace(replace(replace({x}, 'θ', 'th'), 'χ', 'ch'), 'ψ', 'ps')"
+GR_LETTERS = dict(zip("αβγδεζηθικλμνξοπρσςτυφχψωάέήίόύώϊϋΐΰ", "a v g d e z i th i k l m n x o p r s s t y f ch ps o a e i i o y o i y i y".split()))
+GR_LETTERS |= {k.upper(): v for k, v in GR_LETTERS.items() if len(k.upper()) == 1}     # capitals (ΐ and ΰ have no single-letter one)
+GR_CHAIN = "coffee ?island|\\bmikel\\b|coffee ?berry|coffee ?lab\\b|\\| (grigoris|gregory.?s)( mikrogeymata| coffee.*)?$|^(grigoris|gregory.?s) \\||\\| everest$|^everest \\||starbucks|mccafe|flo ?cafe|il ?toto\\b|todaylicious|today.?s( delicious.*)?$|coffee ?brands|" \
+           "coffee ?way\\b|costa coffee|caffe nero|second cup|cultivos|tailor made"
+GR_COFFEE = "cof+e+|cofe\\b|kof+i\\b|kofi|espres+o|barista|baristi|roaster|kaf+ekopt|kafekopt|\\blatte\\b|cap+uc+ino|freddo|torrefa|" + GR_CHAIN
+GR_CAFE = "caf+e|\\bkaf+e|kafed|kafen|kafet|kafo?deio|" + GR_COFFEE
+GR_NEVER = "pagot|gelat|ice ?cream|frozen|yogh?urt|\\bdodoni\\b|chillbox|haagen|inter ?net|\\bi?net caf|\\bg-?net\\b|net c@fe|battlenet|\\bcyber|gameway|games? center|paidotop|paizotop|paizopol|goody|playmania|playground|kids fun|kid.?s club|" \
+           "\\bopap\\b|stoixim|stoichim|\\bhotel|xenonas|board ?game|\\| cat cafe|bubble|boba|milk tea|coco fresh|\\b4 ?all\\b|nespresso|supermarket|carwash|plyntirio|vending|\\bkapi\\b|k\\.a\\.p\\.i"
+GR_NOT = "artopo|artopoleio|\\bfourno|\\bbak(e|er|ers|ery)\\b|\\bbread\\b|veneti\\b|benetis|bougats|boygats|mpoygats|mpougats|koulour|koylour|tyropit|\\bpit(a|es|ta)\\b|loukoumad|loykoymad|donut|crepe|crepa|\\bkrep|waffle|souvl|soyvl|\\bgyr(o|os|ad)|gyradik|" \
+         "kreopol|psistari|psitopol|taver|\\bouzeri|oyzeri|tsipour|tsipoyr|mezed|mezodop|meze\\b|\\braki\\b|rakadik|estiator|restaur|restorant|pizz|burger|\\bgrill|\\bpasta\\b|sushi|sandwich|\\btost|\\bsnac?k|kantin|canteen|kylikei|juice|smooth|\\btea\\b|chocolat|" \
+         "\\bbars?\\b|\\bmpar\\b|beach ?bar|\\bpub\\b|\\bwine|cocktail|\\bbeer|\\bmpyra|\\bclub\\b|psilika|periptero|kiosk|mini ?market|\\bmarket\\b|pantopol|ippasia|\\bomilos\\b|gipedo|vivliopol|mouseio|moyseio|museum"
+GR_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, {GR_LATIN("trim(coalesce(brand,'')) || ' | ' || trim(replace(coalesce(name[1],''), chr(160), ' '))")} txt, list_transform(coalesce(cuisine, []), lambda x: lower(strip_accents(trim(x)))) cz FROM pois),
+s AS (SELECT *, regexp_matches(txt, '{GR_CHAIN}') chain, regexp_matches(txt, '{GR_COFFEE}') coffee, regexp_matches(txt, '{GR_CAFE}') cafe, regexp_matches(txt, '{GR_NEVER}') never,
+             regexp_matches(txt, '{GR_NOT}') other, list_has_any(cz, ['coffee_shop','coffee','cafe']) coffee_cz,
+             list_has_any(cz, ['pizza','italian_pizza','burger','grill','chicken','barbecue','steak_house','kebab','gyros','pasta','italian','chinese','asian','sushi','seafood','fish','sausage','hot_dog','hotdog','fries','friture','diner','tapas']) meal,
+             list_has_any(cz, ['greek','regional','local','cretan','mediterranean','international']) greek,
+             list_has_any(cz, ['ice_cream','frozen_yogurt','tea','bubble_tea','juice','sandwich','bagel','waffle','crepe','pancake','savory_pancakes','donut','chocolate','bakery','bougatsa','bugatsa','salad','wine','beer','açai_bowls']) notcoffee FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (chain OR (NOT never AND NOT (list_has_any(cz, ['ice_cream','frozen_yogurt','bubble_tea']) AND NOT (cafe OR coffee_cz))
+                                        AND (((cafe OR coffee_cz) AND coalesce(shop,'') NOT IN ('convenience','kiosk','ice_cream','supermarket') AND (coffee OR coalesce(shop,'') <> 'bakery'))
+                                             OR (NOT other AND NOT meal AND NOT notcoffee
+                                                 AND coalesce(shop,'') NOT IN ('bakery','convenience','kiosk','ice_cream','tea','chocolate','confectionery','supermarket','nuts','deli','games','erotic','beverages','household_linen'))))))
+    OR (coalesce(shop,'') LIKE '%coffee%' AND coalesce(amenity,'') NOT IN ('restaurant','fast_food','bar','pub','ice_cream','cafe') AND NOT never)
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (NOT never AND NOT other AND NOT meal AND NOT greek AND (coffee OR (amenity = 'fast_food' AND coffee_cz AND NOT notcoffee))))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant')
+  AND NOT regexp_matches(txt, ?)
+"""
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -787,6 +824,19 @@ COUNTRIES = {
         letters={"ł": "l", "Ł": "L"},          # NFKD leaves the l with stroke as it is, so it was dropped
         curated="maps/coffee-pl.curated.json",
         select=PL_SELECT,
+    ),
+    "gr": dict(
+        name="Greece",
+        a3="GRC", short="Greece", center=[24.2, 38.4], zoom=5.9, aggMaxZoom=7, regionNoun="municipality",
+        outline="regions",           # union of the municipalities (they follow the coastline, islands included)
+        # ELSTAT's municipalities (dimoi) of 2021: 332 and Mount Athos; labels "Thessaloniki, Central Macedonia", "Chania, Crete" (prep_gr_boundary.py)
+        regions=dict(file="data/boundary/gr-municipalities.geojson", label="{label}", simplify=0.0015),
+        nsi_include=("001", "gr", "150", "039"),
+        nsi_extra_names=("name:en", "brand:en", "name:el", "brand:el"),
+        prefer_en=True,
+        letters=GR_LETTERS,          # Greek script to Latin, so "Γρηγόρης" and "ΓΡΗΓΟΡΗΣ" both match as "grigoris"
+        curated="maps/coffee-gr.curated.json",
+        select=GR_SELECT,
     ),
 }
 

@@ -17,7 +17,7 @@ countries together, so one country counting petrol stations would distort the to
   Krispy Kreme and Mister Donut don't.
 - Bakeries don't count, unless the brand is mainly a coffee chain (85°C in Taiwan, Donutes).
 - Food-and-coffee chains count if coffee is a big part of the business: Pret (UK), Soul Origin (Australia),
-  Haferkater (Germany).
+  Haferkater (Germany), Gregory's and Everest (Greece).
 - McCafé counts where it's mapped as its own café. McDonald's restaurants don't.
 - Bubble tea, tea houses, ice cream, juice bars, Nespresso boutiques, and internet/cat/board-game/kids' cafés
   are out everywhere.
@@ -31,7 +31,7 @@ countries together, so one country counting petrol stations would distort the to
 
 The local-chain finder groups repeated names that sit close together. In the US that finds real regional
 chains. In the UK it found 810 "chains" like "Sam's Cafe" and "The Coffee Pot". The fix
-(`local_require_shared` in the overrides file, used by gb, ie, au, nz and de) only accepts a group if at least two of its places, and a
+(`local_require_shared` in the overrides file, used by gb, ie, au, nz, de and all the countries added since except sg and cn) only accepts a group if at least two of its places, and a
 fifth of them, share a brand tag or website domain. Real regional chains that fail that test go in the
 country's `curated.json` by hand. Expect to do this for any English-speaking country.
 
@@ -435,7 +435,7 @@ The script now checks the areas.
 **Borders** follow the source, which is better than Natural Earth: Kapıkule's border station (with a Kahve Dünyası) moved from Greece to Turkey and the Turkish
 side of Sarp (one café) from Georgia. Kobane and Kasab in Syria and Kastanies in Greece, which Natural Earth partly had in Turkey, left it. The princes' islands
 off Istanbul, partly missing from Natural Earth, are in, which adds about 40 cafés. The Greek islands are all outside. Kastellorizo isn't in Natural Earth at all: its
-places used to fall to Turkey and are now in `cc=tr-x`, so its handful of cafés count nowhere. Cafés that move from a detailed country to Greece or Syria
+places used to fall to Turkey; now that Greece has its own outline, its four cafés count there. Cafés that move from a detailed country to one that isn't, such as Syria,
 aren't in the world view's totals either, because `build_world.py` goes by Natural Earth's borders. Northern Cyprus stays a unit of its own in the world view.
 
 10,153 shops, 16% in chains; the old world view had 13,730 and 8%. The difference is tea houses, bakeries, dessert places and eateries left out, and about 60 chains
@@ -576,3 +576,51 @@ brand tag, so they are matched by name.
 
 **Same names.** The Polish Columbus Coffee (three in Szczecin) is `columbuscoffeepl`, apart from New Zealand's and France's. Lajkonik in ulica Szewska has Costa's tag. MTPcafe (7) is the catering on the Poznań trade
 fair grounds and not a chain. Kawka, Mała Czarna, Kawa na Ławę, Filiżanka, Cafe Chopin and Caffe Venezia repeat all over the country without being one.
+
+## Greece
+
+333 regions, the 332 municipalities (dimoi) of 2021 and Mount Athos, from the Hellenic Statistical Authority (ELSTAT), which drew them for the 2021 census. geoBoundaries' ADM3 has
+326 units traced from a Wikimedia picture of 2010, with about 115 points each, and wasn't used; the government's geodata.gov.gr timed out. ELSTAT's file has no gaps or overlaps, follows the coast and has every inhabited island,
+also those missing from Natural Earth (Kastellorizo, Agistri, Fourni, Elafonisos, the Diapontian Islands). ELSTAT says the lines are for statistics and are not evidence of
+administrative boundaries. Its English spelling is its own ("Aghios", "Pireas"), so about 80 names are changed to the usual ones. Every label has the region.
+
+**Borders.** 17 cafés that no country counted are now in: Kastellorizo's four and 13 on islands Natural Earth lacks. Two more came from North Macedonia (the Evzoni
+border station and Niki) and one from Albania, so those two countries went from 526 to 524 and from 2,521 to 2,520 in the world view. None went the other way, and none is counted nowhere.
+Turkey's 10,153 are the same shops as before. The two outlines overlap by 14 km² in slivers along the Evros, without a café; Turkey comes first in `countries.py` and gets them. Kastanies, Kipoi, Evzoni and Promachonas are in;
+Edirne, İpsala, Gevgelija and Kulata are out. Cyprus isn't part of this and stays in the world view (980).
+
+12,324 shops, 11% in chains; the old world view had 12,439 and 5%. About 690 cafés are left out, about 610 coffee shops mapped as fast food, shops or (8) restaurants come in, and chains without
+a Wikidata item are added. Gregory's (278) leads 47 municipalities, Coffee Island (245) 35, Mikel (140) 27, strongest around Larissa where it began, and Everest (92) 12. In 180 there are
+only independents, and in 4 no coffee shop is mapped. Chains under 100 shops (Everest, Coffee Berry, Coffee Lab…) are grey in the region view ("Other chain"). About 2,950 shops, a quarter, have no name
+and count as independents, more than in most countries.
+
+**Kafeneia and bars.** How many of the places mapped as a café each choice concerns, by name:
+
+| Name says | Counted | Left out |
+|---|---|---|
+| kafeneio | 191 | 1 |
+| bar, of any kind | 200, which also say café or coffee | 104 |
+| of those, beach bar | 7 | 33 |
+| zacharoplasteio, patisserie | 18 | 3 |
+| kylikeio, canteen | 2 | 28 |
+| kantina (food truck) | 0 | 18 |
+| anapsyktirio (refreshments, often in a park) | 15 | 1 |
+| bougatsa | 6 | 24 |
+| snack | 38 | 22 |
+| ouzeri, tsipouro | 14 | 3 |
+| taverna, restaurant | 22 | 32 |
+
+A kafeneio is where Greeks have always gone for coffee, unlike the Turkish kahvehane, which is a tea house, so it counts. Many also serve ouzo and food, so
+"kafeneio-ouzeri" counts as a café, but not when it is mapped as a restaurant. In "cafe bar" the café comes first; a plain "bar" is out although some of them serve coffee all day.
+
+**Gregory's and Everest count** (370 shops together, over a quarter of all the chain shops). Both sell coffee and snacks to go. Gregory's is clearly a coffee chain as well. Everest is the closest call: it is known for its
+sandwiches, but calls itself a leading brand in the Greek snack and coffee market. Pret and Soul Origin are the precedent. Without Everest the total falls by 92.
+
+**Left out:** 4all (convenience shops, 44, the fifth largest "chain" in the old world view), Goody's (burgers, also the "Goody's – Flocafé" ones), Veneti and other bakeries, Dodoni (ice cream), CoCo (bubble tea).
+
+**Same names.** Mikro, Aroma, Corner, Plateia, To Steki, Platanos, Passaggio and State repeat all over the country without being one company, so they are independents, and so is a
+restaurant called Costa. Lavazza and Julius Meinl tags are signs of the supplier. The UK's Coffee Island shops are a chain of their own there (`lgbcoffeeisland`), as is Canada's Mikel (`lcamikelcoffee`); joining them
+to the Greek ones would need an alias in those countries' files.
+
+**Greek script** needed no change to shared code. `letters` maps each Greek letter to Latin ones before names are compared, so accents, capitals and script make no difference. In the SQL, `GR_LATIN` does the same,
+because `\b` doesn't know Greek letters. Beware of short words inside others once in Latin letters: "raki" is in "θεατράκι" and "omilos" in "Anemomilos".

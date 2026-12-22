@@ -1,0 +1,224 @@
+[
+{
+"id": "gregorys",
+"name": "Gregory's",
+"wikidata": "Q62273834",
+"color": "#7cb342",
+"count": 278
+},
+{
+"id": "coffeeisland",
+"name": "Coffee Island",
+"wikidata": "Q60867333",
+"color": "#ffb300",
+"count": 245
+},
+{
+"id": "mikel",
+"name": "Mikel",
+"wikidata": "Q16952021",
+"color": "#469990",
+"count": 140
+},
+{
+"id": "iltoto",
+"name": "Il Toto",
+"color": "#c62828",
+"count": 102
+},
+{
+"id": "everest",
+"name": "Everest",
+"wikidata": "Q62273299",
+"color": "#1565c0",
+"count": 92
+},
+{
+"id": "coffeeberry",
+"name": "Coffee Berry",
+"wikidata": "Q115323784",
+"color": "#3f88c5",
+"count": 76
+},
+{
+"id": "coffeelab",
+"name": "Coffee Lab",
+"wikidata": "Q109568497",
+"color": "#2f4f4f",
+"count": 67,
+"logo": "/logos/coffeelab.png"
+},
+{
+"id": "bruno",
+"name": "Bruno Coffee Stores",
+"color": "#6d4c41",
+"count": 37
+},
+{
+"id": "starbucks",
+"name": "Starbucks",
+"wikidata": "Q37158",
+"color": "#00704a",
+"count": 30,
+"logo": "/logos/starbucks.png"
+},
+{
+"id": "todaylicious",
+"name": "Today's / Todaylicious",
+"color": "#ef6c00",
+"count": 28
+},
+{
+"id": "flocafe",
+"name": "Flocafé",
+"wikidata": "Q5459945",
+"color": "#7d5ba6",
+"count": 27
+},
+{
+"id": "detoxgr",
+"name": "De-tox",
+"color": "#558b2f",
+"count": 19
+},
+{
+"id": "franklin",
+"name": "Franklin Coffee House",
+"color": "#283593",
+"count": 18
+},
+{
+"id": "langano",
+"name": "Langano",
+"color": "#8d6e63",
+"count": 14
+},
+{
+"id": "caffeinegr",
+"name": "Caffeine",
+"color": "#5e35b1",
+"count": 13
+},
+{
+"id": "goatcoffeeroasters",
+"name": "Goat Coffee Roasters",
+"color": "#37474f",
+"count": 13
+},
+{
+"id": "baristart",
+"name": "Baristart",
+"color": "#00838f",
+"count": 12
+},
+{
+"id": "coffeebrands",
+"name": "Coffeebrands",
+"color": "#0277bd",
+"count": 12
+},
+{
+"id": "cupaki",
+"name": "Cupaki",
+"color": "#d81b60",
+"count": 11
+},
+{
+"id": "lgrbaristi",
+"name": "Baristi",
+"color": "#9a6324",
+"local": true,
+"count": 9
+},
+{
+"id": "cultivos",
+"name": "Cultivos",
+"color": "#2e7d32",
+"count": 8
+},
+{
+"id": "loumidis",
+"name": "Loumidis",
+"color": "#b71c1c",
+"count": 8
+},
+{
+"id": "worshipcoffee",
+"name": "Worship Coffee",
+"color": "#4a148c",
+"count": 8
+},
+{
+"id": "coffeeway",
+"name": "Coffeeway",
+"color": "#795548",
+"count": 6
+},
+{
+"id": "theespressonist",
+"name": "The Espressonist",
+"color": "#827717",
+"count": 6
+},
+{
+"id": "ninegrams",
+"name": "Nine Grams",
+"color": "#ff7043",
+"count": 5
+},
+{
+"id": "spitolichoudies",
+"name": "Σπιτολιχουδιές",
+"color": "#bf360c",
+"count": 5
+},
+{
+"id": "krosscoffee",
+"name": "Kross Coffee Roasters",
+"color": "#455a64",
+"count": 4
+},
+{
+"id": "lovingfamily",
+"name": "Loving Family",
+"color": "#e91e63",
+"count": 4
+},
+{
+"id": "thecuppers",
+"name": "The Cuppers",
+"color": "#00695c",
+"count": 4
+},
+{
+"id": "coffeesgr",
+"name": "Coffees.gr",
+"color": "#9e9d24",
+"count": 3
+},
+{
+"id": "palmiebistro",
+"name": "Palmie Bistro",
+"color": "#6a1b9a",
+"count": 3
+},
+{
+"id": "seven2seven",
+"name": "seven2seven",
+"color": "#f9a825",
+"count": 3
+},
+{
+"id": "zimari",
+"name": "Zimari",
+"color": "#00897b",
+"count": 3
+},
+{
+"id": "lgrpetitefleur",
+"name": "Petite Fleur",
+"color": "#3cb44b",
+"local": true,
+"count": 3
+}
+]

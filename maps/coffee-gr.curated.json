@@ -1,0 +1,158 @@
+[
+ {
+  "id": "iltoto",
+  "name": "Il Toto",
+  "color": "#c62828",
+  "re": "^il ?toto\\b"
+ },
+ {
+  "id": "bruno",
+  "name": "Bruno Coffee Stores",
+  "color": "#6d4c41",
+  "re": "^(caf[eé] )?bruno( (coffee|caf[eé]|box|stores?|espresso).*)?$"
+ },
+ {
+  "id": "flocafe",
+  "name": "Flocafé",
+  "color": "#ad1457",
+  "re": "^flo ?caf[eé]"
+ },
+ {
+  "id": "franklin",
+  "name": "Franklin Coffee House",
+  "color": "#283593",
+  "re": "^franklin\\b"
+ },
+ {
+  "id": "todaylicious",
+  "name": "Today's / Todaylicious",
+  "color": "#ef6c00",
+  "re": "^today(licious|['’´]?s( delicious.*)?$)"
+ },
+ {
+  "id": "baristart",
+  "name": "Baristart",
+  "color": "#00838f",
+  "re": "^baristart"
+ },
+ {
+  "id": "caffeinegr",
+  "name": "Caffeine",
+  "color": "#5e35b1",
+  "re": "^caffeine( stores?)?$"
+ },
+ {
+  "id": "langano",
+  "name": "Langano",
+  "color": "#8d6e63",
+  "re": "^(coffee )?langano"
+ },
+ {
+  "id": "detoxgr",
+  "name": "De-tox",
+  "color": "#558b2f",
+  "re": "^de-?tox\\b"
+ },
+ {
+  "id": "cupaki",
+  "name": "Cupaki",
+  "color": "#d81b60",
+  "re": "^cupaki"
+ },
+ {
+  "id": "goatcoffeeroasters",
+  "name": "Goat Coffee Roasters",
+  "color": "#37474f",
+  "re": "^goat( coffee.*)?$"
+ },
+ {
+  "id": "coffeebrands",
+  "name": "Coffeebrands",
+  "color": "#0277bd",
+  "re": "^cof+e? ?e?brands"
+ },
+ {
+  "id": "worshipcoffee",
+  "name": "Worship Coffee",
+  "color": "#4a148c",
+  "re": "^worship( coffee)?$"
+ },
+ {
+  "id": "theespressonist",
+  "name": "The Espressonist",
+  "color": "#827717",
+  "re": "^the espressonist"
+ },
+ {
+  "id": "cultivos",
+  "name": "Cultivos",
+  "color": "#2e7d32",
+  "re": "^cultivos"
+ },
+ {
+  "id": "ninegrams",
+  "name": "Nine Grams",
+  "color": "#ff7043",
+  "re": "^nine grams"
+ },
+ {
+  "id": "thecuppers",
+  "name": "The Cuppers",
+  "color": "#00695c",
+  "re": "^the cuppers"
+ },
+ {
+  "id": "lovingfamily",
+  "name": "Loving Family",
+  "color": "#e91e63",
+  "re": "^loving family"
+ },
+ {
+  "id": "coffeeway",
+  "name": "Coffeeway",
+  "color": "#795548",
+  "re": "^coffee ?way\\b"
+ },
+ {
+  "id": "coffeesgr",
+  "name": "Coffees.gr",
+  "color": "#9e9d24",
+  "re": "^coffees\\.gr"
+ },
+ {
+  "id": "loumidis",
+  "name": "Loumidis",
+  "color": "#b71c1c",
+  "re": "^(καφεκοπτε[ιί]ο?α? )?λουμ[ιί]δη|^loumidis"
+ },
+ {
+  "id": "krosscoffee",
+  "name": "Kross Coffee Roasters",
+  "color": "#455a64",
+  "re": "^kross coffee"
+ },
+ {
+  "id": "seven2seven",
+  "name": "seven2seven",
+  "color": "#f9a825",
+  "re": "^seven2seven"
+ },
+ {
+  "id": "palmiebistro",
+  "name": "Palmie Bistro",
+  "color": "#6a1b9a",
+  "re": "^palmie"
+ },
+ {
+  "id": "zimari",
+  "name": "Zimari",
+  "color": "#00897b",
+  "re": "^zimari"
+ },
+ {
+  "id": "spitolichoudies",
+  "name": "Σπιτολιχουδιές",
+  "color": "#bf360c",
+  "re": "^σπιτολιχουδι"
+ }
+]

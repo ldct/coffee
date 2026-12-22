@@ -2,7 +2,8 @@
 
 A country is one entry in `countries.py` plus its files in `maps/`. `build_combined.py`, `build_world.py` and
 `make_pages.py` read the country list from `countries.py`, so nothing else needs editing. The order of
-`COUNTRIES` is the order of the jump buttons; keep neighbours together.
+`COUNTRIES` is the order of the combined map: where two outlines overlap, the earlier country gets the place, and a chain's
+colour comes from the first country that has it. Only the US and Japan have a jump button (`jump`).
 
 The Canada/Mexico commit (`03b3907`) is the smallest complete example. Germany (`3284408`) is the most
 involved one.
@@ -26,6 +27,7 @@ means different things in different countries, and it was wrong more often than 
 | Turkey | 999 units according to the API, but the file has the official 973 | same |
 | Argentina | 525 of the 527 departments, partidos and comunas; two are merged into neighbours | same, with those two cut out (Georef) |
 | Poland | 380 powiats and cities, a dozen names in English | same |
+| Greece | ADM3: 326 municipalities traced from a picture | 332 municipalities and Mount Athos (ELSTAT) |
 | South Africa | 52 districts | 213 municipalities (ADM3) |
 | Philippines | 87 provinces | 1,647 municipalities (ADM3) |
 | South Korea | 228 units, one missing | 250 si/gun/gu (KOSTAT) |
@@ -66,8 +68,8 @@ Copy the closest existing entry. The fields that need thought:
   cover the country ("001" world, "150" Europe, "142" Asia, "035" South-East Asia, "053" Australia/NZ…).
 - Non-Latin names: see Japan's settings (`unicode_names`, `prefer_en`, `nsi_extra_names`) and the
   `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia. Latin letters that don't decompose (đ, ł) go in `letters`
-  (Vietnam, Poland). In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter;
-  for a Latin script, match on `lower(strip_accents(translate(name, 'ıİI', 'iii')))` as Turkey does.
+  (Vietnam, Poland), and so can a whole alphabet: Greece maps each letter to Latin ones, so aliases and local chain ids work in Latin letters. In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter;
+  for a Latin script, match on `lower(strip_accents(translate(name, 'ıİI', 'iii')))` as Turkey does. For another alphabet, transliterate in the SQL too (`GR_LATIN`).
 - `aggMaxZoom`: where regions give way to dots. Smaller regions want a higher number (US 5, Japan 7).
 
 ## 4. Overrides and curated chains
@@ -102,8 +104,9 @@ The country's old row in `web/coffee/world.json` (before you add it) is a useful
     .venv/bin/python build_coffee.py CC                                                # picks up the logos
     .venv/bin/python build_combined.py
     .venv/bin/python build_world.py                                                    # about a minute
-    .venv/bin/python make_pages.py
     tippecanoe ...                                                                     # see README
+    .venv/bin/python make_pages.py                                                     # after tippecanoe: it versions the tile URLs
+    .venv/bin/python compress.py
 
 The page no longer loads every country's shapes up front (region shapes are tiled into `web/coffee/regions.pmtiles`,
 see [performance.md](performance.md)), so `simplify` is about how the borders look rather than download size; still,
@@ -117,7 +120,7 @@ are invisible on the badge. Delete the bad ones from `web/logos/` and run `build
 
 The browser tool on the VM has no WebGL, so it can't render the map (`~/gltest/shot.js` can: Chrome headless shell with
 SwiftShader, see [performance.md](performance.md)). Check that the page loads and the
-jump button appears, then draw the region leaders yourself: for each region in `web/coffee-CC/counties.geojson`,
+country shows its regions, then draw the region leaders yourself: for each region in `web/coffee-CC/counties.geojson`,
 take the most common non-zero chain among its points (`county.bin` + `points.bin`) and fill it with that
 chain's colour. A quick PIL drawing is enough to spot a region that's coloured wrong, or a country that's
 all one colour because of a bad match.

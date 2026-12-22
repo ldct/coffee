@@ -6,21 +6,21 @@ a frame (it was 17 to 40 ms). The design should keep both roughly flat as countr
 
 ## What the page downloads
 
-At the start, whatever the view: `chains.json` (1,800 chains, 30 KB sent), `countries.geojson` (outlines, chain totals,
-the 1° cells that have shops; 50 KB) and `world.json` (country-level counts for the rest of the world; 100 KB).
+At the start, whatever the view: `chains.json` (2,168 chains, 38 KB sent), `countries.geojson` (outlines, chain totals,
+the 1° cells that have shops; 73 KB) and `world.json` (country-level counts for the rest of the world; 78 KB).
 Then, per country, only once it is in view (a country is in view if one of its cells is):
 
 | What | When | Size (brotli) |
 |---|---|---|
-| region shapes, `regions.pmtiles` | tiles in view, from zoom 2 | up to ~180 KB a tile; ~350 KB for the US view |
-| region counts, `CC/regions.json` | from zoom 2 (`worldMaxZoom` − 0.5) | 4 to 35 KB (US) |
+| region shapes, `regions.pmtiles` | tiles in view, from zoom 2 | up to ~430 KB a tile (eastern Asia at zoom 3); ~350 KB for the US view |
+| region counts, `CC/regions.json` | from zoom 2 (`worldMaxZoom` − 0.5) | 1 to 34 KB (US) |
 | shops and names, `CC/points.bin` + `CC/names.json` | from `aggMaxZoom` − 0.75 | US 1.3 MB, most countries 100 to 500 KB |
 | shop dots, `coffee.pmtiles` | tiles in view, from `aggMaxZoom` | ~0.55 MB for a dense view |
 | a shop's website, hours and cuisine, `CC/details/K.json` | when its popup opens | 0.2 to 4.7 KB (256 shops) |
 
-Measured with Chrome on the VM (bytes on the wire, without the basemap and logos): US at zoom 3.6 0.61 MB, the
-world at zoom 1.2 0.23 MB, western Europe at zoom 5.5 0.51 MB, the US east coast at zoom 6 (dots) 1.83 MB, of which
-`coffee.pmtiles` is 0.54 MB and the US and Canadian shops and names 1 MB.
+Measured with Chrome on the VM (bytes on the wire, without the basemap and logos): US at zoom 3.6 0.62 MB, the
+world at zoom 1.2 0.24 MB, western Europe at zoom 5.5 0.54 MB, the US east coast at zoom 6 (dots) 1.83 MB, of which
+`coffee.pmtiles` is 0.53 MB and the US and Canadian shops and names 1 MB.
 
 The shop tiles carry only what the map draws or filters on: `name` (labels from zoom 15, and the text filter), `chain`,
 `cc` (which country's dot layer) and `osm` (to find the shop's details). Website, opening hours and cuisine were 48% of
@@ -29,7 +29,7 @@ in `points.bin` order, which `build_combined.py` sorts in Z-order (Morton code o
 and clicking around a town usually needs one or two of them. The popup finds the shop's index from its OSM ref in
 `names.json` (already loaded with the dots), shows the name and chain at once with "loading…", and fills in the rest
 when the chunk arrives (normally well under a second). Dropping them cut the zoom-6 east coast view's `coffee.pmtiles`
-from 0.91 MB to 0.54 MB, and the file from 127 MB to 93 MB. The Singapore map is plain GeoJSON with every property and
+from 0.91 MB to 0.54 MB, and the file from 127 MB to 93 MB (115 MB now, with 25 countries). The Singapore map is plain GeoJSON with every property and
 doesn't use this.
 
 Logos (`web/logos/`, 554 PNGs of up to 128 px, 2.3 MB in all, about 4 KB each) load only when something shows them:
@@ -56,7 +56,7 @@ Data files are precompressed (`compress.py`, see below) and sent with `Cache-Con
 ### Adding countries
 
 Nothing at the start grows much with more countries: `countries.geojson` gains an outline and its cells (the US has
-880 cells), `chains.json` gains the new chains. Region shapes are vector tiles, so their cost depends on the view,
+879 cells), `chains.json` gains the new chains. Region shapes are vector tiles, so their cost depends on the view,
 not on the number of countries. Region ids are plain feature ids in the tiles (no `u16` limit any more; per country,
 `web/coffee-CC/county.bin` is still `u16`, so up to 65,535 regions in one country).
 
@@ -91,7 +91,8 @@ SwiftShader: `node shot.js URL out.png WAIT_MS 'JS expression'` (screenshot, con
 ## Limits to keep in mind
 
 - `regions.pmtiles` is built with `--no-feature-limit --no-tile-size-limit`, because every region has to survive to
-  get its colour. The biggest tile is ~180 KB (zoom 3, North America). Adding many small regions in one place
+  get its colour. The biggest tile is 432 KB (zoom 3, 3/6/3: China and South-East Asia), then 383 KB (2/3/1, eastern Asia);
+  North America's is 171 KB. With 15 countries the biggest was ~180 KB. Adding many small regions in one place
   (communes, Gemeinden) would grow these; check the sizes, e.g. with the `pmtiles` Python package.
 - `coffee.pmtiles` is built with `--drop-densest-as-needed`, so at low zoom not every shop is drawn. That's
   fine because the regions are shown there instead, but don't be surprised by gaps if you lower `aggMaxZoom`.
@@ -104,12 +105,12 @@ Not user-facing, but useful when planning a rebuild:
 
 - `build_world.py` takes about a minute. `fetch_logos.py` takes 1 to 2 minutes per country. tippecanoe takes
   20 to 60 seconds.
-- `data/` is 3.6 GB with the raw row groups deleted: the POI master `data/pois/` 1.3 GB (all 63M POIs, any
-  country), boundaries 0.7 GB, the rest build outputs. It used to be 7.4 GB for 15 countries, when each country had
+- `data/` is 2.6 GB with the raw row groups deleted: the POI master `data/pois/` 1.3 GB (all 63M POIs, any
+  country), boundaries 1.1 GB, the rest build outputs. It used to be 7.4 GB for 15 countries, when each country had
   its own row groups and DuckDB copy (France alone 0.8 GB). Adding a country now costs no disk beyond its boundary
   files. The VM has a 25 GB disk. Raw boundary downloads can be large (the Philippines files were 500 MB each); the
   prep scripts re-download them if missing, so they can be deleted once the prepared GeoJSON exists.
-- `build_pois.py` takes about 9 minutes for the whole world on 2 cores: 63M point-in-country tests, mostly in row
+- `build_pois.py` takes about 10 minutes for the whole world on 2 cores: 63M point-in-country tests, mostly in row
   groups along coasts and borders (detailed countries' interiors are assigned by whole 0.25° grid cells). The
   detailed countries' merged outlines are cached in `data/outlines.pkl`. `build_coffee.py` reads its country from
   the master in 1 to 16 seconds.
