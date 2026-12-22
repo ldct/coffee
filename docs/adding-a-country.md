@@ -23,6 +23,7 @@ means different things in different countries, and it was wrong more often than 
 | Germany | 38 Regierungsbezirke | 401 Kreise (BKG) |
 | China | 2,391 old counties, cities' districts merged | 2,848 counties and districts (ADM3) |
 | India | 735 districts, one of them the part of Kashmir outside India's control | the other 734, cut back at the disputed borders |
+| Turkey | 999 units according to the API, but the file has the official 973 | same |
 | Philippines | 87 provinces | 1,647 municipalities (ADM3) |
 | South Korea | 228 units, one missing | 250 si/gun/gu (KOSTAT) |
 | Taiwan | 368 townships | same |
@@ -62,7 +63,8 @@ Copy the closest existing entry. The fields that need thought:
   cover the country ("001" world, "150" Europe, "142" Asia, "035" South-East Asia, "053" Australia/NZ…).
 - Non-Latin names: see Japan's settings (`unicode_names`, `prefer_en`, `nsi_extra_names`) and the
   `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia. Latin letters that don't decompose (đ) go in `letters`
-  (Vietnam). In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter.
+  (Vietnam). In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter;
+  for a Latin script, match on `lower(strip_accents(translate(name, 'ıİI', 'iii')))` as Turkey does.
 - `aggMaxZoom`: where regions give way to dots. Smaller regions want a higher number (US 5, Japan 7).
 
 ## 4. Overrides and curated chains

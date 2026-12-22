@@ -84,13 +84,6 @@
 "count": 158
 },
 {
-"id": "mado",
-"name": "Mado",
-"wikidata": "Q17116336",
-"color": "#42d4f4",
-"count": 154
-},
-{
 "id": "tostao",
 "name": "Tostao'",
 "wikidata": "Q60632476",
@@ -105,25 +98,11 @@
 "count": 149
 },
 {
-"id": "mikel",
-"name": "Mikel",
-"wikidata": "Q16952021",
-"color": "#469990",
-"count": 139
-},
-{
 "id": "85",
 "name": "Цех85",
 "wikidata": "Q109682756",
 "color": "#469990",
 "count": 137
-},
-{
-"id": "kahvedunyas",
-"name": "Kahve Dünyası",
-"wikidata": "Q28008050",
-"color": "#d7263d",
-"count": 132
 },
 {
 "id": "q110085956",
@@ -371,13 +350,6 @@
 "count": 38
 },
 {
-"id": "ozsut",
-"name": "Özsüt",
-"wikidata": "Q20472928",
-"color": "#808000",
-"count": 38
-},
-{
 "id": "seattlecoffeecompany",
 "name": "Seattle Coffee Company",
 "wikidata": "Q116646221",
@@ -476,13 +448,6 @@
 "count": 29
 },
 {
-"id": "simitsaray",
-"name": "Simit Sarayı",
-"wikidata": "Q28042608",
-"color": "#42d4f4",
-"count": 29
-},
-{
 "id": "britishbakery",
 "name": "British bakery",
 "wikidata": "Q110236478",
@@ -529,13 +494,6 @@
 "name": "Aida",
 "wikidata": "Q794636",
 "color": "#b8336a",
-"count": 26
-},
-{
-"id": "arabicaw",
-"name": "Arabica",
-"wikidata": "Q115987749",
-"color": "#f58231",
 "count": 26
 },
 {
@@ -875,13 +833,6 @@
 "count": 8
 },
 {
-"id": "shakespearecoffeebistro",
-"name": "Shakespeare Coffee & Bistro",
-"wikidata": "Q119561507",
-"color": "#9a6324",
-"count": 8
-},
-{
 "id": "anker",
 "name": "Anker",
 "wikidata": "Q557116",
@@ -952,13 +903,6 @@
 "count": 6
 },
 {
-"id": "simitcidunyas",
-"name": "Simitçi Dünyası",
-"wikidata": "Q130348829",
-"color": "#1b998b",
-"count": 6
-},
-{
 "id": "blikle",
 "name": "Blikle",
 "wikidata": "Q9174325",
@@ -987,13 +931,6 @@
 "count": 6
 },
 {
-"id": "torrador",
-"name": "Torrador",
-"wikidata": "Q116645762",
-"color": "#3f88c5",
-"count": 6
-},
-{
 "id": "nuhealthfood",
 "name": "Nü Health Food",
 "wikidata": "Q130400175",
@@ -1005,6 +942,13 @@
 "name": "Woolworths",
 "wikidata": "Q8033997",
 "color": "#b8336a",
+"count": 6
+},
+{
+"id": "torrador",
+"name": "Torrador",
+"wikidata": "Q116645762",
+"color": "#3f88c5",
 "count": 6
 },
 {
@@ -1033,13 +977,6 @@
 "name": "Enilive",
 "wikidata": "Q125246327",
 "color": "#e6194b",
-"count": 5
-},
-{
-"id": "pellini",
-"name": "Pellini",
-"wikidata": "Q119560268",
-"color": "#d7263d",
 "count": 5
 },
 {
@@ -1145,13 +1082,6 @@
 "name": "Neste",
 "wikidata": "Q616376",
 "color": "#b8336a",
-"count": 3
-},
-{
-"id": "robertscoffee",
-"name": "Robert's Coffee",
-"wikidata": "Q1445337",
-"color": "#f58231",
 "count": 3
 },
 {

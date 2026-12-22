@@ -296,6 +296,51 @@ WHERE ((amenity = 'cafe' AND (coffee OR ((list_contains(cz,'coffee_shop') OR NOT
   AND NOT regexp_matches(txt, ?)
 """
 
+# Turkey: amenity=cafe covers coffee shops and cafés, but also tea houses and men's clubs (kıraathane, kahvehane, çay evi, çay ocağı), tea gardens (çay bahçesi),
+# eateries (lokanta, kebap, pide, börek, breakfast places), bakeries and patisseries (fırın, pastane, simit), desserts and ice cream, nargile lounges and
+# game halls. "Kahve" is coffee, but a kahvehane or a village's köy kahvesi is a tea house where men play cards: those don't count, nor does a place just
+# called "Kahve" or "Kahvesi" (compare Singapore's eating houses called "Coffee Shop"). Any other "X Kahvesi", "Kahve Evi" or "Kahvecisi" does. A café whose name
+# says one of those things, or whose cuisine is one, is left out unless it also says coffee or is a coffee chain; "cafe" / "kafe" outweighs only restaurant,
+# bar, bistro, lounge, and the cuisines that say little (turkish, regional, breakfast...). Unnamed cafés count, as elsewhere. Restaurants and fast food count as coffee chains, or if the name says coffee and nothing else.
+# Matched on the name in plain ASCII letters (İ, I, ı -> i; ç -> c...), so that \b works and both spellings match.
+TR_CHAIN = "starbucks|kahve dunyasi|espresso ?lab|gloria jean|caff?e nero|caribou|\\bcoffy\\b|kahve diyari|kahve deryasi|arabica|tchibo|mackbear|mikel coffee|kronotrop|coffee department|" \
+           "\\bcosta coffee|(^|\\| )costa$|mccafe|dunkin|robert.?s coffee|kocatepe kahve|gonul kahvesi|viyana kahvesi|kahve duragi|juan valdez|tim hortons|caffe pascucci|segafredo|\\bdozze\\b|(^|\\| )moc\\b|beltur|on on kafe|pablo artisan|schiller"
+TR_TEAHOUSE = "k[iy]ra+t+h?ane|kiraat|kahve ?h?ane|koy(u|un|umuz|umun)? ?kahve|koyu.{0,12} kahvesi|mahalle(si|miz)? ?kahve|muhtar|emekli|sehit|(berber|bakkal|marangoz|sofor|esnaf|avci|balikci|polis|vakif|taraftar|[a-z]+tasli)(lar|ler)? kahve|dernek|dernegi|\\blokal|kulub|vakfi|kooperatif|" \
+              "\\b[cç]ay ?(evi|ocag|bahce|salon|hane|kahve)|^ \\| (kahve|kahvesi|kahveci|kahveler)$|kahve,? ?cay|cay,? ?(ve )?kahve"
+TR_COFFEE = "cof+e|cof+i|cofy|cafein|kof+i|espresso|expresso|barista|roast|kavurma kahve|\\bbrew|\\blatte\\b|\\bmoc+h?a|\\bmokka|cappuc|kaf+e+\\b|kahve|presso\\b|telve\\b|specialty|3rd wave|third wave|кофе|" + TR_CHAIN
+TR_STRICT = "cof+e|espresso|barista|roaster|" + TR_CHAIN
+TR_CAFE = "caf+e|kaf+e|кафе"
+TR_NOT = "\\bcay|cayevi|\\bteas?\\b|tea ?(house|room)|[a-z]tea\\b|bubble|demlik|semaver|nargile|hooka|shisha|sisha|huqqa|" \
+         "lokanta|lokantasi|kebap|kebab|\\bpide|pideci|borek|kahvalti|breakfast|doner\\b|donerci|kofte|corba|mangal|ocakbasi|balik|\\bfish|\\bet\\b|tavuk|pilic|chicken|pilav|manti\\b|gozleme|\\btost|durum\\b|durumcu|lahmacun|" \
+         "tantuni|kokorec|kumpir|burger|pizza|iskender|izgara|\\bgrill|sofra|yemek|mutfa[kg]|kitchen|steak|sushi|makarna|noodle|sandwic|sandvic|ciger|midye|komagene|cigkofte|ayran|vejet|" \
+         "\\bfirin|firini|karafirin|ekme[kg]|\\bunlu[a-z]* ma|simi[td]|\\busta(nin|si)?\\b|usta.?nin|pasta ?ev|pogaca|baker|bakes\\b|\\bpasta\\b|pastan|pastah|pastac|patis|boulang|" \
+         "tatli|dondurma|ice ?cream|gelat|waffle|baklava|kunefe|muhalleb|helva|profiterol|kadayif|cikolata|chocola|choco|ekler|sutis\\b|\\bsutlu|dessert|sweet|\\bcakes?\\b|cookie|donut|lokma|\\bboza|churros|crepe|pancake|magnolia|serbet|" \
+         "meyve su|\\bjuice|smoothie|vitamin|" \
+         "playstation|\\bps ?[345]?\\b|\\boyun|okey|bilardo|langirt|\\bgam(e|es|ing|er)\\b|internet|\\bnet\\b|e-?spor|ganyan|iddaa|bowling|karaoke|" \
+         "kantin|canteen|kafeterya|cafeter|sosyal tesis|\\btesis|ogretmen ?evi|polis ?evi|belediyesi|dugun|\\bnikah|\\botel|hotel|pansiyon|hostel|kamp(ing)?\\b|camping|bungalov|\\bmarket|\\bbufe|supermarket|tekel|kitabevi|kirtasiye|" \
+         "\\bcocuk|\\bkids|anaokul|\\bkedi|\\bpet\\b|petrol|benzin|\\bopet\\b|\\bshell\\b|kuafor|emlak|eczane|\\bcami|\\btaksi\\b|insaat|muhendis|\\btic\\b|\\bltd|kutuphane|hamam|\\bspa\\b|\\bgym\\b|hali ?saha"
+TR_SOFT = "restoran|restaura|restorant|\\bresto|\\bbar\\b|\\bpub\\b|\\bbeer|\\bbira|meyhane|sarap|\\bwine|lounge|bistro|\\bbeach|\\bplaj|\\bclub\\b|\\bfoods?\\b"
+TR_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(coalesce(brand,'') || ' | ' || coalesce(name[1],'')) txt0, list_transform(coalesce(cuisine, []), lambda x: lower(trim(x))) cz FROM pois),
+a AS (SELECT *, lower(strip_accents(translate(coalesce(brand,'') || ' | ' || trim(coalesce(name[1],'')), 'ıİI', 'iii'))) txt FROM r),
+s AS (SELECT *, regexp_matches(txt, '{TR_CHAIN}') chain, regexp_matches(txt, '{TR_STRICT}') strictly, regexp_matches(txt, '{TR_COFFEE}') coffee0, regexp_matches(txt, '{TR_TEAHOUSE}') teahouse,
+             regexp_matches(txt, '{TR_CAFE}') cafe, regexp_matches(txt, '{TR_NOT}') other, regexp_matches(txt, '{TR_SOFT}') soft FROM a),
+c AS (SELECT *, chain OR strictly OR (coffee0 AND NOT teahouse) coffee FROM s)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM c
+WHERE ((amenity = 'cafe' AND (coffee OR ((list_has_any(cz, ['coffee_shop','coffee','kahve']) OR NOT list_has_any(cz, ['bubble_tea','tea','çay','ice_cream','juice','dessert','tatlı','cake',
+                                              'pastry','bakery','waffle','frozen_yogurt','chocolate','pancake','crepe','donut','baklava','börek','simit','bagel','kebab','köfte',
+                                              'pizza','italian_pizza','burger','chicken','fast_food','seafood','fish','grill','barbecue','steak_house','friture','fries',
+                                              'salad','soup','noodle','asian','sausage','hot_dog','hotdog','fish_and_chips','savory_pancakes','mexican','fine_dining','meat'])
+                                              AND NOT (list_has_any(cz, ['turkish','regional','local','tost','toast','sandwich','pasta','italian','breakfast','kahvaltı','mediterranean','international','american','diner'])
+                                                       AND NOT cafe))
+                                         AND coalesce(shop,'') NOT IN ('beverages','tea','bakery','pastry','patisserie','confectionery','chocolate','alcohol','lottery')
+                                         AND NOT teahouse AND NOT other AND NOT (soft AND NOT cafe))))
+    OR (coalesce(shop,'') LIKE '%coffee%' AND NOT teahouse)
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR (strictly AND NOT other AND NOT soft))))
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience','supermarket')
+  AND NOT regexp_matches(txt, ?)
+"""
+
 # Germany: amenity=cafe is mostly real cafés: coffee shops and the traditional Café-Konditorei (coffee and cake: kept, that is the
 # German café), but also bakery cafés, Eiscafés (ice-cream parlours), shisha lounges, internet cafés, canteens (Cafeteria) and
 # café-restaurants. Left out: ice cream (cuisine ice_cream without coffee_shop/cake, or an Eiscafé / Gelateria name, or one of the
@@ -538,6 +583,17 @@ COUNTRIES = {
         nsi_include=("001", "in", "142", "034"),
         curated="maps/coffee-in.curated.json",
         select=IN_SELECT,
+    ),
+    "tr": dict(
+        name="Turkey",
+        a3="TUR", short="Turkey", center=[35.2, 39.0], zoom=5.2, aggMaxZoom=7, regionNoun="district",
+        outline="regions",           # union of the districts (they follow the coastline)
+        # geoBoundaries gbOpen TUR ADM2 (OpenStreetMap, 2021): the 973 districts (ilçe); labels "Kadıköy, İstanbul", "Merkez, Sivas" (prep_tr_boundary.py)
+        regions=dict(file="data/boundary/tr-districts.geojson", label="{label}", simplify=0.005),
+        nsi_include=("001", "tr", "142", "145"),
+        letters={"ı": "i"},          # NFKD leaves the dotless i as it is, so it was dropped (İ does decompose)
+        curated="maps/coffee-tr.curated.json",
+        select=TR_SELECT,
     ),
     "fr": dict(
         name="France",

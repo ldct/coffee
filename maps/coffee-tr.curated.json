@@ -1,0 +1,392 @@
+[
+ {
+  "id": "mackbear",
+  "name": "Mackbear Coffee",
+  "color": "#3f51b5",
+  "re": "^ma[ck]{1,2} ?bear"
+ },
+ {
+  "id": "coffy",
+  "name": "Coffy",
+  "color": "#ec407a",
+  "re": "^coffy\\b"
+ },
+ {
+  "id": "yemenkahvesi",
+  "name": "Yemen Kahvesi",
+  "color": "#8d5524",
+  "re": "^yemen kahve"
+ },
+ {
+  "id": "kahvediyari",
+  "name": "Kahve Diyarı",
+  "color": "#b8860b",
+  "re": "^kahve d[iı]yar"
+ },
+ {
+  "id": "beltur",
+  "name": "Beltur",
+  "color": "#0097a7",
+  "re": "^beltur\\b|\\bbeltur$"
+ },
+ {
+  "id": "kahvederyasi",
+  "name": "Kahve Deryası",
+  "color": "#00695c",
+  "re": "^kahve derya"
+ },
+ {
+  "id": "coffeelabtr",
+  "name": "Coffee Lab",
+  "color": "#5e35b1",
+  "re": "^coffee? ?lab\\b"
+ },
+ {
+  "id": "ononkafe",
+  "name": "On On Kafe",
+  "color": "#7cb342",
+  "re": "^on on\\b"
+ },
+ {
+  "id": "nevadacoffee",
+  "name": "Nevada Coffee",
+  "color": "#1976d2",
+  "re": "^nevada( coffee|$)"
+ },
+ {
+  "id": "coffeedemadrid",
+  "name": "Coffee de Madrid",
+  "color": "#c62828",
+  "re": "^coffee d[eè] madrid"
+ },
+ {
+  "id": "brewmood",
+  "name": "Brew Mood",
+  "color": "#ff8f00",
+  "re": "^brew ?mood"
+ },
+ {
+  "id": "colombiacoffeetr",
+  "name": "Colombia Coffee",
+  "color": "#fbc02d",
+  "re": "^colombia( coffee| cafe|$)"
+ },
+ {
+  "id": "pabloartisan",
+  "name": "Pablo Artisan Coffee",
+  "color": "#6d4c41",
+  "re": "^pablo( artisan| coffee|$)"
+ },
+ {
+  "id": "artukbey",
+  "name": "Artukbey Kahve",
+  "color": "#4e342e",
+  "re": "^artukbey"
+ },
+ {
+  "id": "bayramefendi",
+  "name": "Bayramefendi Osmanlı Kahvecisi",
+  "color": "#827717",
+  "re": "^bayram ?efendi"
+ },
+ {
+  "id": "gonulkahvesi",
+  "name": "Gönül Kahvesi",
+  "color": "#ad1457",
+  "re": "^g[oö]n[uü]l kahve"
+ },
+ {
+  "id": "yesilcamkahveevi",
+  "name": "Yeşilçam Kahve Evi",
+  "color": "#558b2f",
+  "re": "^ye[sş]il[cç]am kahve"
+ },
+ {
+  "id": "kocatepekahve",
+  "name": "Kocatepe Kahve",
+  "color": "#795548",
+  "re": "^kocatepe (kahve|coffee|1919)|^coffee 1919"
+ },
+ {
+  "id": "guacoffee",
+  "name": "Gua Coffee",
+  "color": "#009688",
+  "re": "^gua( coffee|$)"
+ },
+ {
+  "id": "kahveduragi",
+  "name": "Kahve Durağı",
+  "color": "#ef6c00",
+  "re": "^kahve dura[gğ]"
+ },
+ {
+  "id": "kronotrop",
+  "name": "Kronotrop",
+  "color": "#263238",
+  "re": "^kronotrop"
+ },
+ {
+  "id": "blakcoffee",
+  "name": "Blak Coffee Co.",
+  "color": "#424242",
+  "re": "^blak (coffee|cafe)"
+ },
+ {
+  "id": "soulmatecoffee",
+  "name": "Soulmate Coffee",
+  "color": "#f06292",
+  "re": "^soul ?mate"
+ },
+ {
+  "id": "thehousecafe",
+  "name": "The House Cafe",
+  "color": "#546e7a",
+  "re": "^(the )?house caf[eé]"
+ },
+ {
+  "id": "dozze",
+  "name": "Dozze Coffee",
+  "color": "#7b1fa2",
+  "re": "^dozze"
+ },
+ {
+  "id": "viyanakahvesi",
+  "name": "Viyana Kahvesi",
+  "color": "#d81b60",
+  "re": "^viyana kahve"
+ },
+ {
+  "id": "luuqcoffee",
+  "name": "Luuq Coffee",
+  "color": "#0288d1",
+  "re": "^luuq"
+ },
+ {
+  "id": "moccoffee",
+  "name": "MOC",
+  "color": "#37474f",
+  "re": "^moc\\b"
+ },
+ {
+  "id": "kahveland",
+  "name": "Kahveland",
+  "color": "#43a047",
+  "re": "^kahve ?land"
+ },
+ {
+  "id": "coffeemaniatr",
+  "name": "Coffeemania",
+  "color": "#f4511e",
+  "re": "^coffee ?mania"
+ },
+ {
+  "id": "schillercoffee",
+  "name": "Schiller",
+  "color": "#5d4037",
+  "re": "^schiller"
+ },
+ {
+  "id": "dospresso",
+  "name": "Dospresso",
+  "color": "#e91e63",
+  "re": "^dospresso"
+ },
+ {
+  "id": "greenwichcoffee",
+  "name": "Greenwich Coffee",
+  "color": "#1b5e20",
+  "re": "^greenwich"
+ },
+ {
+  "id": "kaffeeschutz",
+  "name": "Kaffee Schütz",
+  "color": "#bf360c",
+  "re": "^kaffee sch[uü]tz"
+ },
+ {
+  "id": "tuckcoffee",
+  "name": "Tuck Coffee x Etc",
+  "color": "#33691e",
+  "re": "^tuck coffee"
+ },
+ {
+  "id": "penguencoffee",
+  "name": "Penguen Coffee Roastery",
+  "color": "#006064",
+  "re": "^penguen (coffee|cafe)( ?roastery|$)"
+ },
+ {
+  "id": "kahveatesi",
+  "name": "Kahve Ateşi",
+  "color": "#dd2c00",
+  "re": "^kahve ate[sş]"
+ },
+ {
+  "id": "thecoffeefactorytr",
+  "name": "The Coffee Factory",
+  "color": "#455a64",
+  "re": "^(the )?coffee factory"
+ },
+ {
+  "id": "meetlabcoffee",
+  "name": "Meet Lab Coffee",
+  "color": "#00838f",
+  "re": "^meet lab"
+ },
+ {
+  "id": "laoscoffee",
+  "name": "Laos Coffee",
+  "color": "#9e9d24",
+  "re": "^laos( coffee|$)"
+ },
+ {
+  "id": "davidpeople",
+  "name": "David People",
+  "color": "#283593",
+  "re": "^david people"
+ },
+ {
+  "id": "colambiacoffee",
+  "name": "Colambia Coffee",
+  "color": "#c0a000",
+  "re": "^colambia"
+ },
+ {
+  "id": "pureblackcoffee",
+  "name": "Pure Black",
+  "color": "#111111",
+  "re": "^pure black"
+ },
+ {
+  "id": "mozartcafebilkent",
+  "name": "Mozart Cafe",
+  "color": "#880e4f",
+  "re": "^mozart cafe"
+ },
+ {
+  "id": "vikontcoffee",
+  "name": "Vikont Coffee & Roastery",
+  "color": "#4a148c",
+  "re": "^vikont"
+ },
+ {
+  "id": "hacibaba",
+  "name": "Kahveci Hacıbaba",
+  "color": "#6a1b9a",
+  "re": "^kahveci hac[iı] ?baba"
+ },
+ {
+  "id": "coffeechefs",
+  "name": "Coffee Chefs",
+  "color": "#e65100",
+  "re": "^coffee chefs"
+ },
+ {
+  "id": "fredoniacoffee",
+  "name": "Fredonia Coffee",
+  "color": "#2e7d32",
+  "re": "^fredonia"
+ },
+ {
+  "id": "cupofjoytr",
+  "name": "Cup of Joy",
+  "color": "#ffa000",
+  "re": "^cup of joy"
+ },
+ {
+  "id": "vitavien",
+  "name": "Vitavien",
+  "color": "#c2185b",
+  "re": "^vitavien"
+ },
+ {
+  "id": "petraroasting",
+  "name": "Petra Roasting Co.",
+  "color": "#d84315",
+  "re": "^petra roasting"
+ },
+ {
+  "id": "coffeedepartment",
+  "name": "Coffee Department",
+  "color": "#01579b",
+  "re": "^coffee department"
+ },
+ {
+  "id": "caffeditoee",
+  "name": "Caffè di Toeè",
+  "color": "#8e24aa",
+  "re": "^caff[eéè] di toe"
+ },
+ {
+  "id": "harperscoffee",
+  "name": "Harper's Coffee",
+  "color": "#00796b",
+  "re": "^harper.?s coffee"
+ },
+ {
+  "id": "thilacoffee",
+  "name": "Thila Coffee",
+  "color": "#afb42b",
+  "re": "^thila"
+ },
+ {
+  "id": "newjerseycoffeehouse",
+  "name": "New Jersey Coffee House",
+  "color": "#1565c0",
+  "re": "^new jersey coffee"
+ },
+ {
+  "id": "roastnberry",
+  "name": "Roast'n Berry",
+  "color": "#b71c1c",
+  "re": "^roast.?n berry"
+ },
+ {
+  "id": "grincoffee",
+  "name": "Grin Coffee",
+  "color": "#66bb6a",
+  "re": "^grin coffee"
+ },
+ {
+  "id": "paperroasting",
+  "name": "Paper Roasting Coffee",
+  "color": "#90a4ae",
+  "re": "^paper roasting"
+ },
+ {
+  "id": "coffeekangoo",
+  "name": "Coffee Kangoo",
+  "color": "#ff7043",
+  "re": "^coffee kangoo"
+ },
+ {
+  "id": "cabraloca",
+  "name": "Cabra Loca",
+  "color": "#ab47bc",
+  "re": "^cabra loca"
+ },
+ {
+  "id": "klarcoffee",
+  "name": "Klar Coffee",
+  "color": "#29b6f6",
+  "re": "^klar coffee"
+ },
+ {
+  "id": "kozdeeminonu",
+  "name": "Közde Eminönü Kahvecisi",
+  "color": "#a0522d",
+  "re": "^k[oö]zde emin[oö]n[uü]"
+ },
+ {
+  "id": "gloriajeans",
+  "name": "Gloria Jean's",
+  "color": "#7b1f23",
+  "re": "^gloria.{0,3} ?je[ae]n"
+ },
+ {
+  "id": "robertscoffee",
+  "name": "Robert's Coffee",
+  "color": "#f58231",
+  "re": "^robert.?s (coffe|cafe)"
+ }
+]

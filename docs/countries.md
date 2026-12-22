@@ -383,6 +383,47 @@ Barista has the id `baristaindia`, because the US map's `barista` is a chain fro
 chain's Wikidata id, so the few Baristas in Sri Lanka and Nepal in the world view still show as the Portland one. Four juice shops in Kerala are tagged as Joe & The
 Juice; the tag is ignored. Third Wave, Barista, Blue Tokai and Nescafé have under 100 shops, so the regions they lead are grey ("Other chain").
 
+## Turkey
+
+973 districts (ilçe) from geoBoundaries ADM2, which comes from OpenStreetMap (2021). Its API says 999 units, but the file has the official 973, and
+every province has its official number, so there was nothing extra to remove. They follow the coastline without gaps or overlaps. 24 small
+islands (Uzunada, İmralı, islets off İzmir and Marmaris) were only in the province file and are added to the nearest district. Fener Adası (one café), Kekova and
+a few islets are in neither and are left out. Lakes Van, Tuz and Beyşehir are part of the districts around them, so they are coloured too. The 51 central districts are all
+called "Merkez" and 24 other names occur in two or three provinces, so every label has the province. A trap in the preparation: rounding made a few shapes
+invalid, and `make_valid` can return a collection with a MultiPolygon inside; looking only one level deep for polygons silently threw away Küçükçekmece and Ayvalık.
+The script now checks the areas.
+
+**Borders** follow the source, which is better than Natural Earth: Kapıkule's border station (with a Kahve Dünyası) moved from Greece to Turkey and the Turkish
+side of Sarp (one café) from Georgia. Kobane and Kasab in Syria and Kastanies in Greece, which Natural Earth partly had in Turkey, left it. The princes' islands
+off Istanbul, partly missing from Natural Earth, are in, which adds about 40 cafés. The Greek islands are all outside. Kastellorizo isn't in Natural Earth at all: its
+places used to fall to Turkey and are now in `cc=tr-x`, so its handful of cafés count nowhere. Cafés that move from a detailed country to Greece or Syria
+aren't in the world view's totals either, because `build_world.py` goes by Natural Earth's borders. Northern Cyprus stays a unit of its own in the world view.
+
+10,153 shops, 16% in chains; the old world view had 13,730 and 8%. The difference is tea houses, bakeries, dessert places and eateries left out, and about 60 chains
+without a Wikidata item added. Starbucks (426) leads 92 districts, Kahve Diyarı 13, Gloria Jean's 12, On On Kafe 11, all in and around Balıkesir. In 325
+districts there are only independents, and in 427 no coffee shop is mapped. Kahve Diyarı, On On Kafe and the other local chains have under 100 shops, so the regions they lead are grey ("Other chain").
+
+**Kahve or kahvehane.** "Kahve" means coffee, but a kahvehane or kıraathane is a neighbourhood tea house where men play cards, and so is
+a village's köy kahvesi. Those are out, along with çay evi, çay ocağı and çay bahçesi, association and club lokals, guild coffee houses (Polis
+Kahvesi, Berberler Kahvesi) and the 55 cafés just called "Kahve": the same reasoning as for Singapore's eating houses called "Coffee Shop". Malaysia's
+kopitiams, which do count, live off their coffee. Every other "… Kahvesi" counts, because coffee brands use the word too (Yemen Kahvesi, Gönül Kahvesi, Viyana
+Kahvesi). Some of those, above all the ones named after a person or a village, will be tea houses.
+
+**Mado and Özsüt don't count.** Mado (154, second in the old world view) sells Maraş ice cream, baklava and breakfast; OpenStreetMap's tag for it is `coffee_shop`, but the shared
+rule on ice cream and dessert chains fits it better, as with Santa Clara in Mexico and Secret Recipe in Malaysia. Özsüt (puddings), Bolulu Hasan Usta,
+Hafız Mustafa, Simit Sarayı (bakery), Chocolabs (chocolate) and the restaurants Midpoint and BigChefs are out too.
+
+**Calls that could go the other way:** Beltur, the city of Istanbul's own cafés, counts as a chain; other cities' social facilities (sosyal tesis) are out as
+canteens. "Kafeterya" and "kantin" are out as canteens, although some kafeteryas are ordinary cafés. The House Cafe counts although it serves full meals. Kahve
+Dükkanı, Kahve Deposu, Kahve Sokağı and Osmanlı Kahvecisi repeat in many cities but are descriptive names with no sign of being one company, so they are independents.
+Shops that sell nuts and coffee (kuruyemiş) are out. Unnamed cafés (about 2,200) count, though many must be tea houses.
+
+**Same names, other companies.** Turkey's Coffee Lab (Ankara, `coffeelabtr`) isn't the Greek one whose Wikidata id it often carries, so that tag is ignored. Arabica
+Coffee House (`arabicacoffeehouse`, 47) isn't % Arabica (8). Colombia Coffee and Colambia Coffee are kept apart. Coffee 1919 is Kocatepe's. Lavazza and Julius Meinl tags are signs of the
+supplier. On On Kafe, Mozart Cafe (Ankara) and Fredonia (Marmaris) are local chains.
+
+Turkish needed no code change: the dotless ı was dropped from names like Vietnam's đ, so `letters` maps it to i (İ is taken apart correctly).
+
 ## France
 
 Départements from geoBoundaries (IGN), and the outline of metropolitan France is their union. Overseas
