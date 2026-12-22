@@ -1,0 +1,170 @@
+[
+ {
+  "id": "socoffee",
+  "name": "So! Coffee",
+  "color": "#ff6f00",
+  "re": "^so!? ?cof+e+"
+ },
+ {
+  "id": "whitebearcoffee",
+  "name": "White Bear Coffee",
+  "color": "#546e7a",
+  "re": "^(the )?white bear\\b"
+ },
+ {
+  "id": "coffeedesk",
+  "name": "Coffeedesk",
+  "color": "#00897b",
+  "re": "^coffeedesk"
+ },
+ {
+  "id": "etnocafe",
+  "name": "Etno Cafe",
+  "color": "#ad1457",
+  "re": "^etno caf[eé]"
+ },
+ {
+  "id": "columbuscoffeepl",
+  "name": "Columbus Coffee",
+  "color": "#3949ab",
+  "re": "^columbus coffee"
+ },
+ {
+  "id": "fitcake",
+  "name": "Fit Cake",
+  "color": "#7cb342",
+  "re": "^fit ?cake"
+ },
+ {
+  "id": "pozegnaniezafryka",
+  "name": "Pożegnanie z Afryką",
+  "color": "#5d4037",
+  "re": "^po[zż]egnanie z afryk"
+ },
+ {
+  "id": "karmello",
+  "name": "Karmello",
+  "color": "#6a1b9a",
+  "re": "^karmello"
+ },
+ {
+  "id": "dybalski",
+  "name": "Cukiernia Dybalski",
+  "color": "#c2185b",
+  "re": "dybalski$"
+ },
+ {
+  "id": "nakielny",
+  "name": "Nakielny",
+  "color": "#ef6c00",
+  "re": "^nakielny"
+ },
+ {
+  "id": "coffeeandsons",
+  "name": "Coffee & Sons",
+  "color": "#795548",
+  "re": "^coffee (&|and) sons"
+ },
+ {
+  "id": "vitacafepl",
+  "name": "Vita Cafe",
+  "color": "#43a047",
+  "re": "^vita cafe"
+ },
+ {
+  "id": "cavarious",
+  "name": "Cavarious",
+  "color": "#1e88e5",
+  "re": "^cavarious"
+ },
+ {
+  "id": "ciachobezcukru",
+  "name": "Ciacho bez Cukru",
+  "color": "#d81b60",
+  "re": "^ciacho bez cukru"
+ },
+ {
+  "id": "lenkiewicz",
+  "name": "Lenkiewicz",
+  "color": "#8e24aa",
+  "re": "^lenkiewicz"
+ },
+ {
+  "id": "kandulski",
+  "name": "Kandulski",
+  "color": "#f4511e",
+  "re": "^(cukiernia )?kandulski"
+ },
+ {
+  "id": "karpicko",
+  "name": "Karpicko",
+  "color": "#00acc1",
+  "re": "^(cukiernia|kawiarnia) karpicko"
+ },
+ {
+  "id": "olsza",
+  "name": "Cukiernia Olsza",
+  "color": "#c0ca33",
+  "re": "^(cukiernia )?olsza$"
+ },
+ {
+  "id": "samanta",
+  "name": "Samanta",
+  "color": "#fb8c00",
+  "re": "^samanta$"
+ },
+ {
+  "id": "grandecoffeepl",
+  "name": "Grande Coffee",
+  "color": "#3e2723",
+  "re": "^grande coffee"
+ },
+ {
+  "id": "urbancoffeepl",
+  "name": "Urban Coffee",
+  "color": "#455a64",
+  "re": "^urban coffee"
+ },
+ {
+  "id": "knittedcoffee",
+  "name": "Knitted Coffee",
+  "color": "#e91e63",
+  "re": "^knitted coffee"
+ },
+ {
+  "id": "propercoffee",
+  "name": "Proper Coffee",
+  "color": "#212121",
+  "re": "^proper coffee"
+ },
+ {
+  "id": "przyjacielekawy",
+  "name": "Przyjaciele Kawy",
+  "color": "#6d4c41",
+  "re": "^przyjaciele kawy"
+ },
+ {
+  "id": "calimerocafe",
+  "name": "Calimero Cafe",
+  "color": "#fdd835",
+  "re": "^calimero caf[eé]"
+ },
+ {
+  "id": "zonakrawca",
+  "name": "Żona Krawca",
+  "color": "#5e35b1",
+  "re": "^żona krawca"
+ },
+ {
+  "id": "przystanekkawa",
+  "name": "Przystanek Kawa",
+  "color": "#039be5",
+  "re": "^przystanek kawa$"
+ },
+ {
+  "id": "kaffebageri",
+  "name": "Kaffe Bageri Stockholm",
+  "color": "#0d47a1",
+  "re": "^kaffe+ bageri stockholm"
+ }
+]

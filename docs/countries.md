@@ -533,7 +533,7 @@ ADM2 is the 38 Regierungsbezirke, and ADM3 has 428 units that don't match, so ne
 keep cities and districts of the same name apart: "München, Bayern" vs "Landkreis München, Bayern".
 
 German cafés are mostly real cafés, unlike France's. The traditional Café-Konditorei (coffee and cake) is kept,
-which is why Germany has 26,881 shops. Bakery chains are detected from the data rather than listed by hand: a
+which is why Germany has 26,817 shops. Bakery chains are detected from the data rather than listed by hand: a
 brand counts as a bakery if at least 30% of its German locations are tagged `shop=bakery`.
 
 **Tchibo is the questionable one.** Its shops are tagged `shop=coffee`, which counts in every country, and most
@@ -542,3 +542,37 @@ shops. Drop it and Coffee Fellows takes over most of those. Café Extrablatt (a 
 
 Eiscafés needed a list of the stock Italian names that don't contain "Eis" (Venezia, Cortina, Dolomiti, San
 Remo…). Balzac, Black Sheep and Bonanza barely exist in OSM's German data, so they don't show up.
+
+## Poland
+
+380 regions, the 314 powiats and the 66 cities with powiat status, from geoBoundaries ADM2 (OpenStreetMap, 2017). The file has the right number of both in each voivodeship, no
+gaps or overlaps, and follows the coast: the Vistula and Szczecin lagoons and the Bay of Puck are left out, Hel and the Vistula Spit are in. Only a dozen names needed fixing, which are in English
+("Colberg County" is the powiat kołobrzeski). A city and the powiat around it often share a name ("Poznań", "powiat poznański"), and ten powiat names occur twice, so labels carry the
+voivodeship: "powiat opolski, lubelskie". The regions are simplified together (`coverage_simplify`); one by one, neighbours drift apart and the outline gets some 3,000 slivers.
+
+**Borders.** Natural Earth had seven cafés of the Kaliningrad region in Poland and three of Słubice in Germany; the outline puts both right (Germany loses those three, one of which, a chocolate
+lounge, doesn't count here). `build_world.py` goes by Natural Earth's borders again, though, so those seven and nine
+or so Czech and Slovak ones the outline also moves out are now in no country's count. Zgorzelec, Gubin, Kostrzyn, Świnoujście, Cieszyn and Terespol are in; Görlitz, Guben, Frankfurt, Ahlbeck, Český Těšín and Brest are out. Eight cafés within 500 m of the
+outline are still counted in Poland because Natural Earth says so (step 3 in `build_pois.py`): three in Český Těšín (Avion, Love Cakes, Torg Coffee), three elsewhere in Czechia or on its border,
+one in Slovakia and one on the Neisse in Germany. They were in Poland before, too.
+
+4,708 shops, 13% in chains; the old world view had 5,697 and 9%. The difference is about a thousand cafés left out (petrol-station shops, ice cream, bakeries, tea houses, bubble tea,
+eateries), and the chains without a Wikidata item added. Costa (96), Starbucks (89) and Caffè Nero (88, still mapped as Green Caffè Nero) are nearly level; Caffè Nero leads Warsaw with 62 of its 88. In 264
+regions there are only independents, and in 39, many of them rural ones in the north-east, no coffee shop is mapped. The other 77 are led by Cukiernia Sowa (11), So! Coffee and Costa (10 each), McCafé (9), Starbucks and White Bear
+Coffee (7 each), usually with one or two shops. No chain reaches 100 shops. 326 shops have no name and count as independents.
+
+**The cukiernia is the main judgement call.** It is a pastry shop, often with tables and coffee, so it is treated like the Café-Konditorei in Germany: it counts where it is mapped as a café, also as a
+"kawiarnia-cukiernia", and not where it is only `shop=pastry`. So Cukiernia Sowa counts with 38 of its places (over 100 are only shops), and Dybalski, Fit Cake, Nakielny, A. Blikle, Batida and
+Deseo count too. Karmello (chocolate, with cafés) follows the same rule.
+
+**Bakeries and ice cream.** A bakery (piekarnia) is out unless the name also says coffee, and bakery chains are found from the data as in Germany. That leaves out Gorąco Polecam, Vincent, Familijna and
+Lajkonik (Kraków), the closest call: it calls its branches cafés, but half of them are mapped as bakeries. Paul and Artisan are just under the 30% mark and are left out by name. The same test with `amenity=ice_cream` finds
+Grycan, Sopelek and Lodomania. Chocolate lounges (E. Wedel, Mount Blanc) are out, as chocolate cafés are elsewhere.
+
+**Petrol stations and shops.** Stop Cafe (Orlen) and Wild Bean Cafe (BP), the fourth and fifth largest "chains" before, are out, as are Moya, Shell, Circle K, Żabka Café, Inmedio, 1 Minute and Empik Café. Many have no
+brand tag, so they are matched by name.
+
+**Klubokawiarnie** (café, bar and events) count; German bar-cafés don't, but the name itself says kawiarnia, and in the data nothing sets them apart from other cafés.
+
+**Same names.** The Polish Columbus Coffee (three in Szczecin) is `columbuscoffeepl`, apart from New Zealand's and France's. Lajkonik in ulica Szewska has Costa's tag. MTPcafe (7) is the catering on the Poznań trade
+fair grounds and not a chain. Kawka, Mała Czarna, Kawa na Ławę, Filiżanka, Cafe Chopin and Caffe Venezia repeat all over the country without being one.

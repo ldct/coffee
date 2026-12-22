@@ -25,6 +25,7 @@ means different things in different countries, and it was wrong more often than 
 | India | 735 districts, one of them the part of Kashmir outside India's control | the other 734, cut back at the disputed borders |
 | Turkey | 999 units according to the API, but the file has the official 973 | same |
 | Argentina | 525 of the 527 departments, partidos and comunas; two are merged into neighbours | same, with those two cut out (Georef) |
+| Poland | 380 powiats and cities, a dozen names in English | same |
 | South Africa | 52 districts | 213 municipalities (ADM3) |
 | Philippines | 87 provinces | 1,647 municipalities (ADM3) |
 | South Korea | 228 units, one missing | 250 si/gun/gu (KOSTAT) |
@@ -64,8 +65,8 @@ Copy the closest existing entry. The fields that need thought:
 - `nsi_include`: which Name Suggestion Index entries apply. Lower-case ISO2 plus the M49 region codes that
   cover the country ("001" world, "150" Europe, "142" Asia, "035" South-East Asia, "053" Australia/NZ…).
 - Non-Latin names: see Japan's settings (`unicode_names`, `prefer_en`, `nsi_extra_names`) and the
-  `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia. Latin letters that don't decompose (đ) go in `letters`
-  (Vietnam). In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter;
+  `branch_suffix` / `branch_prefix` / `name_prefix` options added for Korea, Thailand and Malaysia. Latin letters that don't decompose (đ, ł) go in `letters`
+  (Vietnam, Poland). In the `select` SQL, `\b` is ASCII-only: it finds no boundary next to an accented or non-Latin letter;
   for a Latin script, match on `lower(strip_accents(translate(name, 'ıİI', 'iii')))` as Turkey does.
 - `aggMaxZoom`: where regions give way to dots. Smaller regions want a higher number (US 5, Japan 7).
 

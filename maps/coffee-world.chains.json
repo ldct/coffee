@@ -14,20 +14,6 @@
 "count": 430
 },
 {
-"id": "cofix",
-"name": "Cofix",
-"wikidata": "Q16132717",
-"color": "#f032e6",
-"count": 310
-},
-{
-"id": "stopcafe",
-"name": "Stop Cafe",
-"wikidata": "Q130868061",
-"color": "#5d4037",
-"count": 302
-},
-{
 "id": "shokoladnitsa",
 "name": "Shokoladnitsa",
 "wikidata": "Q30891188",
@@ -54,6 +40,13 @@
 "wikidata": "Q60867333",
 "color": "#ffb300",
 "count": 271
+},
+{
+"id": "stopcafe",
+"name": "Stop Cafe",
+"wikidata": "Q130868061",
+"color": "#5d4037",
+"count": 229
 },
 {
 "id": "bagginscoffee",
@@ -126,13 +119,6 @@
 "count": 83
 },
 {
-"id": "wildbeancafe",
-"name": "Wild Bean Cafe",
-"wikidata": "Q61804826",
-"color": "#42d4f4",
-"count": 81
-},
-{
 "id": "pravdacoffee",
 "name": "Pravda Coffee",
 "wikidata": "Q139555237",
@@ -203,13 +189,6 @@
 "count": 62
 },
 {
-"id": "ikea",
-"name": "IKEA",
-"wikidata": "Q54078",
-"color": "#6b8e23",
-"count": 60
-},
-{
 "id": "teremokcafe",
 "name": "Teremok Cafe",
 "wikidata": "Q109996560",
@@ -229,6 +208,13 @@
 "wikidata": "Q98642885",
 "color": "#7d5ba6",
 "count": 55
+},
+{
+"id": "ikea",
+"name": "IKEA",
+"wikidata": "Q54078",
+"color": "#6b8e23",
+"count": 52
 },
 {
 "id": "casadopaodequeijo",
@@ -306,6 +292,13 @@
 "wikidata": "Q130279387",
 "color": "#e6194b",
 "count": 38
+},
+{
+"id": "wildbeancafe",
+"name": "Wild Bean Cafe",
+"wikidata": "Q61804826",
+"color": "#42d4f4",
+"count": 36
 },
 {
 "id": "viva",
@@ -476,13 +469,6 @@
 "count": 24
 },
 {
-"id": "paul",
-"name": "Paul",
-"wikidata": "Q3370417",
-"color": "#808000",
-"count": 23
-},
-{
 "id": "franscafe",
 "name": "Fran's Café",
 "wikidata": "Q62075645",
@@ -530,6 +516,13 @@
 "wikidata": "Q1184861",
 "color": "#e6194b",
 "count": 22
+},
+{
+"id": "paul",
+"name": "Paul",
+"wikidata": "Q3370417",
+"color": "#808000",
+"count": 21
 },
 {
 "id": "stach",
@@ -658,13 +651,6 @@
 "count": 14
 },
 {
-"id": "cukierniasowa",
-"name": "Cukiernia Sowa",
-"wikidata": "Q113232449",
-"color": "#808000",
-"count": 14
-},
-{
 "id": "martinauer",
 "name": "Martin Auer",
 "wikidata": "Q55523880",
@@ -693,13 +679,6 @@
 "count": 12
 },
 {
-"id": "goracopolecam",
-"name": "Gorąco Polecam",
-"wikidata": "Q113228125",
-"color": "#f58231",
-"count": 11
-},
-{
 "id": "chocolatecompany",
 "name": "Chocolate Company",
 "wikidata": "Q108926938",
@@ -725,13 +704,6 @@
 "name": "Grão Espresso",
 "wikidata": "Q119252512",
 "color": "#f032e6",
-"count": 9
-},
-{
-"id": "vincent",
-"name": "Vincent",
-"wikidata": "Q113308366",
-"color": "#7d5ba6",
 "count": 9
 },
 {
@@ -837,13 +809,6 @@
 "name": "Di Roma",
 "wikidata": "Q131469959",
 "color": "#42d4f4",
-"count": 6
-},
-{
-"id": "blikle",
-"name": "Blikle",
-"wikidata": "Q9174325",
-"color": "#b8336a",
 "count": 6
 },
 {
@@ -1001,17 +966,17 @@
 "count": 3
 },
 {
-"id": "odinfoodcafe",
-"name": "Odin Foodcafé",
-"wikidata": "Q133457369",
-"color": "#469990",
-"count": 3
-},
-{
 "id": "flocafe",
 "name": "Flocafé",
 "wikidata": "Q5459945",
 "color": "#7d5ba6",
+"count": 3
+},
+{
+"id": "odinfoodcafe",
+"name": "Odin Foodcafé",
+"wikidata": "Q133457369",
+"color": "#469990",
 "count": 3
 },
 {

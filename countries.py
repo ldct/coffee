@@ -454,6 +454,56 @@ WHERE ((amenity = 'cafe'
   AND NOT regexp_matches(txt, ?)
 """
 
+# Poland: amenity=cafe is mostly real cafés (kawiarnia) and the cukiernia with tables, i.e. coffee and cake, Poland's Café-Konditorei, which count, like
+# klubokawiarnie; but also ice cream parlours (lody, lodziarnia), bakeries (piekarnia), tea houses (herbaciarnia), bubble tea and matcha bars, chocolate lounges
+# (pijalnia czekolady), doughnut, waffle and pancake places, milk bars and other eateries, petrol-station and convenience shops, and children's, cat and board-game cafés.
+# A café is left out if its name (PL_NOT) or cuisine says one of those, unless it also says coffee (kawa, kawiarnia, coffee: PL_COFFEE); "cafe" outweighs only
+# bar, bistro, restaurant, pub (PL_SOFT); petrol stations, shops, children, cats, games and bubble tea (PL_NEVER) are out even then. Bakery chains are found from the data as
+# in Germany: a brand or name of which at least 30% of all POIs in Poland are shop=bakery (Gorąco Polecam, Lajkonik, Vincent, Bagietka...), or 40% amenity=ice_cream (Grycan, Sopelek...). Restaurants and fast food count if
+# they are a coffee chain, or the name says coffee or coffee_shop is a cuisine, and nothing says a meal. A cukiernia mapped only as a shop (shop=pastry) doesn't count.
+# Matched on the name in plain ASCII letters (ł -> l, ą -> a...), so that \b works.
+PL_CHAIN = "starbucks|(^|\\| )costa( coffee)?( - .*)?$|caff?e nero|(^|\\| )so!? ?cof+e+|coffeedesk|etno cafe|mccafe|dunkin|tchibo|(^|\\| )columbus coffee|white bear|coffee karma|pozegnanie z afryka|coffeeshop company"
+PL_COFFEE = "cof+e|coffa|cofi[ox]|kof+[ei]|kaf+e+|kafej|\\bkaw(a|y|e|ie|ka|ki|ke|ce|cia|kowo|usi[a-z]*|unia)\\b|\\bkaw(iar|arni|irni|iaren|ow[aeiy]|owinia)|kawiarni|kawiaren|kawiarz|\\bkav+k?a\\b|" \
+            "espres+o|expres+o|barista|palarni|roaster|\\blatte\\b|cap+uc+ino|\\bmoc+a\\b|\\bflat white|" + PL_CHAIN
+PL_STRICT = "cof+e|kawiarni|kawiaren|palarnia kawy|espresso|barista|\\bkaw(a|y|ka)\\b|" + PL_CHAIN      # for restaurants
+PL_CAFE = "caf+e+|kaf+e|cafi\\b|" + PL_COFFEE
+PL_NEVER = "\\bstop\\.? ?cafe|wild bee?a?n|orlen|circle k\\b|\\bshell\\b|\\bcafe punkt|\\bmoya (cafe|caffe)|\\b(cafe|caffe) moya|fresh corner|\\| (bliska|moya|bp|mol|amic|avia.*)$|" \
+           "\\bzabka\\b|inmedio|\\| relay$|malpka express|\\| 1 minute$|empik|\\bikea|auchan|carrefour|kaufland|biedronka|mcdonald|nespresso|\\bjura\\b|saeco|ekspresy|victoria arduino|\\bsklep(ik)?$|" \
+           "sala zabaw|bawial|bawiar|zabaw|dla dzieci|kinder|\\bkids?\\b|mamotu|planszow|boardowa|ludiversum|arcade|bouldering|board ?game|internet|interklub|\\bkregl|bowling|bilard|kasyno|\\blas vegas|shisha|hookah|tobacco|papieros|tyton|" \
+           "koci[ae] (klubo)?k(awiarnia|limat)|koci (miet|gosc|zakat|kawiar)|kocie cafe|\\bkot(ka|y)? cafe|neko cafe|\\bmiau|\\bpurr\\b|\\bmrau|\\bmrr|mruczk|kociarni|\\bcats\\b|kawa i kot$|z klaczkiem|kocimiet|kocury|cafe kicia|lord kot|\\bcat caf|\\| kociak$|" \
+           "bubble|\\bbob+a\\b|boboq|bobo ?one|comebuy|ding ?tea|\\| coco( fresh.*)?$|\\bvending|automat|hard rock"
+PL_NOT = "lodziar|\\blod(y|ow|owa|owy|owka|ostany|omania|omeria|olandia)\\b|gelat|gielat|\\bice\\b|grycan|carte d.or|zielona budka|gofr|gofiar|waff[el]|nalesnik|crepe|\\bpancake|pankejk|pfannkuch|paczk|paczus|donut|\\bchurr|trdelnik|kurtosz|semifreddo|" \
+         "czekolad|chocol|\\bchoco|wedel|pralin|makaronik|macaron|yog[ou]|jogurt|frozen|" \
+         "herba[ct]|\\bteas?\\b|tea.?s(ty)?\\b|tea ?(house|room)|teahouse|czajown|cajovna|czajnik|\\bziol|matcha|match\\(a|" \
+         "piekarn|\\bbaker|bakery|boulang|bagiet|baguette|chleb|bajg|bagel|bagl\\b|pieczyw|\\bpain\\b|croissant|\\bbulk[ai]?\\b|" \
+         "pizz|kebab|kebap|burger|sushi|pierog|pierozk|obiad|\\bryb|smazaln|zapiek|hot ?dog|\\bgrill|trattor|ristor|karczm|gospoda|zajazd|oberza|tawern|jadlodaj|stolowk|kantyn|mleczny|milk bar|\\bpasta\\b|czeburek|khachapuri|ramen|\\bwok\\b|salad|kanapk|sandwich|toast|\\btost|" \
+         "piwo|piwn[aeyi]|\\bbeer|browar|winiarn|\\bwin[oae]\\b|\\bwine|winotek|pijalni|kok?tail|cocktail|coctail|koktajl|\\bdrink|juice|smoothie|\\bsok(i|ow)?\\b|" \
+         "hotel|hostel|pensjonat|apartament|noclegi|schronisk|camping|kemping|swietlic|dom kultury|osrodek|\\bosp\\b|\\bspa\\b|fitness|odziez|\\bsklep|kwiaciarn|owoc|warzyw|gospodarstwo|delikates|bankiet|weseln|academy|muzeum monet"
+PL_SOFT = "restaur|\\bresto|\\bbistro|\\bbar\\b|\\bpub\\b|\\bclub\\b|\\bklub\\b|lounge|\\blunch|\\bfood|catering|bufet|buffet|kuchnia|kitchen|\\bdeli\\b"
+PL_SELECT = f"""
+WITH r AS (SELECT *, name[1] nm, lower(strip_accents(translate(coalesce(brand,'') || ' | ' || trim(replace(coalesce(name[1],''), '"', '')), 'łŁ', 'lL'))) txt,
+             lower(strip_accents(translate(coalesce(brand, name[1]), 'łŁ', 'lL'))) b, list_transform(coalesce(cuisine, []), lambda x: lower(trim(x))) cz FROM pois),
+bk AS (SELECT b FROM r WHERE b IS NOT NULL GROUP BY 1 HAVING count(*) FILTER (shop LIKE '%bakery%') >= greatest(3, 0.3 * count(*))
+       OR (count(*) FILTER (amenity = 'ice_cream') >= greatest(3, 0.4 * count(*)) AND NOT regexp_matches(b, 'caf|kaw'))),
+s AS (SELECT *, regexp_matches(txt, '{PL_CHAIN}') chain, regexp_matches(txt, '{PL_STRICT}') strictly, regexp_matches(txt, '{PL_COFFEE}') coffee, regexp_matches(txt, '{PL_CAFE}') cafe,
+             regexp_matches(txt, '{PL_NEVER}') never, regexp_matches(txt, '{PL_NOT}') other, regexp_matches(txt, '{PL_SOFT}') soft,
+             list_has_any(cz, ['coffee_shop','coffee','cake','kawa','kawiarnia','ciasta','breakfast']) coffee_cz,
+             list_has_any(cz, ['pizza','italian_pizza','burger','kebab','grill','barbecue','steak_house','chicken','sausage','hot_dog','hotdog','fish','seafood','fish_and_chips','friture','fries','sushi','asian','chinese','japanese',
+                               'vietnamese','thai','indian','korean','noodle','ramen','mexican','turkish','greek','georgian','salad','soup','pasta','dumplings','dumpling','pierogi','zapiekanka','vegan','italian']) meal,
+             list_has_any(cz, ['polish','regional','local','international','american','european','sandwich','diner','bistro','mediterranean','french','lunch','fine_dining']) vague,
+             list_has_any(cz, ['ice_cream','frozen_yogurt','bubble_tea','tea','juice','waffle','waffles','gofry','donut','crepe','pancake','savory_pancakes','chocolate','bakery','bagel','shisha','smoothie']) sweet FROM r)
+SELECT type, id, nm AS name, brand, "brand:wikidata" AS qid, amenity, shop, array_to_string(cz, ';') cuisine, opening_hours, website, lon, lat FROM s
+WHERE ((amenity = 'cafe' AND (coffee OR (NOT other AND NOT (soft AND NOT cafe) AND NOT ((sweet OR meal) AND NOT coffee_cz) AND NOT (vague AND NOT coffee_cz AND NOT cafe)
+                                         AND NOT (coalesce(shop,'') LIKE '%bakery%' AND NOT cafe)
+                                         AND coalesce(shop,'') NOT IN ('ice_cream','chocolate','tea','alcohol','wine','beverages','clothes','florist','greengrocer','gift','variety_store'))))
+    OR (coalesce(shop,'') LIKE '%coffee%' AND coalesce(amenity,'cafe') = 'cafe')
+    OR (amenity IN ('fast_food','restaurant') AND (chain OR ((strictly OR list_has_any(cz, ['coffee_shop','coffee'])) AND NOT other AND NOT soft AND NOT meal AND NOT vague AND NOT sweet))))
+  AND NOT never
+  AND coalesce(shop,'') NOT IN ('laundry','books','vacant','convenience','kiosk','supermarket','tobacco')
+  AND coalesce(b,'') NOT IN (SELECT b FROM bk) AND coalesce(regexp_extract(txt, '[|] (.*)$', 1),'') NOT IN (SELECT b FROM bk)
+  AND NOT regexp_matches(txt, ?)
+"""
+
 COUNTRIES = {
     "us": dict(
         name="United States",
@@ -725,6 +775,18 @@ COUNTRIES = {
         nsi_include=("001", "de", "150", "155"),
         curated="maps/coffee-de.curated.json",
         select=DE_SELECT,
+    ),
+    "pl": dict(
+        name="Poland",
+        a3="POL", short="Poland", center=[19.3, 52.0], zoom=5.5, aggMaxZoom=6.5, regionNoun="powiat",
+        outline="regions",           # union of the powiats (they follow the coastline, without the lagoons)
+        # geoBoundaries gbOpen POL ADM2 (OpenStreetMap, 2017): 314 powiats and 66 cities with powiat status; labels "Poznań, wielkopolskie",
+        # "powiat poznański, wielkopolskie" (prep_pl_boundary.py)
+        regions=dict(file="data/boundary/pl-powiaty.geojson", label="{label}", simplify=0.0025),
+        nsi_include=("001", "pl", "150", "151"),
+        letters={"ł": "l", "Ł": "L"},          # NFKD leaves the l with stroke as it is, so it was dropped
+        curated="maps/coffee-pl.curated.json",
+        select=PL_SELECT,
     ),
 }
 
