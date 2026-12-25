@@ -28,7 +28,8 @@
 "name": "Janji Jiwa",
 "wikidata": "Q124030785",
 "color": "#b3261e",
-"count": 72
+"count": 72,
+"logo": "/logos/janjijiwa.png"
 },
 {
 "id": "jcodonuts",
@@ -43,14 +44,16 @@
 "name": "TOMORO Coffee",
 "wikidata": "Q126326801",
 "color": "#469990",
-"count": 64
+"count": 64,
+"logo": "/logos/tomorocoffee.png"
 },
 {
 "id": "forecoffee",
 "name": "Fore Coffee",
 "wikidata": "Q66424373",
 "color": "#d7263d",
-"count": 43
+"count": 43,
+"logo": "/logos/forecoffee.png"
 },
 {
 "id": "kopituku",
@@ -81,7 +84,8 @@
 "id": "belikopi",
 "name": "Belikopi",
 "color": "#f4511e",
-"count": 14
+"count": 14,
+"logo": "/logos/belikopi.png"
 },
 {
 "id": "kopidarihati",
@@ -119,7 +123,8 @@
 "id": "tanameracoffee",
 "name": "Tanamera Coffee",
 "color": "#3e2723",
-"count": 8
+"count": 8,
+"logo": "/logos/tanameracoffee.png"
 },
 {
 "id": "upnormalcoffee",
@@ -170,7 +175,8 @@
 "id": "kopitokodjawa",
 "name": "Kopi Toko Djawa",
 "color": "#5d4037",
-"count": 6
+"count": 6,
+"logo": "/logos/kopitokodjawa.png"
 },
 {
 "id": "lokocafe",
@@ -214,7 +220,8 @@
 "id": "elscoffee",
 "name": "El's Coffee",
 "color": "#4e342e",
-"count": 5
+"count": 5,
+"logo": "/logos/elscoffee.png"
 },
 {
 "id": "fortunatecoffee",
@@ -226,7 +233,8 @@
 "id": "kopitagram",
 "name": "Kopitagram",
 "color": "#ec407a",
-"count": 5
+"count": 5,
+"logo": "/logos/kopitagram.png"
 },
 {
 "id": "mykopio",

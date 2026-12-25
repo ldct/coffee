@@ -52,14 +52,16 @@
 "name": "Hoshino Coffee",
 "wikidata": "Q88396880",
 "color": "#9a6324",
-"count": 158
+"count": 158,
+"logo": "/logos/hoshino.png"
 },
 {
 "id": "kohikan",
 "name": "Kohikan",
 "wikidata": "Q11573290",
 "color": "#5b2c1a",
-"count": 143
+"count": 143,
+"logo": "/logos/kohikan.png"
 },
 {
 "id": "cafedecrie",
@@ -174,7 +176,8 @@
 "name": "Blue Bottle Coffee",
 "wikidata": "Q4928917",
 "color": "#00a3e0",
-"count": 19
+"count": 19,
+"logo": "/logos/bluebottle.png"
 },
 {
 "id": "tsubakiya",
@@ -646,7 +649,8 @@
 "name": "マクドナルド",
 "wikidata": "Q38076",
 "color": "#e6194b",
-"count": 4
+"count": 4,
+"logo": "/logos/q38076.png"
 },
 {
 "id": "q11649983",

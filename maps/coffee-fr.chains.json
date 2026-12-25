@@ -128,7 +128,8 @@
 "name": "Latte Club",
 "color": "#911eb4",
 "local": true,
-"count": 6
+"count": 6,
+"logo": "/logos/lfrlatteclub.png"
 },
 {
 "id": "lfrnottinghillcoffee",
@@ -338,6 +339,7 @@
 "name": "Coffee Time",
 "wikidata": "Q5140932",
 "color": "#c56a3a",
-"count": 3
+"count": 3,
+"logo": "/logos/coffeetime.png"
 }
 ]

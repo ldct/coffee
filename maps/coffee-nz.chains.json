@@ -106,7 +106,8 @@
 "id": "lnzstreetwise",
 "name": "Streetwise Coffee",
 "color": "#0277bd",
-"count": 6
+"count": 6,
+"logo": "/logos/lnzstreetwise.png"
 },
 {
 "id": "lnzsublimecoffeeroasters",

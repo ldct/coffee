@@ -4,7 +4,8 @@
 "name": "Café Coffee Day",
 "wikidata": "Q5017235",
 "color": "#d71920",
-"count": 484
+"count": 484,
+"logo": "/logos/cafecoffeeday.png"
 },
 {
 "id": "starbucks",
@@ -19,21 +20,24 @@
 "name": "Indian Coffee House",
 "wikidata": "Q3595301",
 "color": "#7a4b2a",
-"count": 107
+"count": 107,
+"logo": "/logos/indiancoffeehouse.png"
 },
 {
 "id": "thirdwavecoffee",
 "name": "Third Wave Coffee",
 "wikidata": "Q137711794",
 "color": "#d9a441",
-"count": 80
+"count": 80,
+"logo": "/logos/thirdwavecoffee.png"
 },
 {
 "id": "baristaindia",
 "name": "Barista",
 "wikidata": "Q644735",
 "color": "#f58220",
-"count": 76
+"count": 76,
+"logo": "/logos/baristaindia.png"
 },
 {
 "id": "bluetokai",
@@ -47,7 +51,8 @@
 "name": "Nescafé",
 "wikidata": "Q503191",
 "color": "#b22222",
-"count": 51
+"count": 51,
+"logo": "/logos/nescafe.png"
 },
 {
 "id": "costa",
@@ -132,7 +137,8 @@
 "name": "Maverick and Farmer Coffee",
 "color": "#800000",
 "local": true,
-"count": 7
+"count": 7,
+"logo": "/logos/linmaverickandfarmercoffee.png"
 },
 {
 "id": "coffeebean",
@@ -164,7 +170,8 @@
 "id": "beanstop",
 "name": "Bean Stop",
 "color": "#3f88c5",
-"count": 5
+"count": 5,
+"logo": "/logos/beanstop.png"
 },
 {
 "id": "buddysespresso",
@@ -194,7 +201,8 @@
 "id": "coffeemechanics",
 "name": "Coffee Mechanics",
 "color": "#546e7a",
-"count": 4
+"count": 4,
+"logo": "/logos/coffeemechanics.png"
 },
 {
 "id": "greenrcafe",
@@ -230,7 +238,8 @@
 "id": "sardarjibakhsh",
 "name": "Sardar-Ji-Bakhsh Coffee",
 "color": "#5d4037",
-"count": 4
+"count": 4,
+"logo": "/logos/sardarjibakhsh.png"
 },
 {
 "id": "abcoffee",
@@ -260,7 +269,8 @@
 "id": "roasterycoffeehouse",
 "name": "Roastery Coffee House",
 "color": "#455a64",
-"count": 3
+"count": 3,
+"logo": "/logos/roasterycoffeehouse.png"
 },
 {
 "id": "slaycoffee",

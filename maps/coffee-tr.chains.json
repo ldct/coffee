@@ -43,13 +43,15 @@
 "name": "Arabica Coffee House",
 "wikidata": "Q115987749",
 "color": "#c56a3a",
-"count": 47
+"count": 47,
+"logo": "/logos/arabicacoffeehouse.png"
 },
 {
 "id": "beltur",
 "name": "Beltur",
 "color": "#0097a7",
-"count": 45
+"count": 45,
+"logo": "/logos/beltur.png"
 },
 {
 "id": "mackbear",
@@ -61,37 +63,43 @@
 "id": "coffy",
 "name": "Coffy",
 "color": "#ec407a",
-"count": 37
+"count": 37,
+"logo": "/logos/coffy.png"
 },
 {
 "id": "kahvediyari",
 "name": "Kahve Diyarı",
 "color": "#b8860b",
-"count": 34
+"count": 34,
+"logo": "/logos/kahvediyari.png"
 },
 {
 "id": "yemenkahvesi",
 "name": "Yemen Kahvesi",
 "color": "#8d5524",
-"count": 33
+"count": 33,
+"logo": "/logos/yemenkahvesi.png"
 },
 {
 "id": "coffeelabtr",
 "name": "Coffee Lab",
 "color": "#5e35b1",
-"count": 29
+"count": 29,
+"logo": "/logos/coffeelabtr.png"
 },
 {
 "id": "nevadacoffee",
 "name": "Nevada Coffee",
 "color": "#1976d2",
-"count": 25
+"count": 25,
+"logo": "/logos/nevadacoffee.png"
 },
 {
 "id": "kahvederyasi",
 "name": "Kahve Deryası",
 "color": "#00695c",
-"count": 24
+"count": 24,
+"logo": "/logos/kahvederyasi.png"
 },
 {
 "id": "ononkafe",
@@ -103,7 +111,8 @@
 "id": "coffeedemadrid",
 "name": "Coffee de Madrid",
 "color": "#c62828",
-"count": 20
+"count": 20,
+"logo": "/logos/coffeedemadrid.png"
 },
 {
 "id": "colombiacoffeetr",
@@ -115,7 +124,8 @@
 "id": "brewmood",
 "name": "Brew Mood",
 "color": "#ff8f00",
-"count": 19
+"count": 19,
+"logo": "/logos/brewmood.png"
 },
 {
 "id": "caribou",
@@ -129,13 +139,15 @@
 "id": "pabloartisan",
 "name": "Pablo Artisan Coffee",
 "color": "#6d4c41",
-"count": 17
+"count": 17,
+"logo": "/logos/pabloartisan.png"
 },
 {
 "id": "kronotrop",
 "name": "Kronotrop",
 "color": "#263238",
-"count": 16
+"count": 16,
+"logo": "/logos/kronotrop.png"
 },
 {
 "id": "tchibo",
@@ -187,7 +199,8 @@
 "name": "Mikel",
 "wikidata": "Q16952021",
 "color": "#469990",
-"count": 12
+"count": 12,
+"logo": "/logos/mikel.png"
 },
 {
 "id": "kahveduragi",
@@ -199,7 +212,8 @@
 "id": "blakcoffee",
 "name": "Blak Coffee Co.",
 "color": "#424242",
-"count": 10
+"count": 10,
+"logo": "/logos/blakcoffee.png"
 },
 {
 "id": "dozze",
@@ -211,7 +225,8 @@
 "id": "soulmatecoffee",
 "name": "Soulmate Coffee",
 "color": "#f06292",
-"count": 10
+"count": 10,
+"logo": "/logos/soulmatecoffee.png"
 },
 {
 "id": "thehousecafe",
@@ -223,7 +238,8 @@
 "id": "moccoffee",
 "name": "MOC",
 "color": "#37474f",
-"count": 9
+"count": 9,
+"logo": "/logos/moccoffee.png"
 },
 {
 "id": "yesilcamkahveevi",
@@ -236,7 +252,8 @@
 "name": "Shakespeare Coffee & Bistro",
 "wikidata": "Q119561507",
 "color": "#6b4f9a",
-"count": 9
+"count": 9,
+"logo": "/logos/shakespearecoffeebistro.png"
 },
 {
 "id": "luuqcoffee",
@@ -268,19 +285,22 @@
 "id": "dospresso",
 "name": "Dospresso",
 "color": "#e91e63",
-"count": 6
+"count": 6,
+"logo": "/logos/dospresso.png"
 },
 {
 "id": "greenwichcoffee",
 "name": "Greenwich Coffee",
 "color": "#1b5e20",
-"count": 6
+"count": 6,
+"logo": "/logos/greenwichcoffee.png"
 },
 {
 "id": "kaffeeschutz",
 "name": "Kaffee Schütz",
 "color": "#bf360c",
-"count": 6
+"count": 6,
+"logo": "/logos/kaffeeschutz.png"
 },
 {
 "id": "kahveland",
@@ -334,7 +354,8 @@
 "id": "meetlabcoffee",
 "name": "Meet Lab Coffee",
 "color": "#00838f",
-"count": 5
+"count": 5,
+"logo": "/logos/meetlabcoffee.png"
 },
 {
 "id": "mozartcafebilkent",
@@ -397,7 +418,8 @@
 "id": "tuckcoffee",
 "name": "Tuck Coffee x Etc",
 "color": "#33691e",
-"count": 4
+"count": 4,
+"logo": "/logos/tuckcoffee.png"
 },
 {
 "id": "vitavien",
@@ -457,13 +479,15 @@
 "id": "newjerseycoffeehouse",
 "name": "New Jersey Coffee House",
 "color": "#1565c0",
-"count": 3
+"count": 3,
+"logo": "/logos/newjerseycoffeehouse.png"
 },
 {
 "id": "paperroasting",
 "name": "Paper Roasting Coffee",
 "color": "#90a4ae",
-"count": 3
+"count": 3,
+"logo": "/logos/paperroasting.png"
 },
 {
 "id": "petraroasting",
@@ -495,7 +519,8 @@
 "name": "Tetra N Roastery",
 "color": "#4363d8",
 "local": true,
-"count": 3
+"count": 3,
+"logo": "/logos/ltrtetranroastery.png"
 },
 {
 "id": "juanvaldezcafe",

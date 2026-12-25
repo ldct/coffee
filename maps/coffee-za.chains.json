@@ -4,35 +4,40 @@
 "name": "Mugg & Bean",
 "wikidata": "Q6932113",
 "color": "#4363d8",
-"count": 97
+"count": 97,
+"logo": "/logos/muggbean.png"
 },
 {
 "id": "bootleggercoffeecompany",
 "name": "Bootlegger Coffee Company",
 "wikidata": "Q116646503",
 "color": "#263238",
-"count": 83
+"count": 83,
+"logo": "/logos/bootleggercoffeecompany.png"
 },
 {
 "id": "vidaecaffe",
 "name": "Vida e Caffè",
 "wikidata": "Q7927650",
 "color": "#c2185b",
-"count": 76
+"count": 76,
+"logo": "/logos/vidaecaffe.png"
 },
 {
 "id": "seattlecoffeecompany",
 "name": "Seattle Coffee Company",
 "wikidata": "Q116646221",
 "color": "#0277bd",
-"count": 48
+"count": 48,
+"logo": "/logos/seattlecoffeecompany.png"
 },
 {
 "id": "platocoffee",
 "name": "Platō Coffee",
 "wikidata": "Q130216194",
 "color": "#f58231",
-"count": 25
+"count": 25,
+"logo": "/logos/platocoffee.png"
 },
 {
 "id": "starbucks",
@@ -46,7 +51,8 @@
 "id": "lzathedaily",
 "name": "The Daily Coffee Café",
 "color": "#00897b",
-"count": 11
+"count": 11,
+"logo": "/logos/lzathedaily.png"
 },
 {
 "id": "lzadulce",
@@ -58,7 +64,8 @@
 "id": "lzamotherland",
 "name": "Motherland Coffee Company",
 "color": "#6d4c41",
-"count": 8
+"count": 8,
+"logo": "/logos/lzamotherland.png"
 },
 {
 "id": "torrador",
@@ -83,13 +90,15 @@
 "id": "lzashift",
 "name": "Shift Espresso Bar",
 "color": "#455a64",
-"count": 5
+"count": 5,
+"logo": "/logos/lzashift.png"
 },
 {
 "id": "lzabeansaboutcoffee",
 "name": "Beans About Coffee",
 "color": "#ef6c00",
-"count": 4
+"count": 4,
+"logo": "/logos/lzabeansaboutcoffee.png"
 },
 {
 "id": "lzawiesenhof",
@@ -107,31 +116,36 @@
 "id": "lzabeanthere",
 "name": "Bean There Coffee Company",
 "color": "#c0392b",
-"count": 3
+"count": 3,
+"logo": "/logos/lzabeanthere.png"
 },
 {
 "id": "lzadeluxe",
 "name": "Deluxe Coffeeworks",
 "color": "#1565c0",
-"count": 3
+"count": 3,
+"logo": "/logos/lzadeluxe.png"
 },
 {
 "id": "lzafather",
 "name": "Father Coffee",
 "color": "#212121",
-"count": 3
+"count": 3,
+"logo": "/logos/lzafather.png"
 },
 {
 "id": "lzammcoffee",
 "name": "MM Coffee",
 "color": "#795548",
-"count": 3
+"count": 3,
+"logo": "/logos/lzammcoffee.png"
 },
 {
 "id": "lzatruth",
 "name": "Truth Coffee",
 "color": "#8d6e63",
-"count": 3
+"count": 3,
+"logo": "/logos/lzatruth.png"
 },
 {
 "id": "costa",

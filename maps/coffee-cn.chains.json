@@ -174,7 +174,8 @@
 "name": "Lavazza",
 "wikidata": "Q543750",
 "color": "#0d2c6c",
-"count": 9
+"count": 9,
+"logo": "/logos/lavazza.png"
 },
 {
 "id": "yichigarden",
@@ -343,6 +344,7 @@
 "name": "Blue Bottle Coffee",
 "wikidata": "Q4928917",
 "color": "#00a3e0",
-"count": 3
+"count": 3,
+"logo": "/logos/bluebottle.png"
 }
 ]

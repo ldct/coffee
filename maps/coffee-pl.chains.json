@@ -27,7 +27,8 @@
 "id": "socoffee",
 "name": "So! Coffee",
 "color": "#ff6f00",
-"count": 42
+"count": 42,
+"logo": "/logos/socoffee.png"
 },
 {
 "id": "cukierniasowa",
@@ -48,7 +49,8 @@
 "id": "fitcake",
 "name": "Fit Cake",
 "color": "#7cb342",
-"count": 23
+"count": 23,
+"logo": "/logos/fitcake.png"
 },
 {
 "id": "mccafe",
@@ -62,19 +64,22 @@
 "id": "whitebearcoffee",
 "name": "White Bear Coffee",
 "color": "#546e7a",
-"count": 18
+"count": 18,
+"logo": "/logos/whitebearcoffee.png"
 },
 {
 "id": "nakielny",
 "name": "Nakielny",
 "color": "#ef6c00",
-"count": 12
+"count": 12,
+"logo": "/logos/nakielny.png"
 },
 {
 "id": "dybalski",
 "name": "Cukiernia Dybalski",
 "color": "#c2185b",
-"count": 11
+"count": 11,
+"logo": "/logos/dybalski.png"
 },
 {
 "id": "vitacafepl",
@@ -87,7 +92,8 @@
 "name": "Deseo",
 "color": "#f032e6",
 "local": true,
-"count": 7
+"count": 7,
+"logo": "/logos/lpldeseo.png"
 },
 {
 "id": "cavarious",
@@ -99,13 +105,15 @@
 "id": "coffeedesk",
 "name": "Coffeedesk",
 "color": "#00897b",
-"count": 6
+"count": 6,
+"logo": "/logos/coffeedesk.png"
 },
 {
 "id": "pozegnaniezafryka",
 "name": "Pożegnanie z Afryką",
 "color": "#5d4037",
-"count": 6
+"count": 6,
+"logo": "/logos/pozegnaniezafryka.png"
 },
 {
 "id": "lplbatida",
@@ -119,19 +127,22 @@
 "name": "A. Blikle",
 "wikidata": "Q9174325",
 "color": "#b8336a",
-"count": 6
+"count": 6,
+"logo": "/logos/blikle.png"
 },
 {
 "id": "ciachobezcukru",
 "name": "Ciacho bez Cukru",
 "color": "#d81b60",
-"count": 5
+"count": 5,
+"logo": "/logos/ciachobezcukru.png"
 },
 {
 "id": "karmello",
 "name": "Karmello",
 "color": "#6a1b9a",
-"count": 5
+"count": 5,
+"logo": "/logos/karmello.png"
 },
 {
 "id": "lplbulkeprzezbibulke",
@@ -145,14 +156,16 @@
 "name": "Kaiser Patisserie",
 "color": "#3cb44b",
 "local": true,
-"count": 5
+"count": 5,
+"logo": "/logos/lplkaiserpatisserie.png"
 },
 {
 "id": "lplslodkichlopak",
 "name": "Słodki Chłopak",
 "color": "#800000",
 "local": true,
-"count": 5
+"count": 5,
+"logo": "/logos/lplslodkichlopak.png"
 },
 {
 "id": "grandecoffeepl",
@@ -176,7 +189,8 @@
 "id": "karpicko",
 "name": "Karpicko",
 "color": "#00acc1",
-"count": 4
+"count": 4,
+"logo": "/logos/karpicko.png"
 },
 {
 "id": "lenkiewicz",
@@ -188,7 +202,8 @@
 "id": "olsza",
 "name": "Cukiernia Olsza",
 "color": "#c0ca33",
-"count": 4
+"count": 4,
+"logo": "/logos/olsza.png"
 },
 {
 "id": "samanta",
@@ -237,7 +252,8 @@
 "id": "propercoffee",
 "name": "Proper Coffee",
 "color": "#212121",
-"count": 3
+"count": 3,
+"logo": "/logos/propercoffee.png"
 },
 {
 "id": "przyjacielekawy",
@@ -255,7 +271,8 @@
 "id": "urbancoffeepl",
 "name": "Urban Coffee",
 "color": "#455a64",
-"count": 3
+"count": 3,
+"logo": "/logos/urbancoffeepl.png"
 },
 {
 "id": "zonakrawca",
@@ -268,6 +285,7 @@
 "name": "Cofix",
 "wikidata": "Q16132717",
 "color": "#f032e6",
-"count": 3
+"count": 3,
+"logo": "/logos/cofix.png"
 }
 ]

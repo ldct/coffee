@@ -82,7 +82,8 @@
 "id": "butfirstcoffee",
 "name": "But First, Coffee",
 "color": "#111111",
-"count": 36
+"count": 36,
+"logo": "/logos/butfirstcoffee.png"
 },
 {
 "id": "donmacchiatos",
@@ -142,7 +143,8 @@
 "name": "TOMORO Coffee",
 "wikidata": "Q126326801",
 "color": "#469990",
-"count": 11
+"count": 11,
+"logo": "/logos/tomorocoffee.png"
 },
 {
 "id": "lphgreencoffee",
@@ -156,7 +158,8 @@
 "name": "Highlands Coffee",
 "wikidata": "Q5759361",
 "color": "#b71c1c",
-"count": 10
+"count": 10,
+"logo": "/logos/highlandscoffee.png"
 },
 {
 "id": "lphblugrecoffee",
@@ -469,7 +472,8 @@
 "name": "Coffee First",
 "color": "#6b8e23",
 "local": true,
-"count": 3
+"count": 3,
+"logo": "/logos/lphcoffeefirst.png"
 },
 {
 "id": "lphcountrybasket",

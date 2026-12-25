@@ -85,7 +85,8 @@
 "id": "waweecoffee",
 "name": "Wawee Coffee",
 "color": "#a1887f",
-"count": 11
+"count": 11,
+"logo": "/logos/waweecoffee.png"
 },
 {
 "id": "roastniyom",
@@ -247,7 +248,8 @@
 "name": "La Baguette",
 "color": "#800000",
 "local": true,
-"count": 3
+"count": 3,
+"logo": "/logos/lthlabaguette.png"
 },
 {
 "id": "lthmarincoffee",

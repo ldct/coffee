@@ -12,7 +12,8 @@
 "name": "Ya Kun Kaya Toast",
 "wikidata": "Q8046237",
 "color": "#8c1d18",
-"count": 89
+"count": 89,
+"logo": "/logos/yakunkayatoast.png"
 },
 {
 "id": "coffeebean",
@@ -59,19 +60,22 @@
 "id": "huggscoffee",
 "name": "Huggs Coffee",
 "color": "#ad1457",
-"count": 9
+"count": 9,
+"logo": "/logos/huggscoffee.png"
 },
 {
 "id": "coffeehive",
 "name": "Coffee Hive",
 "color": "#8d6e00",
-"count": 8
+"count": 8,
+"logo": "/logos/coffeehive.png"
 },
 {
 "id": "craftsmencoffee",
 "name": "Craftsmen Coffee",
 "color": "#37474f",
-"count": 8
+"count": 8,
+"logo": "/logos/craftsmencoffee.png"
 },
 {
 "id": "dunkin",
@@ -91,13 +95,15 @@
 "id": "tanameracoffee",
 "name": "Tanamera Coffee",
 "color": "#3e2723",
-"count": 7
+"count": 7,
+"logo": "/logos/tanameracoffee.png"
 },
 {
 "id": "dimbulah",
 "name": "Dimbulah",
 "color": "#6d8b2f",
-"count": 6
+"count": 6,
+"logo": "/logos/dimbulah.png"
 },
 {
 "id": "joeanddough",
@@ -109,14 +115,16 @@
 "id": "kopiandtarts",
 "name": "Kopi & Tarts",
 "color": "#c0392b",
-"count": 6
+"count": 6,
+"logo": "/logos/kopiandtarts.png"
 },
 {
 "id": "hoshino",
 "name": "Hoshino Coffee",
 "wikidata": "Q88396880",
 "color": "#9a6324",
-"count": 5
+"count": 5,
+"logo": "/logos/hoshino.png"
 },
 {
 "id": "bachacoffee",
@@ -134,19 +142,22 @@
 "id": "jewelcoffee",
 "name": "Jewel Coffee",
 "color": "#00838f",
-"count": 4
+"count": 4,
+"logo": "/logos/jewelcoffee.png"
 },
 {
 "id": "kopifellas",
 "name": "Kopifellas",
 "color": "#5d4037",
-"count": 4
+"count": 4,
+"logo": "/logos/kopifellas.png"
 },
 {
 "id": "ocoffeeclub",
 "name": "O'Coffee Club",
 "color": "#00695c",
-"count": 4
+"count": 4,
+"logo": "/logos/ocoffeeclub.png"
 },
 {
 "id": "rockymaster",
@@ -188,7 +199,8 @@
 "id": "commonmancoffee",
 "name": "Common Man Coffee Roasters",
 "color": "#263238",
-"count": 3
+"count": 3,
+"logo": "/logos/commonmancoffee.png"
 },
 {
 "id": "nanyangoldcoffee",
@@ -214,6 +226,7 @@
 "name": "Fore Coffee",
 "wikidata": "Q66424373",
 "color": "#d7263d",
-"count": 3
+"count": 3,
+"logo": "/logos/forecoffee.png"
 }
 ]

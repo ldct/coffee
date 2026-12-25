@@ -4,14 +4,16 @@
 "name": "Highlands Coffee",
 "wikidata": "Q5759361",
 "color": "#b71c1c",
-"count": 285
+"count": 285,
+"logo": "/logos/highlandscoffee.png"
 },
 {
 "id": "thecoffeehouse",
 "name": "The Coffee House",
 "wikidata": "Q60775742",
 "color": "#f58220",
-"count": 91
+"count": 91,
+"logo": "/logos/thecoffeehouse.png"
 },
 {
 "id": "starbucks",
@@ -26,14 +28,16 @@
 "name": "Trung Nguyên Legend",
 "wikidata": "Q3541154",
 "color": "#9a6324",
-"count": 73
+"count": 73,
+"logo": "/logos/trungnguyenlegend.png"
 },
 {
 "id": "congcaphe",
 "name": "Cộng Cà Phê",
 "wikidata": "Q63864181",
 "color": "#4b5320",
-"count": 50
+"count": 50,
+"logo": "/logos/congcaphe.png"
 },
 {
 "id": "milanocoffee",
@@ -51,13 +55,15 @@
 "id": "katinat",
 "name": "Katinat",
 "color": "#0d3b66",
-"count": 31
+"count": 31,
+"logo": "/logos/katinat.png"
 },
 {
 "id": "ahacafe",
 "name": "Aha Cafe",
 "color": "#f9a825",
-"count": 30
+"count": 30,
+"logo": "/logos/ahacafe.png"
 },
 {
 "id": "coffeebean",
@@ -77,7 +83,8 @@
 "id": "kafacafe",
 "name": "Kafa Café",
 "color": "#4e342e",
-"count": 13
+"count": 13,
+"logo": "/logos/kafacafe.png"
 },
 {
 "id": "napolicoffee",
@@ -89,7 +96,8 @@
 "id": "laviet",
 "name": "Là Việt Coffee",
 "color": "#6d4c41",
-"count": 9
+"count": 9,
+"logo": "/logos/laviet.png"
 },
 {
 "id": "cheesecoffee",
@@ -137,7 +145,8 @@
 "id": "everyhalf",
 "name": "Every Half Coffee Roasters",
 "color": "#37474f",
-"count": 5
+"count": 5,
+"logo": "/logos/everyhalf.png"
 },
 {
 "id": "kingcoffee",
@@ -161,7 +170,8 @@
 "id": "eggyolkcoffee",
 "name": "Eggyolk Coffee",
 "color": "#fbc02d",
-"count": 4
+"count": 4,
+"logo": "/logos/eggyolkcoffee.png"
 },
 {
 "id": "heliocoffee",
@@ -173,7 +183,8 @@
 "id": "hoianroastery",
 "name": "Hoi An Roastery",
 "color": "#795548",
-"count": 4
+"count": 4,
+"logo": "/logos/hoianroastery.png"
 },
 {
 "id": "thegreencoffee",
@@ -186,7 +197,8 @@
 "name": "Wayne's Coffee",
 "wikidata": "Q2637272",
 "color": "#808000",
-"count": 4
+"count": 4,
+"logo": "/logos/waynescoffee.png"
 },
 {
 "id": "anhlinhcoffee",
@@ -289,7 +301,8 @@
 "name": "Joma Bakery Cafe",
 "color": "#bfef45",
 "local": true,
-"count": 3
+"count": 3,
+"logo": "/logos/lvnjomabakerycafe.png"
 },
 {
 "id": "lvnthomssourdoughbakeryandc",

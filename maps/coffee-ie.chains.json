@@ -222,7 +222,8 @@
 "name": "BBs Coffee and Muffins",
 "color": "#ffd8b1",
 "local": true,
-"count": 3
+"count": 3,
+"logo": "/logos/liebbscoffeeandmuffins.png"
 },
 {
 "id": "liecafegusto",

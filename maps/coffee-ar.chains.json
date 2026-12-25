@@ -4,21 +4,24 @@
 "name": "Café Martínez",
 "wikidata": "Q16540032",
 "color": "#4e342e",
-"count": 197
+"count": 197,
+"logo": "/logos/cafemartinez.png"
 },
 {
 "id": "havanna",
 "name": "Havanna",
 "wikidata": "Q2900869",
 "color": "#f2a900",
-"count": 191
+"count": 191,
+"logo": "/logos/havanna.png"
 },
 {
 "id": "bonafide",
 "name": "Bonafide",
 "wikidata": "Q62122746",
 "color": "#b71c1c",
-"count": 144
+"count": 144,
+"logo": "/logos/bonafide.png"
 },
 {
 "id": "starbucks",
@@ -32,13 +35,15 @@
 "id": "lartiendadecafe",
 "name": "Tienda de Café",
 "color": "#6d4c41",
-"count": 39
+"count": 39,
+"logo": "/logos/lartiendadecafe.png"
 },
 {
 "id": "larthecoffeestore",
 "name": "The Coffee Store",
 "color": "#00695c",
-"count": 31
+"count": 31,
+"logo": "/logos/larthecoffeestore.png"
 },
 {
 "id": "lartostado",
@@ -56,7 +61,8 @@
 "id": "larlafontedoro",
 "name": "La Fonte D'Oro",
 "color": "#c9a227",
-"count": 17
+"count": 17,
+"logo": "/logos/larlafontedoro.png"
 },
 {
 "id": "mccafe",
@@ -76,19 +82,22 @@
 "id": "laratalaya",
 "name": "Atalaya",
 "color": "#f9a825",
-"count": 9
+"count": 9,
+"logo": "/logos/laratalaya.png"
 },
 {
 "id": "lardelirante",
 "name": "Delirante",
 "color": "#7b1fa2",
-"count": 9
+"count": 9,
+"logo": "/logos/lardelirante.png"
 },
 {
 "id": "larnucha",
 "name": "Nucha",
 "color": "#ad1457",
-"count": 9
+"count": 9,
+"logo": "/logos/larnucha.png"
 },
 {
 "id": "larimportcoffee",
@@ -154,13 +163,15 @@
 "id": "larcuervo",
 "name": "Cuervo Café",
 "color": "#212121",
-"count": 4
+"count": 4,
+"logo": "/logos/larcuervo.png"
 },
 {
 "id": "larpani",
 "name": "Pani",
 "color": "#ec407a",
-"count": 4
+"count": 4,
+"logo": "/logos/larpani.png"
 },
 {
 "id": "laradorado",
@@ -191,7 +202,8 @@
 "id": "larusinacafetera",
 "name": "Usina Cafetera",
 "color": "#558b2f",
-"count": 3
+"count": 3,
+"logo": "/logos/larusinacafetera.png"
 },
 {
 "id": "juanvaldezcafe",

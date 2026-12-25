@@ -4,27 +4,31 @@
 "name": "Gregory's",
 "wikidata": "Q62273834",
 "color": "#7cb342",
-"count": 278
+"count": 278,
+"logo": "/logos/gregorys.png"
 },
 {
 "id": "coffeeisland",
 "name": "Coffee Island",
 "wikidata": "Q60867333",
 "color": "#ffb300",
-"count": 245
+"count": 245,
+"logo": "/logos/coffeeisland.png"
 },
 {
 "id": "mikel",
 "name": "Mikel",
 "wikidata": "Q16952021",
 "color": "#469990",
-"count": 140
+"count": 140,
+"logo": "/logos/mikel.png"
 },
 {
 "id": "iltoto",
 "name": "Il Toto",
 "color": "#c62828",
-"count": 102
+"count": 102,
+"logo": "/logos/iltoto.png"
 },
 {
 "id": "everest",
@@ -38,7 +42,8 @@
 "name": "Coffee Berry",
 "wikidata": "Q115323784",
 "color": "#3f88c5",
-"count": 76
+"count": 76,
+"logo": "/logos/coffeeberry.png"
 },
 {
 "id": "coffeelab",
@@ -52,7 +57,8 @@
 "id": "bruno",
 "name": "Bruno Coffee Stores",
 "color": "#6d4c41",
-"count": 37
+"count": 37,
+"logo": "/logos/bruno.png"
 },
 {
 "id": "starbucks",
@@ -66,14 +72,16 @@
 "id": "todaylicious",
 "name": "Today's / Todaylicious",
 "color": "#ef6c00",
-"count": 28
+"count": 28,
+"logo": "/logos/todaylicious.png"
 },
 {
 "id": "flocafe",
 "name": "Flocafé",
 "wikidata": "Q5459945",
 "color": "#7d5ba6",
-"count": 27
+"count": 27,
+"logo": "/logos/flocafe.png"
 },
 {
 "id": "detoxgr",
@@ -91,7 +99,8 @@
 "id": "langano",
 "name": "Langano",
 "color": "#8d6e63",
-"count": 14
+"count": 14,
+"logo": "/logos/langano.png"
 },
 {
 "id": "caffeinegr",
@@ -109,13 +118,15 @@
 "id": "baristart",
 "name": "Baristart",
 "color": "#00838f",
-"count": 12
+"count": 12,
+"logo": "/logos/baristart.png"
 },
 {
 "id": "coffeebrands",
 "name": "Coffeebrands",
 "color": "#0277bd",
-"count": 12
+"count": 12,
+"logo": "/logos/coffeebrands.png"
 },
 {
 "id": "cupaki",
@@ -128,7 +139,8 @@
 "name": "Baristi",
 "color": "#9a6324",
 "local": true,
-"count": 9
+"count": 9,
+"logo": "/logos/lgrbaristi.png"
 },
 {
 "id": "cultivos",
@@ -152,7 +164,8 @@
 "id": "coffeeway",
 "name": "Coffeeway",
 "color": "#795548",
-"count": 6
+"count": 6,
+"logo": "/logos/coffeeway.png"
 },
 {
 "id": "theespressonist",
@@ -164,7 +177,8 @@
 "id": "ninegrams",
 "name": "Nine Grams",
 "color": "#ff7043",
-"count": 5
+"count": 5,
+"logo": "/logos/ninegrams.png"
 },
 {
 "id": "spitolichoudies",
@@ -176,7 +190,8 @@
 "id": "krosscoffee",
 "name": "Kross Coffee Roasters",
 "color": "#455a64",
-"count": 4
+"count": 4,
+"logo": "/logos/krosscoffee.png"
 },
 {
 "id": "lovingfamily",
@@ -194,7 +209,8 @@
 "id": "coffeesgr",
 "name": "Coffees.gr",
 "color": "#9e9d24",
-"count": 3
+"count": 3,
+"logo": "/logos/coffeesgr.png"
 },
 {
 "id": "palmiebistro",
@@ -219,6 +235,7 @@
 "name": "Petite Fleur",
 "color": "#3cb44b",
 "local": true,
-"count": 3
+"count": 3,
+"logo": "/logos/lgrpetitefleur.png"
 }
 ]
