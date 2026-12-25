@@ -50,8 +50,11 @@ little off at the edges of the view; below `worldMaxZoom` a country counts in fu
 Each country's dot layer is hidden while the country is out of view. Otherwise the US dots (from zoom 5) would make
 MapLibre fetch dot tiles for Europe at zoom 5.5, where Europe still shows regions.
 
-Data files are precompressed (`compress.py`, see below) and sent with `Cache-Control: public, max-age=300` and
-`Last-Modified`, so repeat visits get `304`s.
+Data files are precompressed (`compress.py`). Every data file, tile archive and script is linked with `?v=` (from
+`make_pages.py`, so run it after any data rebuild) and sent with `Cache-Control: immutable` for a year; URLs without `?v=`
+get `max-age=300`. Each PMTiles byte range has its own URL (`&r=`, `RangeSource` in `app.js`): Chrome's HTTP cache runs
+requests for one URL one at a time, so plain Range requests loaded the tiles one after another, a round trip each.
+Region colours don't wait for `world.json`.
 
 ### Adding countries
 

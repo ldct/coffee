@@ -4,7 +4,7 @@ const CFG = window.MAP;
 const log = (...a) => console.log(`[load ${(performance.now() / 1000).toFixed(2)}s]`, ...a);
 log('app.js running');
 // fetch() that logs when the response has fully arrived, with its size
-const fetchLogged = (url, kind) => { log('fetch', url); return fetch(url).then(r => r[kind]()).then(v => {
+const fetchLogged = (url, kind) => { log('fetch', url); return fetch(CFG.dataV ? `${url}?v=${CFG.dataV}` : url).then(r => r[kind]()).then(v => {
   log('got', url, v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB` : Array.isArray(v) ? `${v.length} items` : v.features ? `${v.features.length} features` : ''); return v; }); };
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
 const TOP_K = 8;
@@ -57,6 +57,26 @@ function openPopup(f) {
   const fill = html => { const el = pop.getElement() && pop.getElement().querySelector('.pop-more'); if (el) el.outerHTML = html; };
   shopDetails(f).then(d => fill(d ? detailsHTML(d) : ''),
                       err => { console.warn('shop details failed:', err); fill('<div class="pop-more">details couldn’t be loaded</div>'); });
+}
+
+// ---------- tile archives ----------
+// Each byte range gets its own URL (&r=...). Chrome's HTTP cache runs requests for one URL one at a time, so with plain Range
+// requests the tiles would arrive one after another, a round trip each. The server ignores the r parameter.
+class RangeSource extends (window.pmtiles ? pmtiles.FetchSource : Object) {
+  getKey() { return this.key; }
+  async getBytes(offset, length, signal, etag) {
+    const s = new pmtiles.FetchSource(`${this.key}${this.key.includes('?') ? '&' : '?'}r=${offset}-${offset + length - 1}`);
+    return s.getBytes(offset, length, signal, etag);
+  }
+}
+const tileURL = f => new URL(f, location.href).href;
+const proto = TILES ? new pmtiles.Protocol() : null;
+if (TILES) {
+  maplibregl.addProtocol('pmtiles', proto.tile);
+  for (const f of [CFG.regions, CFG.tiles]) if (f) {   // read the headers now instead of after the map style has loaded
+    const src = new RangeSource(tileURL(f)); src.key = tileURL(f);
+    const a = new pmtiles.PMTiles(src); proto.add(a); a.getHeader().catch(err => console.warn('tile header failed:', f, err));
+  }
 }
 
 // ---------- map ----------
@@ -137,8 +157,7 @@ async function initMap() {
   });
   const SL = TILES ? {'source-layer': CFG.layer} : {};
   if (TILES) {
-    const proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', proto.tile);
-    map.addSource('boba', {type: 'vector', url: 'pmtiles://' + new URL(CFG.tiles, location.href).href, attribution: ''});
+    map.addSource('boba', {type: 'vector', url: 'pmtiles://' + tileURL(CFG.tiles), attribution: ''});
   } else map.addSource('boba', {type: 'geojson', data});
   const colorExpr = ['match', ['get', 'chain'], ...Object.values(chains).flatMap(c => [c.id, c.color]), INDIE.color];
   for (const d of DOTS) map.addLayer({id: d.id, type: 'circle', source: 'boba', ...SL, maxzoom: 12.5, ...(d.base ? {filter: d.base} : {}), paint: {

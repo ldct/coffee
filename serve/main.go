@@ -72,6 +72,8 @@ func main() {
 		ext := path.Ext(r.URL.Path)
 		if strings.HasSuffix(r.URL.Path, "/") || ext == ".html" {
 			w.Header().Set("Cache-Control", "no-cache")
+		} else if r.URL.Query().Get("v") != "" { // ?v= changes whenever the file does (make_pages.py)
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age=300")
 		}

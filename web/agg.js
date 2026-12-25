@@ -102,12 +102,12 @@ const AGG = (() => {
     legend(wl.length ? `${unit} (other countries: each country)` : unit, [...shown.flatMap(c => c.leaders || []), ...wl]);
   }
 
-  function addUnitLayers(source, id, opts, fadeFrom) {
+  function addUnitLayers(source, id, opts, fadeFrom, before = DOTS[0].id) {
     const op = ['coalesce', ['feature-state', 'op'], 0], sl = opts['source-layer'];
     map.addLayer({id, type: 'fill', source, ...opts, paint: {
       'fill-color': ['coalesce', ['feature-state', 'color'], 'rgba(0,0,0,0)'],
-      'fill-opacity': fadeFrom ? ['interpolate', ['linear'], ['zoom'], fadeFrom, op, opts.maxzoom, 0] : op}}, DOTS[0].id);
-    map.addLayer({id: id + '-line', type: 'line', source, ...opts, paint: {'line-color': '#fff', 'line-width': 0.4, 'line-opacity': 0.7}}, DOTS[0].id);
+      'fill-opacity': fadeFrom ? ['interpolate', ['linear'], ['zoom'], fadeFrom, op, opts.maxzoom, 0] : op}}, before);
+    map.addLayer({id: id + '-line', type: 'line', source, ...opts, paint: {'line-color': '#fff', 'line-width': 0.4, 'line-opacity': 0.7}}, before);
     map.on('click', id, e => {
       const f = e.features[0], s = map.getFeatureState({source, id: f.id, ...(sl ? {sourceLayer: sl} : {})}); if (!s.n) return;
       new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<div class="pop"><h3>${esc(f.properties.name)}</h3><div><b>${s.n.toLocaleString()}</b> ${CFG.noun}s</div>` +
@@ -117,8 +117,7 @@ const AGG = (() => {
     map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
   }
 
-  async function init() {
-    if (!CCS || !CFG.regions) return;
+  async function addWorld() {   // the other countries, whenever world.json arrives: the regions don't wait for it
     const wj = await PRE;
     if (wj) {
       for (const c of wj.chains) if (!chains[c.id]) chains[c.id] = c;
@@ -130,19 +129,25 @@ const AGG = (() => {
       });
       // under everything else, so the detailed countries draw on top
       map.addSource('agg-world', {type: 'geojson', data: world});
-      addUnitLayers('agg-world', 'agg-world', {maxzoom: WORLD_MAXZ}, 5);
+      addUnitLayers('agg-world', 'agg-world', {maxzoom: WORLD_MAXZ}, 5, 'agg-country');
+      lastKey = null; refresh();
     }
+  }
+
+  async function init() {
+    if (!CCS || !CFG.regions) return;
     // the detailed countries' outlines, without the per-country data the page keeps elsewhere
     map.addSource('agg-country', {type: 'geojson', data: {type: 'FeatureCollection', features: COUNTRIES_GJ.features.map(f =>
       ({type: 'Feature', id: f.id, properties: {cc: f.properties.cc, name: f.properties.name}, geometry: f.geometry}))}});
     addUnitLayers('agg-country', 'agg-country', {maxzoom: WORLDZ});
-    map.addSource('agg-county', {type: 'vector', url: 'pmtiles://' + new URL(CFG.regions, location.href).href, attribution: ''});
+    map.addSource('agg-county', {type: 'vector', url: 'pmtiles://' + tileURL(CFG.regions), attribution: ''});
     for (const c of CCS) addUnitLayers('agg-county', 'agg-county-' + c.cc, {'source-layer': RL, minzoom: WORLDZ, maxzoom: zOf(c), filter: ['==', ['get', 'cc'], c.cc]});
     for (const d of DOTS) map.setLayerZoomRange(d.id, d.minzoom, 12.5);
     map.getContainer().parentNode.append(box);
     ready = true;
     map.on('moveend', refresh);
     refresh();
+    addWorld().catch(err => console.warn('world.json failed:', err));
     map.once('idle', () => log('map idle (colours on screen)'));
   }
   let timer = 0;
