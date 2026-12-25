@@ -148,7 +148,7 @@ const AGG = (() => {
     map.on('moveend', refresh);
     refresh();
     addWorld().catch(err => console.warn('world.json failed:', err));
-    map.once('idle', () => log('map idle (colours on screen)'));
+    map.once('idle', () => loadDone('map idle (colours on screen)'));
   }
   let timer = 0;
   const refreshSoon = () => { clearTimeout(timer); timer = setTimeout(refresh, 120); };

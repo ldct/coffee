@@ -1,11 +1,39 @@
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CFG = window.MAP;
 // Loading-state log: seconds since navigation start, so it lines up with the browser's network panel.
-const log = (...a) => console.log(`[load ${(performance.now() / 1000).toFixed(2)}s]`, ...a);
-log('app.js running');
-// fetch() that logs when the response has fully arrived, with its size
-const fetchLogged = (url, kind) => { log('fetch', url); return fetch(CFG.dataV ? `${url}?v=${CFG.dataV}` : url).then(r => r[kind]()).then(v => {
-  log('got', url, v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB` : Array.isArray(v) ? `${v.length} items` : v.features ? `${v.features.length} features` : ''); return v; }); };
+const now = () => performance.now() / 1000, secs = t => t.toFixed(2) + ' s';
+let lastLog = 0;
+const log = (...a) => { lastLog = now(); console.log(`[load ${lastLog.toFixed(2)}s]`, ...a); };
+{ const n = performance.getEntriesByType('navigation')[0];
+  log('app.js running' + (n ? ` (page: first byte ${secs(n.responseStart / 1000)}, complete ${secs(n.responseEnd / 1000)}; the rest is scripts)` : '')); }
+// Until the first load is done (loadDone), a silent second gets a line saying what is still outstanding.
+const pending = new Map();   // what -> start time
+const track = (what, p) => { pending.set(what, now()); const end = () => pending.delete(what); p.then(end, end); return p; };
+const srcName = {openmaptiles: 'basemap tiles', ne2_shaded: 'basemap relief', boba: 'shop dots', 'agg-county': 'region shapes', 'agg-country': 'country outlines', 'agg-world': 'other countries'};
+let loading = true;
+const srcState = {};   // source -> loaded?
+function checkSources() {   // logs each map source as it finishes; returns the names of those still loading
+  let ids = []; try { ids = Object.keys(map.getStyle().sources); } catch (e) { return []; }   // no map, or no style yet
+  return ids.filter(id => {
+    const ok = map.isSourceLoaded(id);
+    if (ok && srcState[id] === false) log('drawn from:', srcName[id] || id, '(all tiles in view loaded)');
+    srcState[id] = ok; return !ok;
+  }).map(id => srcName[id] || id);
+}
+const waitTimer = setInterval(() => {
+  if (document.hidden || now() - lastLog < 1) return;
+  const src = checkSources(), t = now();
+  if (t - lastLog < 1 || !(pending.size || src.length)) return;
+  const p = [...pending].map(([k, s]) => `${k} (${(t - s).toFixed(1)} s)`);
+  log('… still waiting for', [...p.slice(0, 4), ...(p.length > 4 ? [`${p.length - 4} more requests`] : []), ...(src.length ? ['map: ' + src.join(', ')] : [])].join('; '));
+}, 250);
+function loadDone(msg) { if (!loading) return; checkSources(); loading = false; clearInterval(waitTimer); log(msg); }
+// fetch() that logs when the response has fully arrived, with its size, and the time to the first byte and for the download
+const fetchLogged = (url, kind) => {
+  log('fetch', url); const t0 = now(); let t1;
+  return track(url, fetch(CFG.dataV ? `${url}?v=${CFG.dataV}` : url).then(r => { t1 = now(); return r[kind](); }).then(v => {
+    const size = v.byteLength != null ? `${(v.byteLength / 1e6).toFixed(2)} MB, ` : Array.isArray(v) ? `${v.length} items, ` : v.features ? `${v.features.length} features, ` : '';
+    log('got', url, `(${size}first byte ${secs(t1 - t0)}, download ${secs(now() - t1)})`); return v; })); };
 const INDIE = {id: 'indie', name: 'Independent / other', color: '#b8a48e'};
 const TOP_K = 8;
 const TILES = !!CFG.tiles;  // big maps: PMTiles for drawing, per-country points.bin + names.json for the live tally + list
@@ -66,7 +94,12 @@ class RangeSource extends (window.pmtiles ? pmtiles.FetchSource : Object) {
   getKey() { return this.key; }
   async getBytes(offset, length, signal, etag) {
     const s = new pmtiles.FetchSource(`${this.key}${this.key.includes('?') ? '&' : '?'}r=${offset}-${offset + length - 1}`);
-    return s.getBytes(offset, length, signal, etag);
+    const p = s.getBytes(offset, length, signal, etag);
+    if (!loading) return p;
+    const what = `${this.key.replace(/.*\/|\?.*/g, '')} ${offset ? 'bytes ' + offset : 'header'}`, t0 = now();
+    const r = await track(what, p);
+    if (loading) log('got', what, `(${(r.data.byteLength / 1e3).toFixed(1)} KB, ${secs(now() - t0)})`);
+    return r;
   }
 }
 const tileURL = f => new URL(f, location.href).href;
@@ -91,7 +124,11 @@ try {
   document.getElementById('map').innerHTML = '<p style="padding:6em 2em">This browser can’t draw the map (WebGL unavailable). The list still works.</p>';
   map = null;
 }
-const mapReady = map ? new Promise(r => map.on('load', () => { log('map style loaded'); r(); })) : Promise.reject();
+if (map) {
+  map.once('styledata', () => log('basemap style parsed; loading basemap tiles'));
+  map.on('sourcedata', () => { if (loading) checkSources(); });
+}
+const mapReady = map ? track('basemap', new Promise(r => map.on('load', () => { log('map style loaded'); r(); }))) : Promise.reject();
 
 // Round badge for a chain, drawn on a canvas: logo (or initials) inside a ring in the chain colour.
 async function makeBadge(c) {
@@ -181,6 +218,7 @@ async function initMap() {
   map.on('move', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); });
   update();
   if (TILES) { await AGG.init(); AGG.ready = true; log('region view ready'); }
+  else map.once('idle', () => loadDone('map idle (shops on screen)'));
 }
 
 // ---------- shops: typed arrays, bucketed into 1° grid cells ----------
